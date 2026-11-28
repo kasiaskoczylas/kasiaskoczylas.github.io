@@ -1,0 +1,89 @@
+# Guidance for coding agents
+
+## Project at a glance
+
+This is Kasia Skoczylas's static portfolio site, published with GitHub Pages at <https://kasiaskoczylas.github.io/>. It uses plain HTML, CSS, and JavaScript; there is no framework, package manager, or build step. Read `README.md` for the file map and local preview instructions.
+
+## Product and design priorities
+
+- Treat the supplied design and the current published layout as the visual source of truth. Preserve the established composition, colors, typography, image crops, and spacing unless the user asks to change them.
+- The user cares about alignments as they look to a person, not just matching CSS values. Compare the visible edges of related elements (title artwork, portrait, video frames, and contact area) at the same viewport size.
+- When asked for a small, specific adjustment, keep the change scoped to that adjustment. Do not move or restyle other elements as a side effect unless required, and explain any necessary related change.
+- Use the existing Pixelify Sans page typography and image assets for the title artwork. Do not recreate the title graphics with a substitute font.
+- Keep the page's light color scheme. Avoid changes that make browser dark-mode settings recolor the design.
+- Maintain responsive behavior and accessible markup: meaningful image alt text, semantic headings, usable links and controls, and reduced-motion support for any added animation.
+- Do not invent content, links, or assets. Ask only when a missing detail prevents the requested work; otherwise use the current site content and make the smallest reasonable assumption.
+
+## Important files and content model
+
+- `index.html` contains the page structure and the JavaScript that loads portfolio data, builds YouTube embeds, and hides disabled sections and their navigation links.
+- `styles.css` contains visual styling, layout, breakpoints, and the sticky navigation behavior.
+- `data/portfolio.json` holds video titles, YouTube URLs, and visibility for the existing sections.
+- `.pages.yml` defines which fields Pages CMS can edit.
+- `images/` contains the page's artwork, title graphics, portrait, background, and icon.
+
+Pages CMS currently edits videos and visibility for the existing sections only: Shorts, Music Videos, Corporate, Animation, and Podcast. Hiding a section also hides its navigation link. Adding a new section is a code change: keep the navigation, section markup, JavaScript section definition, CMS configuration, and data shape in sync. Do not imply a new section can be created through the CMS unless that configuration has actually been added.
+
+When editing CMS video behavior, preserve support for YouTube watch links, Shorts links, and `youtu.be` links. The page uses YouTube's privacy-enhanced embed domain. Keep the video layout appropriate to its section (vertical tiles for Shorts and wide frames for horizontal video sections).
+
+The contact form uses `mailto:` and opens the visitor's email app; it is not backed by a server. Do not describe it as a server-submitted form.
+
+## Git workflow
+
+- Start from the latest `origin/main` and create a dedicated branch for each change. Do not commit or push work directly to `main`.
+- Use short, descriptive, lowercase kebab-case branch names with a type prefix: `feat/`, `fix/`, `docs/`, or `chore/` (for example, `docs/add-agent-guidance`).
+- Keep each change focused and review the final diff before committing. Avoid unrelated formatting or asset renames.
+- Write concise commit subjects in the form `<type>(optional-scope): <imperative summary>`, such as `docs: add agent guidance` or `fix(layout): align portrait with video frames`. Use `feat`, `fix`, `docs`, or `chore` as appropriate.
+- Push the feature branch and use a pull request to merge into `main`. Do not merge or deploy unless the user asks you to.
+- There are no numbered releases or formal version-bump rules at present. Do not invent version numbers or add version files without a request.
+
+## Validation and reporting
+
+- This repository has no automated test suite or build step. Do not add or run tests unless the user asks for testing.
+- For documentation-only changes, review the diff and run `git diff --check`.
+- For code or visual changes, use the checks appropriate to the request. If visual output matters, inspect a local browser rendering at desktop and mobile sizes when available; do not claim a visual check that was not performed.
+- In the final update, state what changed, which branch/commit contains it, what was checked, and any limitation that affects the result. Keep explanations clear for a site owner who is new to programming.
+
+## Writing a pull request description
+
+Base the PR description on the actual branch diff and the user's request. Explain the outcome in plain language so a non-programmer site owner can understand it. Keep it concise and factual:
+
+1. State what the PR changes.
+2. Give the reason or user-facing benefit.
+3. Mention relevant files or behavior only when that helps review.
+4. Say what validation was actually performed. If tests were not run, do not imply they passed.
+5. Mention visual/deployment effects or limitations when relevant; avoid unrelated history and speculative future work.
+
+Use this template, removing headings that do not apply:
+
+```markdown
+## Summary
+- [Describe the user-visible or repository change.]
+
+## Why
+- [Explain the request or problem this addresses.]
+
+## Validation
+- [List checks actually performed, or say why no checks were needed.]
+
+## Notes
+- [Add relevant visual, CMS, or deployment details; omit if there are none.]
+```
+
+For the PR that adds this file, a suitable title and description are:
+
+**Title:** `docs: add repository guidance for agents`
+
+```markdown
+## Summary
+- Add `AGENTS.md` with project-specific design, CMS, and Git workflow guidance.
+- Document how to write clear, accurate pull request descriptions.
+
+## Why
+- Keep future changes consistent with the portfolio's existing design and the owner's preferred review workflow.
+
+## Validation
+- Reviewed the documentation diff.
+- `git diff --check` passed.
+- No application code changed; no test suite is configured.
+```
