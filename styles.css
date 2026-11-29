@@ -47,7 +47,7 @@ a {
 .hero {
   position: relative;
   min-height: clamp(420px, 50vw, 650px);
-  padding: 0 3.8% 36px 8%;
+  padding: 0 0 36px;
 }
 
 .hero-composition {
@@ -59,7 +59,7 @@ a {
 .hero-object {
   position: absolute;
   top: -1%;
-  left: -3.2%;
+  left: -2.8%;
   width: min(60%, 720px);
   height: auto;
   pointer-events: none;
@@ -68,9 +68,9 @@ a {
 .brand {
   position: absolute;
   top: calc(clamp(90px, 13vw, 150px) + 4vw);
-  right: 0;
+  right: 3.8%;
   z-index: 3;
-  width: min(77%, 980px);
+  width: min(68vw, 980px);
   margin: 0;
   text-align: right;
 }
@@ -417,7 +417,7 @@ a {
 
   .hero {
     min-height: 360px;
-    padding: 0 2.7% 30px 6%;
+    padding: 0 0 30px;
   }
 
   .hero-composition {
@@ -426,13 +426,14 @@ a {
 
   .hero-object {
     top: 2%;
-    left: -4.5%;
+    left: -4%;
     width: min(76%, 500px);
   }
 
   .brand {
     top: 84px;
-    width: 85.5%;
+    right: 2.7%;
+    width: min(78vw, 980px);
   }
 
   .brand-subtitle {
