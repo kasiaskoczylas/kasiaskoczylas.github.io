@@ -241,7 +241,7 @@ a {
   position: absolute;
   z-index: 2;
   top: -30%;
-  left: calc(-30% - 10px);
+  left: calc(-30% - 15px);
   width: 68%;
   transform: rotate(-11deg);
   pointer-events: none;
