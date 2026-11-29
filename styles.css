@@ -46,14 +46,17 @@ a {
 
 .hero {
   position: relative;
-  min-height: clamp(420px, 50vw, 650px);
+  min-height: clamp(420px, 44vw, 650px);
   padding: 0 0 36px;
 }
 
 .hero-composition {
   position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
   width: 100%;
-  min-height: clamp(360px, 45vw, 580px);
+  min-height: clamp(360px, 40vw, 520px);
 }
 
 .hero-object {
@@ -66,12 +69,12 @@ a {
 }
 
 .brand {
-  position: absolute;
-  top: calc(clamp(90px, 13vw, 150px) + 4vw);
-  right: 3.8%;
+  position: relative;
+  grid-column: 1 / -1;
+  justify-self: end;
   z-index: 3;
   width: min(68vw, 980px);
-  margin: 0;
+  margin: calc(clamp(90px, 13vw, 150px) + 1vw) 3.8% 0 0;
   text-align: right;
 }
 
@@ -431,8 +434,8 @@ a {
   }
 
   .brand {
-    top: 84px;
-    right: 2.7%;
+    margin-top: 84px;
+    margin-right: 2.7%;
     width: min(78vw, 980px);
   }
 
