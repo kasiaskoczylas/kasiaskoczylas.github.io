@@ -5,7 +5,8 @@
   --blue: #6d8fce;
   --yellow: #b4b443;
   --placeholder: #dedede;
-  --nav-panel: rgb(252 150 134 / 55%);
+  --nav-panel-idle: rgb(252 150 134 / 20%);
+  --nav-panel-stuck: rgb(252 150 134 / 55%);
   --contact-panel: rgb(252 150 134 / 36%);
 }
 
@@ -146,7 +147,7 @@ a {
   margin: calc(clamp(44px, 7vw, 96px) * -1) 0 clamp(24px, 2.5vw, 36px);
   padding: 8px calc(9% + 2px) 8px 8%;
   border-bottom: 1px solid transparent;
-  background: var(--nav-panel);
+  background: var(--nav-panel-idle);
   box-shadow: none;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -155,7 +156,7 @@ a {
 
 .main-nav.is-stuck {
   border-bottom-color: rgba(0, 0, 0, 0.12);
-  background: var(--nav-panel);
+  background: var(--nav-panel-stuck);
   box-shadow: 0 3px 14px rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
