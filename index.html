@@ -281,7 +281,9 @@
           const animationBaseGap = Math.min(46, Math.max(26, window.innerWidth * 0.035));
           const targetVisibleGap = (animationBaseGap + animationInset) * 0.6;
           headings.forEach((heading) => {
-            heading.style.marginBottom = `${targetVisibleGap - textBottomInset(heading)}px`;
+            heading.style.marginBottom = heading.closest(".contact")
+              ? "8px"
+              : `${targetVisibleGap - textBottomInset(heading)}px`;
           });
         };
 
