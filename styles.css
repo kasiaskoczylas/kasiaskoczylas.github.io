@@ -359,6 +359,13 @@ a {
   aspect-ratio: 1.15;
 }
 
+.landscape-tiles .animation-piece {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.15;
+  object-fit: contain;
+}
+
 .podcast-section {
   padding-top: clamp(40px, 5vw, 64px);
   padding-bottom: clamp(48px, 6vw, 76px);
@@ -374,14 +381,20 @@ a {
 }
 
 .contact .section-title {
-  margin-bottom: clamp(30px, 4vw, 52px);
+  margin-bottom: 8px;
+}
+
+.contact-prompt {
+  margin: 0 0 clamp(22px, 3vw, 36px);
+  font-size: clamp(21px, 2vw, 27px);
+  text-align: center;
 }
 
 .contact-content {
   display: grid;
   grid-template-columns: 41% 50%;
   gap: 9%;
-  align-items: center;
+  align-items: start;
 }
 
 .social-links {

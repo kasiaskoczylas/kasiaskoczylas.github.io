@@ -6,7 +6,7 @@
     "animation": { "text": "animation", "size": 200, "alignment": 100 },
     "podcast": { "text": "podcast", "size": 140, "alignment": -100 },
     "contact": { "text": "contact", "size": 96, "alignment": 100 },
-    "cv": { "text": "cv", "size": 128 }
+    "cv": { "text": "CV", "size": 147.2 }
   },
   "sections": {
     "shorts": {
