@@ -46,8 +46,17 @@ a {
 
 .hero {
   position: relative;
-  min-height: clamp(420px, 40vw, 650px);
-  padding: 0 8% 36px;
+  min-height: clamp(420px, 44vw, 650px);
+  padding: 0 0 36px;
+}
+
+.hero-composition {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  width: 100%;
+  min-height: clamp(360px, 40vw, 520px);
 }
 
 .hero-object {
@@ -60,11 +69,12 @@ a {
 }
 
 .brand {
-  position: absolute;
+  position: relative;
+  grid-column: 1 / -1;
+  justify-self: end;
   z-index: 3;
-  top: calc(clamp(90px, 13vw, 150px) + 4vw);
-  right: 3.8%;
-  width: 68%;
+  width: min(68vw, 980px);
+  margin: calc(clamp(90px, 13vw, 150px) + 1vw) 3.8% 0 0;
   text-align: right;
 }
 
@@ -124,9 +134,11 @@ a {
   z-index: 100;
   top: 0;
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin: calc(-76px - 4vw) 0 clamp(24px, 2.5vw, 36px);
+  gap: 8px clamp(12px, 1.5vw, 20px);
+  margin: calc(clamp(44px, 7vw, 96px) * -1) 0 clamp(24px, 2.5vw, 36px);
   padding: 8px calc(9% + 2px) 8px 8%;
   border-bottom: 1px solid transparent;
   background: transparent;
@@ -150,6 +162,7 @@ a {
 }
 
 .main-nav a {
+  white-space: nowrap;
   transition: color 160ms ease, transform 160ms ease;
 }
 
@@ -206,23 +219,30 @@ a {
 
 .portrait {
   position: relative;
-  justify-self: end;
   z-index: 1;
   display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.portrait-group {
+  position: relative;
+  justify-self: end;
+  z-index: 1;
   width: auto;
   max-width: 100%;
   height: var(--bio-content-height);
-  margin-right: 0;
-  object-fit: cover;
-  object-position: center;
+  aspect-ratio: 348 / 536;
 }
 
 .bio-object {
   position: absolute;
   z-index: 2;
-  top: calc(var(--bio-content-top) - 90px - min(5.85vw, 68px));
-  right: 21.4%;
-  width: min(22%, 260px);
+  top: -30%;
+  left: calc(-30% - 15px);
+  width: 68%;
   transform: rotate(-11deg);
   pointer-events: none;
 }
@@ -239,6 +259,11 @@ a {
 
 .portrait-tiles .work-placeholder {
   aspect-ratio: 0.57;
+}
+
+.portrait-tiles {
+  position: relative;
+  z-index: 2;
 }
 
 .work-placeholder {
@@ -280,14 +305,25 @@ a {
 .floating-object {
   position: absolute;
   z-index: 1;
-  top: 83%;
-  left: 0;
-  width: min(58%, 650px);
+  bottom: calc(1.2em + clamp(28px, 3.5vw, 46px));
+  left: -7%;
+  width: min(43%, 500px);
   pointer-events: none;
 }
 
 .music-video-section {
+  padding-top: 0;
+}
+
+.music-video-heading {
+  position: relative;
   padding-top: clamp(280px, 30vw, 360px);
+  font-size: clamp(22px, 1.9vw, 27px);
+}
+
+.music-video-heading .section-title {
+  position: relative;
+  z-index: 2;
 }
 
 .wide-work {
@@ -407,19 +443,23 @@ a {
 
   .hero {
     min-height: 360px;
-    padding: 62px 6% 30px;
+    padding: 0 0 30px;
+  }
+
+  .hero-composition {
+    min-height: 300px;
   }
 
   .hero-object {
     top: 2%;
     left: -4%;
-    width: 76%;
+    width: min(76%, 500px);
   }
 
   .brand {
-    top: 84px;
-    right: 2.7%;
-    width: 78%;
+    margin-top: 84px;
+    margin-right: 2.7%;
+    width: min(78vw, 980px);
   }
 
   .brand-subtitle {
@@ -430,7 +470,7 @@ a {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 12px 8px;
-    margin-top: -80px;
+    margin-top: -24px;
     margin-bottom: 8px;
     padding: 10px calc(9% + 2px) 10px 6%;
     text-align: center;
@@ -441,8 +481,8 @@ a {
     justify-self: end;
   }
 
-  .music-video-section {
-    padding-top: clamp(72px, 10vw, 145px);
+  .music-video-heading {
+    padding-top: clamp(100px, 14vw, 170px);
   }
 
   .gallery-section .section-title {
@@ -483,19 +523,7 @@ a {
   }
 
   .portrait {
-    position: relative;
-    top: auto;
-    right: auto;
-    width: auto;
-    max-width: 100%;
-    height: var(--bio-content-height);
-    max-height: none;
-  }
-
-  .bio-object {
-    top: calc(var(--bio-content-top) - 90px - 5.6vw);
-    right: 23%;
-    width: 23%;
+    height: 100%;
   }
 
   .gallery-section {
@@ -512,9 +540,8 @@ a {
   }
 
   .floating-object {
-    top: 52%;
-    left: -8%;
-    width: 48%;
+    left: -15%;
+    width: 38%;
   }
 
   .contact-content {
@@ -541,9 +568,13 @@ a {
     min-height: 330px;
   }
 
+  .hero-composition {
+    min-height: 270px;
+  }
+
   .main-nav {
     grid-template-columns: repeat(3, 1fr);
-    margin-top: -105px;
+    margin-top: -24px;
     margin-bottom: 1px;
     font-size: 11px;
   }

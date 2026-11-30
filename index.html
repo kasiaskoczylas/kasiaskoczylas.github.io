@@ -21,13 +21,15 @@
   <body>
     <main class="portfolio-sheet">
       <header class="hero" id="top">
-        <img class="hero-object" src="images/header-decoration.png" alt="Abstract dark sculptural form" />
-        <div class="brand">
-          <h1 class="brand-title">
-            <span class="visually-hidden">Kasia Skoczylas</span>
-            <img src="images/kasia-skoczylas-title.png" alt="" />
-          </h1>
-          <p class="brand-subtitle"><img src="images/portfolio-label.png" alt="Portfolio" /></p>
+        <div class="hero-composition">
+          <img class="hero-object" src="images/header-decoration.png" alt="Abstract dark sculptural form" />
+          <div class="brand">
+            <h1 class="brand-title">
+              <span class="visually-hidden">Kasia Skoczylas</span>
+              <img src="images/kasia-skoczylas-title.png" alt="" />
+            </h1>
+            <p class="brand-subtitle"><img src="images/portfolio-label.png" alt="Portfolio" /></p>
+          </div>
         </div>
       </header>
       <nav class="main-nav" aria-label="Main navigation">
@@ -59,22 +61,26 @@
           </p>
           <p>Available for freelance &amp; permanent roles.</p>
         </div>
-        <img
-          class="bio-object"
-          src="images/bio-decoration.png"
-          alt="Abstract silver sculptural form"
-        />
-        <img class="portrait" src="images/artist-portrait.png" alt="Kasia working on a creative project" />
+        <div class="portrait-group">
+          <img
+            class="bio-object"
+            src="images/bio-decoration.png"
+            alt="Abstract silver sculptural form"
+          />
+          <img class="portrait" src="images/artist-portrait.png" alt="Kasia working on a creative project" />
+        </div>
       </section>
 
       <section class="section gallery-section" id="shorts" aria-labelledby="shorts-title">
         <h2 class="section-title" id="shorts-title">shorts</h2>
         <div class="tile-grid tile-grid-three portrait-tiles cms-video-list" data-cms-video-list="shorts" aria-label="Short film projects"></div>
-        <img class="floating-object" src="images/gallery-decoration.png" alt="" />
       </section>
 
       <section class="section gallery-section wide-work music-video-section" id="music-videos" aria-labelledby="music-title">
-        <h2 class="section-title" id="music-title">music videos</h2>
+        <div class="music-video-heading">
+          <img class="floating-object" src="images/gallery-decoration.png" alt="" />
+          <h2 class="section-title" id="music-title">music videos</h2>
+        </div>
         <div class="stacked-placeholders cms-video-list" data-cms-video-list="musicVideos" aria-label="Music video projects"></div>
       </section>
 
