@@ -33,7 +33,7 @@
         </div>
       </header>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="#bio-copy">bio</a>
+        <a href="#bio-decoration">bio</a>
         <a href="#shorts-title" data-section-link="shorts" data-title-nav="shorts">shorts</a>
         <a href="#music-title" data-section-link="music-videos" data-title-nav="musicVideos">music videos</a>
         <a href="#corporate-title" data-section-link="corporate" data-title-nav="corporate">corporate</a>
@@ -64,6 +64,7 @@
         <div class="portrait-group">
           <img
             class="bio-object"
+            id="bio-decoration"
             src="images/bio-decoration.png"
             alt="Abstract silver sculptural form"
           />
@@ -282,7 +283,7 @@
           const targetVisibleGap = (animationBaseGap + animationInset) * 0.6;
           headings.forEach((heading) => {
             heading.style.marginBottom = heading.closest(".contact")
-              ? "8px"
+              ? "4px"
               : `${targetVisibleGap - textBottomInset(heading)}px`;
           });
         };

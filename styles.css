@@ -219,7 +219,7 @@ a {
   width: auto;
   max-width: 620px;
   height: var(--bio-content-height);
-  font-size: clamp(17px, 1.55vw, 23px);
+  font-size: clamp(20.4px, 1.86vw, 27.6px);
   line-height: 1.25;
 }
 
@@ -364,7 +364,8 @@ a {
 
 .landscape-tiles .animation-piece {
   display: block;
-  width: 100%;
+  width: 80%;
+  justify-self: end;
   aspect-ratio: 1.15;
   object-fit: contain;
   object-position: right center;
@@ -386,7 +387,7 @@ a {
 }
 
 .contact .section-title {
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 
 .contact-prompt {
@@ -540,7 +541,7 @@ a {
     width: auto;
     height: var(--bio-content-height);
     padding: 0;
-    font-size: clamp(16px, 2.25vw, 18px);
+    font-size: clamp(19.2px, 2.7vw, 21.6px);
   }
 
   .bio-copy p {
