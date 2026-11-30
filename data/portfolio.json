@@ -1,12 +1,39 @@
 {
   "titles": {
-    "shorts": { "text": "shorts", "size": 200, "alignment": -100 },
-    "musicVideos": { "text": "music videos", "size": 150, "alignment": 50 },
-    "corporate": { "text": "corporate", "size": 128, "alignment": -100 },
-    "animation": { "text": "animation", "size": 200, "alignment": 100 },
-    "podcast": { "text": "podcast", "size": 140, "alignment": -100 },
-    "contact": { "text": "contact", "size": 96, "alignment": 100 },
-    "cv": { "text": "CV", "size": 147.2 }
+    "shorts": {
+      "text": "shorts",
+      "size": 200,
+      "alignment": -100
+    },
+    "musicVideos": {
+      "text": "music videos",
+      "size": 150,
+      "alignment": 50
+    },
+    "corporate": {
+      "text": "corporate",
+      "size": 128,
+      "alignment": -100
+    },
+    "animation": {
+      "text": "animation",
+      "size": 200,
+      "alignment": 100
+    },
+    "podcast": {
+      "text": "podcast",
+      "size": 140,
+      "alignment": -100
+    },
+    "contact": {
+      "text": "contact",
+      "size": 96,
+      "alignment": 100
+    },
+    "cv": {
+      "text": "CV",
+      "size": 147.2
+    }
   },
   "sections": {
     "shorts": {
@@ -23,6 +50,18 @@
         {
           "title": "Short video 3",
           "url": "https://www.youtube.com/watch?v=aeL0103xt-c&list=PLAWtm5LwH30EtY9-Ne3fCnfaPpD73xaDp&index=3"
+        },
+        {
+          "title": "Exposition \"Entre mareas\" - Alba García",
+          "url": "https://studio.youtube.com/shorts/Q6OQK1iXKGA"
+        },
+        {
+          "title": "Exposition \"Kilometros de la vida\" Kichi García",
+          "url": "https://studio.youtube.com/shorts/6yqGqMSoTfI"
+        },
+        {
+          "title": "Exhibition - Yashiko y Hanami, La Guajira",
+          "url": "https://youtu.be/_-QFro94Zd4?si=N78zHO6sv6Bj1Elp"
         }
       ]
     },
@@ -45,10 +84,12 @@
       ]
     },
     "animation": {
-      "visible": true
+      "visible": true,
+      "videos": []
     },
     "podcast": {
-      "visible": false
+      "visible": false,
+      "videos": []
     }
   }
 }
