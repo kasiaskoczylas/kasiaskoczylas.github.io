@@ -34,12 +34,12 @@
       </header>
       <nav class="main-nav" aria-label="Main navigation">
         <a href="#bio-copy">bio</a>
-        <a href="#shorts-title" data-section-link="shorts">shorts</a>
-        <a href="#music-title" data-section-link="music-videos">music videos</a>
-        <a href="#corporate-title" data-section-link="corporate">corporate</a>
-        <a href="#animation-title" data-section-link="animation">animation</a>
-        <a href="#podcast-title" data-section-link="podcast">podcast</a>
-        <a href="#contact-title">cv/contact</a>
+        <a href="#shorts-title" data-section-link="shorts" data-title-nav="shorts">shorts</a>
+        <a href="#music-title" data-section-link="music-videos" data-title-nav="musicVideos">music videos</a>
+        <a href="#corporate-title" data-section-link="corporate" data-title-nav="corporate">corporate</a>
+        <a href="#animation-title" data-section-link="animation" data-title-nav="animation">animation</a>
+        <a href="#podcast-title" data-section-link="podcast" data-title-nav="podcast">podcast</a>
+        <a href="#contact-title" data-title-nav="contact">contact</a>
       </nav>
 
       <section class="bio section" id="bio" aria-label="Biography">
@@ -67,30 +67,30 @@
             src="images/bio-decoration.png"
             alt="Abstract silver sculptural form"
           />
-          <img class="portrait" src="images/artist-portrait.png" alt="Kasia working on a creative project" />
+          <img class="portrait" src="images/artist_portrait_v2.png" alt="Kasia in front of city buildings" />
         </div>
       </section>
 
       <section class="section gallery-section" id="shorts" aria-labelledby="shorts-title">
-        <h2 class="section-title" id="shorts-title">shorts</h2>
+        <h2 class="section-title" id="shorts-title" data-title-key="shorts"><span class="section-title-text">shorts</span></h2>
         <div class="tile-grid tile-grid-three portrait-tiles cms-video-list" data-cms-video-list="shorts" aria-label="Short film projects"></div>
       </section>
 
       <section class="section gallery-section wide-work music-video-section" id="music-videos" aria-labelledby="music-title">
         <div class="music-video-heading">
           <img class="floating-object" src="images/gallery-decoration.png" alt="" />
-          <h2 class="section-title" id="music-title">music videos</h2>
+          <h2 class="section-title" id="music-title" data-title-key="musicVideos"><span class="section-title-text">music videos</span></h2>
         </div>
         <div class="stacked-placeholders cms-video-list" data-cms-video-list="musicVideos" aria-label="Music video projects"></div>
       </section>
 
       <section class="section gallery-section wide-work compact-section" id="corporate" aria-labelledby="corporate-title">
-        <h2 class="section-title" id="corporate-title">corporate</h2>
+        <h2 class="section-title" id="corporate-title" data-title-key="corporate"><span class="section-title-text">corporate</span></h2>
         <div class="stacked-placeholders cms-video-list" data-cms-video-list="corporate" aria-label="Corporate projects"></div>
       </section>
 
       <section class="section gallery-section" id="animation" aria-labelledby="animation-title">
-        <h2 class="section-title" id="animation-title">animation</h2>
+        <h2 class="section-title" id="animation-title" data-title-key="animation"><span class="section-title-text">animation</span></h2>
         <div class="tile-grid tile-grid-three landscape-tiles cms-video-list" data-cms-video-list="animation" aria-label="Animation projects">
           <div class="work-placeholder" role="img" aria-label="Animation project image to be added"></div>
           <div class="work-placeholder" role="img" aria-label="Animation project image to be added"></div>
@@ -99,7 +99,7 @@
       </section>
 
       <section class="section gallery-section podcast-section" id="podcast" aria-labelledby="podcast-title">
-        <h2 class="section-title" id="podcast-title">podcast</h2>
+        <h2 class="section-title" id="podcast-title" data-title-key="podcast"><span class="section-title-text">podcast</span></h2>
         <div class="tile-grid tile-grid-three podcast-tiles cms-video-list" data-cms-video-list="podcast" aria-label="Podcast projects">
           <div class="work-placeholder" role="img" aria-label="Podcast project image to be added"></div>
           <div class="work-placeholder" role="img" aria-label="Podcast project image to be added"></div>
@@ -108,10 +108,10 @@
       </section>
 
       <footer class="contact" id="contact">
-        <h2 class="section-title" id="contact-title">cv/contact</h2>
+        <h2 class="section-title" id="contact-title" data-title-key="contact"><span class="section-title-text">contact</span></h2>
         <div class="contact-content">
           <div class="social-links" aria-label="Contact links">
-            <span>cv</span>
+            <a class="cv-label" data-cv-label href="documents/kasia-skoczylas-cv-en.pdf" target="_blank" rel="noreferrer" aria-label="View CV (PDF)">cv</a>
             <a href="https://www.youtube.com/@Kasiapostproduction" target="_blank" rel="noreferrer">youtube</a>
             <a href="mailto:skoczylas.kat@gmail.com">skoczylas.kat@gmail.com</a>
           </div>
@@ -178,6 +178,8 @@
       }
 
       function renderPortfolioSections(portfolio) {
+        applyPortfolioTitles(portfolio?.titles || {});
+
         for (const definition of cmsVideoSections) {
           const section = document.getElementById(definition.id);
           const navigationLink = sectionNavigation?.querySelector(`[data-section-link="${definition.id}"]`);
@@ -198,6 +200,65 @@
             cards.forEach((card) => videoList.append(card));
           }
         }
+      }
+
+      function applyPortfolioTitles(titles) {
+        const bioCopy = document.querySelector(".bio-copy");
+        const cvLabel = document.querySelector("[data-cv-label]");
+
+        for (const [key, settings] of Object.entries(titles)) {
+          const title = typeof settings?.text === "string" ? settings.text : "";
+          const size = Number(settings?.size);
+
+          if (key === "cv") {
+            if (cvLabel) {
+              if (title) cvLabel.textContent = title;
+              if (Number.isFinite(size)) {
+                cvLabel.dataset.titleSize = String(Math.max(1, Math.min(300, size)));
+              }
+            }
+            continue;
+          }
+
+          const heading = document.querySelector(`[data-title-key="${key}"]`);
+          const text = heading?.querySelector(".section-title-text");
+          const navigationLink = document.querySelector(`[data-title-nav="${key}"]`);
+          const alignment = Number(settings?.alignment);
+
+          if (text && title) {
+            text.textContent = title;
+            if (navigationLink) navigationLink.textContent = title;
+          }
+          if (heading && Number.isFinite(size)) {
+            heading.dataset.titleSize = String(Math.max(1, Math.min(300, size)));
+          }
+          if (heading && Number.isFinite(alignment)) {
+            heading.dataset.alignment = String(Math.max(-100, Math.min(100, alignment)));
+          }
+        }
+
+        const updateTitlePositions = () => {
+          const bioFontSize = Number.parseFloat(getComputedStyle(bioCopy).fontSize);
+          const cvSize = Number(cvLabel?.dataset.titleSize);
+          if (cvLabel && Number.isFinite(cvSize)) cvLabel.style.fontSize = `${bioFontSize * cvSize / 36}px`;
+
+          document.querySelectorAll(".section-title[data-alignment]").forEach((heading) => {
+            const text = heading.querySelector(".section-title-text");
+            if (!text) return;
+            const titleSize = Number(heading.dataset.titleSize);
+            if (Number.isFinite(titleSize)) heading.style.fontSize = `${bioFontSize * titleSize / 36}px`;
+            const availableWidth = heading.clientWidth;
+            const textWidth = text.getBoundingClientRect().width;
+            const alignment = Number(heading.dataset.alignment);
+            const travel = Math.max(0, availableWidth - textWidth);
+            const offset = travel * ((alignment + 100) / 200);
+            text.style.marginInlineStart = `${offset}px`;
+          });
+        };
+
+        updateTitlePositions();
+        document.fonts?.ready.then(updateTitlePositions);
+        window.addEventListener("resize", updateTitlePositions);
       }
 
       fetch("data/portfolio.json")

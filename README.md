@@ -18,8 +18,8 @@ A responsive, single-page portfolio for Kasia Skoczylas, hosted with GitHub Page
 | --- | --- |
 | `index.html` | Page structure and the small script that loads video data and controls section visibility. |
 | `styles.css` | Typography, layout, backgrounds, navigation, video presentation, and responsive styling. |
-| `data/portfolio.json` | Video titles and links, plus visibility settings for the existing portfolio sections. |
-| `.pages.yml` | Pages CMS configuration for editing the existing sections and their videos. |
+| `data/portfolio.json` | Editable section title text, sizes and alignments, video titles and links, plus section visibility. |
+| `.pages.yml` | Pages CMS configuration for editing section titles and layout, videos, and visibility. |
 | `images/` | Portfolio artwork, title graphics, portrait, background, and page icon. |
 
 ## Updating portfolio content
@@ -29,6 +29,9 @@ Pages CMS is configured to edit `data/portfolio.json`. It can be used to:
 - Add, remove, or update videos in Shorts, Music Videos, Corporate, Animation, and Podcast.
 - Change a video's title or YouTube link.
 - Show or hide an existing section. Hiding a section also hides its navigation link.
+- Change section title text, relative size, and alignment, including the contact title and CV label.
+
+Title sizes are Figma font-size values scaled against the Bio text size of 36 px. For example, `200` renders at `200 / 36` times the Bio text size. For section-title alignment, `-100` aligns the beginning of the text with the left edge of the video row, `0` centers it, and `100` aligns its end with the right edge.
 
 The CMS configuration supports the sections already in the site; adding a brand-new section requires a code change. Use a full YouTube video link, Shorts link, or `youtu.be` link. The page extracts the video ID and builds the embed automatically.
 
@@ -55,5 +58,5 @@ This repository has evolved through design and feature updates. It does not curr
 1. **Portfolio foundation** — created the single-page portfolio from the supplied visual design, with biography, project sections, contact area, and image assets.
 2. **Visual refinements** — added the Pixelify Sans typography and title artwork, refined the grid background, colors, spacing, alignment, mobile layout, and floating decorative forms.
 3. **Navigation and video presentation** — added the scrolling navigation treatment and embedded videos in the existing portfolio sections, including portrait and landscape layouts.
-4. **Pages CMS editing** — moved video titles, links, and section visibility into `data/portfolio.json` and configured Pages CMS to edit that content without changing the page layout code.
+4. **Pages CMS editing** — moved video titles, links, section visibility, title text, title size, and title alignment into `data/portfolio.json` and configured Pages CMS to edit that content without changing the page layout code.
 5. **Light color scheme support** — declared the site's light color scheme in HTML and CSS to reduce unwanted automatic dark-mode recoloring.

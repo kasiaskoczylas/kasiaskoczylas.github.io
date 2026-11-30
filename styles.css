@@ -183,19 +183,24 @@ a {
 }
 
 .section-title {
-  width: 82vw;
+  width: 100%;
   margin: 0 0 clamp(26px, 3.5vw, 46px);
   font-size: clamp(22px, 1.9vw, 27px);
   font-weight: 400;
   line-height: 1.2;
-  text-align: center;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.section-title-text {
+  display: inline-block;
 }
 
 .bio {
   --bio-content-height: clamp(320px, 34vw, 450px);
   --bio-content-top: clamp(64px, 8vw, 116px);
   display: grid;
-  grid-template-columns: 55% 36%;
+  grid-template-columns: 60% 36%;
   justify-content: space-between;
   align-items: stretch;
   min-height: auto;
@@ -209,7 +214,7 @@ a {
   flex-direction: column;
   justify-content: space-between;
   width: auto;
-  max-width: 540px;
+  max-width: 620px;
   height: var(--bio-content-height);
   font-size: clamp(17px, 1.55vw, 23px);
   line-height: 1.25;
@@ -391,6 +396,11 @@ a {
   text-underline-offset: 3px;
 }
 
+.social-links .cv-label {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .contact-form {
   display: grid;
   width: 100%;
@@ -491,7 +501,7 @@ a {
   }
 
   .gallery-section .section-title {
-    width: 88vw;
+    width: 100%;
   }
 
   .bio {
