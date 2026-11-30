@@ -13,6 +13,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 54px;
 }
 
 body {
@@ -33,8 +34,10 @@ a {
   width: 100%;
   min-height: 100vh;
   background-color: var(--paper);
-  background-image: url("images/grid-background.png");
-  background-repeat: repeat-y;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)),
+    url("images/portfolio-background.png");
+  background-repeat: no-repeat, no-repeat;
   background-position: center top;
   background-size: 100% auto;
   color: #000;
@@ -177,7 +180,6 @@ a {
 
 .section {
   position: relative;
-  scroll-margin-top: 72px;
 }
 
 .section-title {
@@ -437,6 +439,9 @@ a {
 }
 
 @media (max-width: 760px) {
+  html {
+    scroll-padding-top: 72px;
+  }
   body {
     font-size: 15px;
   }
@@ -487,10 +492,6 @@ a {
 
   .gallery-section .section-title {
     width: 88vw;
-  }
-
-  .section {
-    scroll-margin-top: 100px;
   }
 
   .bio {
@@ -560,8 +561,8 @@ a {
 }
 
 @media (max-width: 480px) {
-  .section {
-    scroll-margin-top: 130px;
+  html {
+    scroll-padding-top: 88px;
   }
 
   .hero {

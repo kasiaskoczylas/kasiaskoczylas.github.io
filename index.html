@@ -33,17 +33,17 @@
         </div>
       </header>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="#bio">bio</a>
-        <a href="#shorts">shorts</a>
-        <a href="#music-videos">music videos</a>
-        <a href="#corporate">corporate</a>
-        <a href="#animation">animation</a>
-        <a href="#podcast">podcast</a>
-        <a href="#contact">cv/contact</a>
+        <a href="#bio-copy">bio</a>
+        <a href="#shorts-title" data-section-link="shorts">shorts</a>
+        <a href="#music-title" data-section-link="music-videos">music videos</a>
+        <a href="#corporate-title" data-section-link="corporate">corporate</a>
+        <a href="#animation-title" data-section-link="animation">animation</a>
+        <a href="#podcast-title" data-section-link="podcast">podcast</a>
+        <a href="#contact-title">cv/contact</a>
       </nav>
 
       <section class="bio section" id="bio" aria-label="Biography">
-        <div class="bio-copy">
+        <div class="bio-copy" id="bio-copy">
           <p>
             I’m a creative professional with<br class="desktop-break" />
             6+ years of experience in<br class="desktop-break" />
@@ -108,7 +108,7 @@
       </section>
 
       <footer class="contact" id="contact">
-        <h2 class="section-title">cv/contact</h2>
+        <h2 class="section-title" id="contact-title">cv/contact</h2>
         <div class="contact-content">
           <div class="social-links" aria-label="Contact links">
             <span>cv</span>
@@ -180,7 +180,7 @@
       function renderPortfolioSections(portfolio) {
         for (const definition of cmsVideoSections) {
           const section = document.getElementById(definition.id);
-          const navigationLink = sectionNavigation?.querySelector(`a[href="#${definition.id}"]`);
+          const navigationLink = sectionNavigation?.querySelector(`[data-section-link="${definition.id}"]`);
           const videoList = section?.querySelector(`[data-cms-video-list="${definition.key}"]`);
           const sectionData = portfolio?.sections?.[definition.key] || {};
           const visible = sectionData.visible !== false;
