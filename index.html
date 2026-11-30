@@ -93,8 +93,6 @@
         <h2 class="section-title" id="animation-title" data-title-key="animation"><span class="section-title-text">animation</span></h2>
         <div class="tile-grid tile-grid-three landscape-tiles cms-video-list" data-cms-video-list="animation" aria-label="Animation projects">
           <img class="animation-piece" src="images/puerta_cerrada.gif" alt="Animated scene from Puerta Cerrada" />
-          <div class="work-placeholder" role="img" aria-label="Animation project image to be added"></div>
-          <div class="work-placeholder" role="img" aria-label="Animation project image to be added"></div>
         </div>
       </section>
 
@@ -205,6 +203,8 @@
       function applyPortfolioTitles(titles) {
         const bioCopy = document.querySelector(".bio-copy");
         const cvLabel = document.querySelector("[data-cv-label]");
+        const textMetricsCanvas = document.createElement("canvas");
+        const textMetricsContext = textMetricsCanvas.getContext("2d");
 
         for (const [key, settings] of Object.entries(titles)) {
           const title = typeof settings?.text === "string" ? settings.text : "";
@@ -242,7 +242,8 @@
           const cvSize = Number(cvLabel?.dataset.titleSize);
           if (cvLabel && Number.isFinite(cvSize)) cvLabel.style.fontSize = `${bioFontSize * cvSize / 36}px`;
 
-          document.querySelectorAll(".section-title[data-alignment]").forEach((heading) => {
+          const headings = [...document.querySelectorAll(".section-title[data-alignment]")];
+          headings.forEach((heading) => {
             const text = heading.querySelector(".section-title-text");
             if (!text) return;
             const titleSize = Number(heading.dataset.titleSize);
@@ -253,6 +254,34 @@
             const travel = Math.max(0, availableWidth - textWidth);
             const offset = travel * ((alignment + 100) / 200);
             text.style.marginInlineStart = `${offset}px`;
+          });
+
+          const textBottomInset = (heading) => {
+            const text = heading.querySelector(".section-title-text");
+            if (!text || !textMetricsContext) return 0;
+
+            const style = getComputedStyle(text);
+            const fontSize = Number.parseFloat(style.fontSize);
+            const lineHeight = Number.parseFloat(style.lineHeight);
+            if (!Number.isFinite(fontSize) || !Number.isFinite(lineHeight)) return 0;
+
+            textMetricsContext.font = `${style.fontStyle} ${style.fontWeight} ${fontSize}px ${style.fontFamily}`;
+            const metrics = textMetricsContext.measureText(text.textContent || "");
+            const fontAscent = metrics.fontBoundingBoxAscent || fontSize * 0.8;
+            const fontDescent = metrics.fontBoundingBoxDescent || fontSize * 0.2;
+            const lineBoxHeight = text.getBoundingClientRect().height;
+            const leading = Math.max(0, lineBoxHeight - fontAscent - fontDescent);
+            const baseline = leading / 2 + fontAscent;
+            const inkBottom = baseline + (metrics.actualBoundingBoxDescent || 0);
+            return Math.max(0, heading.getBoundingClientRect().bottom - text.getBoundingClientRect().top - inkBottom);
+          };
+
+          const animationHeading = document.getElementById("animation-title");
+          const animationInset = animationHeading ? textBottomInset(animationHeading) : 0;
+          const animationBaseGap = Math.min(46, Math.max(26, window.innerWidth * 0.035));
+          const targetVisibleGap = (animationBaseGap + animationInset) * 0.6;
+          headings.forEach((heading) => {
+            heading.style.marginBottom = `${targetVisibleGap - textBottomInset(heading)}px`;
           });
         };
 
