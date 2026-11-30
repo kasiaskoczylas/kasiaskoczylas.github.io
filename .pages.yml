@@ -1,3 +1,28 @@
+components:
+  sectionTitle:
+    type: object
+    fields:
+      - name: text
+        label: Title text
+        type: string
+        required: true
+      - name: size
+        label: Size (Figma px)
+        type: number
+        required: true
+        description: Enter the Figma font size. The Bio text is 36 px; this value scales against it (for example, 200 means 200/36 times the Bio size).
+        options:
+          min: 1
+          max: 300
+      - name: alignment
+        label: Alignment (-100 to 100)
+        type: number
+        required: true
+        description: -100 aligns to the first video, 0 centers the title, and 100 aligns its end to the last video.
+        options:
+          min: -100
+          max: 100
+
 content:
   - name: portfolio
     label: Portfolio videos and sections
@@ -9,6 +34,44 @@ content:
       rename: false
       delete: false
     fields:
+      - name: titles
+        label: Section title layout
+        type: object
+        fields:
+          - name: shorts
+            label: Shorts title
+            component: sectionTitle
+          - name: musicVideos
+            label: Music videos title
+            component: sectionTitle
+          - name: corporate
+            label: Corporate title
+            component: sectionTitle
+          - name: animation
+            label: Animation title
+            component: sectionTitle
+          - name: podcast
+            label: Podcast title
+            component: sectionTitle
+          - name: contact
+            label: Contact title
+            component: sectionTitle
+          - name: cv
+            label: CV label
+            type: object
+            fields:
+              - name: text
+                label: Label text
+                type: string
+                required: true
+              - name: size
+                label: Size (Figma px)
+                type: number
+                required: true
+                description: Enter the Figma font size. The Bio text is 36 px; this value scales against it.
+                options:
+                  min: 1
+                  max: 300
       - name: sections
         label: Existing website sections
         type: object
