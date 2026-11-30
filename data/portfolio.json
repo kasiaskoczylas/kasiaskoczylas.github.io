@@ -36,7 +36,7 @@
       ]
     },
     "animation": {
-      "visible": false
+      "visible": true
     },
     "podcast": {
       "visible": false
