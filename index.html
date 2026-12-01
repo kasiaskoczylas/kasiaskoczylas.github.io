@@ -208,6 +208,8 @@
           playerUrl.searchParams.delete("index");
           playerUrl.searchParams.set("playsinline", "1");
           playerUrl.searchParams.set("autoplay", "1");
+          playerUrl.searchParams.set("enablejsapi", "1");
+          playerUrl.searchParams.set("origin", window.location.origin);
         }
         iframe.src = playerUrl.toString();
         iframe.title = `Kasia Skoczylas — ${title || `video ${index + 1}`}`;
@@ -273,7 +275,16 @@
       videoModal.addEventListener("click", (event) => {
         if (event.target === videoModal) videoModal.close();
       });
-      videoModal.addEventListener("close", () => videoModalPlayer.replaceChildren());
+      videoModal.addEventListener("close", () => {
+        const player = videoModalPlayer.querySelector("iframe");
+        if (!player) return;
+        player.contentWindow?.postMessage(
+          JSON.stringify({ event: "command", func: "pauseVideo", args: [] }),
+          "https://www.youtube-nocookie.com"
+        );
+        player.src = "about:blank";
+        player.remove();
+      });
 
       function renderPortfolioSections(portfolio) {
         applyPortfolioTitles(portfolio?.titles || {});
