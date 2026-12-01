@@ -415,6 +415,11 @@ a {
   text-underline-offset: 3px;
 }
 
+.social-links a[href*="youtube.com"] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .social-links .cv-label {
   text-decoration: underline;
   text-underline-offset: 3px;
