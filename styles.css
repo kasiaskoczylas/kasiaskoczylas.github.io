@@ -174,7 +174,7 @@ a {
   margin-left: 0.3em;
   background: url("images/link-arrow.png") center / contain no-repeat;
   content: "";
-  vertical-align: -0.22em;
+  vertical-align: middle;
 }
 
 .main-nav a {
@@ -229,7 +229,7 @@ a {
   width: auto;
   max-width: 620px;
   height: var(--bio-content-height);
-  font-size: clamp(20.4px, 1.86vw, 27.6px);
+  font-size: clamp(22.8px, 2.08vw, 30.9px);
   line-height: 1.25;
 }
 
@@ -556,7 +556,7 @@ a {
     width: auto;
     height: var(--bio-content-height);
     padding: 0;
-    font-size: clamp(19.2px, 2.7vw, 21.6px);
+    font-size: clamp(21.5px, 3vw, 24.2px);
   }
 
   .bio-copy p {
