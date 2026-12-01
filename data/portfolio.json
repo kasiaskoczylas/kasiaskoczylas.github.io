@@ -48,8 +48,10 @@
           "url": "https://www.youtube.com/watch?v=6fStFyvgg08&list=PLAWtm5LwH30EtY9-Ne3fCnfaPpD73xaDp&index=2"
         },
         {
-          "title": "Short video 3",
-          "url": "https://www.youtube.com/watch?v=aeL0103xt-c&list=PLAWtm5LwH30EtY9-Ne3fCnfaPpD73xaDp&index=3"
+          "title": "Movement",
+          "url": "https://www.youtube.com/watch?v=aeL0103xt-c&list=PLAWtm5LwH30EtY9-Ne3fCnfaPpD73xaDp&index=3",
+          "preview": "videos/short movement.mp4",
+          "description": "A short movement-led piece exploring rhythm, gesture, and the way the body shapes a visual story."
         },
         {
           "title": "Exposition \"Entre mareas\" - Alba García",

@@ -100,6 +100,15 @@ content:
                     type: string
                     required: true
                     description: Paste a full YouTube watch, Shorts, or youtu.be link.
+                  - name: preview
+                    label: Hover preview video path
+                    type: string
+                    required: false
+                    description: Optional repository path to a muted MP4 clip, for example videos/short movement.mp4.
+                  - name: description
+                    label: Pop-up description
+                    type: string
+                    required: false
           - name: musicVideos
             label: Music Videos
             type: object

@@ -122,8 +122,23 @@
         </div>
       </footer>
     </main>
+    <dialog class="video-modal" id="video-modal" aria-labelledby="video-modal-title" aria-describedby="video-modal-description">
+      <div class="video-modal__layout">
+        <div class="video-modal__player"></div>
+        <aside class="video-modal__details">
+          <button class="video-modal__close" type="button" aria-label="Close video details">close ×</button>
+          <h2 id="video-modal-title"></h2>
+          <p id="video-modal-description"></p>
+        </aside>
+      </div>
+    </dialog>
     <script>
       const sectionNavigation = document.querySelector(".main-nav");
+      const videoModal = document.getElementById("video-modal");
+      const videoModalPlayer = videoModal.querySelector(".video-modal__player");
+      const videoModalTitle = document.getElementById("video-modal-title");
+      const videoModalDescription = document.getElementById("video-modal-description");
+      const videoModalClose = videoModal.querySelector(".video-modal__close");
       const cmsVideoSections = [
         { key: "shorts", id: "shorts", layout: "vertical" },
         { key: "musicVideos", id: "music-videos", layout: "horizontal" },
@@ -161,19 +176,80 @@
         const embedUrl = getYouTubeEmbedUrl(video?.url);
         if (!embedUrl) return null;
 
+        if (video?.preview) return createPreviewCard(video, layout, index, embedUrl);
+
         const card = document.createElement("div");
         card.className = `video-embed video-embed--${layout}`;
 
+        card.append(createYouTubePlayer(embedUrl, video.title, index));
+        return card;
+      }
+
+      function createYouTubePlayer(embedUrl, title, index, autoplay = false) {
         const iframe = document.createElement("iframe");
-        iframe.src = embedUrl;
-        iframe.title = `Kasia Skoczylas — ${video.title || `video ${index + 1}`}`;
-        iframe.loading = "lazy";
+        const playerUrl = new URL(embedUrl);
+        if (autoplay) playerUrl.searchParams.set("autoplay", "1");
+        iframe.src = playerUrl.toString();
+        iframe.title = `Kasia Skoczylas — ${title || `video ${index + 1}`}`;
+        iframe.loading = autoplay ? "eager" : "lazy";
         iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
         iframe.referrerPolicy = "strict-origin-when-cross-origin";
         iframe.allowFullscreen = true;
-        card.append(iframe);
+        return iframe;
+      }
+
+      function createPreviewCard(video, layout, index, embedUrl) {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `video-embed video-embed--${layout} video-preview`;
+        card.setAttribute("aria-label", `See more about ${video.title || `video ${index + 1}`}`);
+
+        const preview = document.createElement("video");
+        preview.src = video.preview;
+        preview.muted = true;
+        preview.loop = true;
+        preview.playsInline = true;
+        preview.preload = "metadata";
+        preview.setAttribute("aria-hidden", "true");
+
+        const callToAction = document.createElement("span");
+        callToAction.className = "video-preview__cta";
+        callToAction.setAttribute("aria-hidden", "true");
+        callToAction.textContent = "see more ↗";
+        card.append(preview, callToAction);
+
+        const playPreview = () => {
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          preview.play().catch(() => {});
+        };
+        const stopPreview = () => {
+          preview.pause();
+          preview.currentTime = 0;
+        };
+
+        card.addEventListener("pointerenter", playPreview);
+        card.addEventListener("pointerleave", stopPreview);
+        card.addEventListener("focus", playPreview);
+        card.addEventListener("blur", stopPreview);
+        card.addEventListener("click", () => {
+          stopPreview();
+          openVideoModal(video, embedUrl, index);
+        });
         return card;
       }
+
+      function openVideoModal(video, embedUrl, index) {
+        videoModalTitle.textContent = video.title || `Video ${index + 1}`;
+        videoModalDescription.textContent = video.description || "Watch the full project and explore more details about the work.";
+        videoModalPlayer.replaceChildren(createYouTubePlayer(embedUrl, video.title, index, true));
+        videoModal.showModal();
+      }
+
+      videoModalClose.addEventListener("click", () => videoModal.close());
+      videoModal.addEventListener("click", (event) => {
+        if (event.target === videoModal) videoModal.close();
+      });
+      videoModal.addEventListener("close", () => videoModalPlayer.replaceChildren());
 
       function renderPortfolioSections(portfolio) {
         applyPortfolioTitles(portfolio?.titles || {});
