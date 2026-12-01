@@ -105,8 +105,16 @@ content:
                     type: string
                     required: false
                     description: Optional repository path to a muted MP4 clip, for example videos/short movement.mp4.
-                  - name: description
-                    label: Pop-up description
+                  - name: overview
+                    label: Project overview
+                    type: string
+                    required: false
+                  - name: role
+                    label: My role
+                    type: string
+                    required: false
+                  - name: approach
+                    label: Creative approach
                     type: string
                     required: false
           - name: musicVideos

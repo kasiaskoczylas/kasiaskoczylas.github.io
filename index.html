@@ -122,13 +122,26 @@
         </div>
       </footer>
     </main>
-    <dialog class="video-modal" id="video-modal" aria-labelledby="video-modal-title" aria-describedby="video-modal-description">
+    <dialog class="video-modal" id="video-modal" aria-labelledby="video-modal-title" aria-describedby="video-modal-sections">
       <div class="video-modal__layout">
         <div class="video-modal__player"></div>
         <aside class="video-modal__details">
           <button class="video-modal__close" type="button" aria-label="Close video details">close ×</button>
           <h2 id="video-modal-title"></h2>
-          <p id="video-modal-description"></p>
+          <div class="video-modal__sections" id="video-modal-sections">
+            <section class="video-modal__section" data-modal-section="overview">
+              <h3>project</h3>
+              <p></p>
+            </section>
+            <section class="video-modal__section" data-modal-section="role">
+              <h3>my role</h3>
+              <p></p>
+            </section>
+            <section class="video-modal__section" data-modal-section="approach">
+              <h3>approach</h3>
+              <p></p>
+            </section>
+          </div>
         </aside>
       </div>
     </dialog>
@@ -137,8 +150,10 @@
       const videoModal = document.getElementById("video-modal");
       const videoModalPlayer = videoModal.querySelector(".video-modal__player");
       const videoModalTitle = document.getElementById("video-modal-title");
-      const videoModalDescription = document.getElementById("video-modal-description");
       const videoModalClose = videoModal.querySelector(".video-modal__close");
+      const videoModalSections = Object.fromEntries(
+        ["overview", "role", "approach"].map((key) => [key, videoModal.querySelector(`[data-modal-section="${key}"]`)])
+      );
       const cmsVideoSections = [
         { key: "shorts", id: "shorts", layout: "vertical" },
         { key: "musicVideos", id: "music-videos", layout: "horizontal" },
@@ -245,7 +260,11 @@
 
       function openVideoModal(video, embedUrl, index) {
         videoModalTitle.textContent = video.title || `Video ${index + 1}`;
-        videoModalDescription.textContent = video.description || "Watch the full project and explore more details about the work.";
+        for (const [key, section] of Object.entries(videoModalSections)) {
+          const text = typeof video[key] === "string" ? video[key].trim() : "";
+          section.hidden = !text;
+          section.querySelector("p").textContent = text;
+        }
         videoModalPlayer.replaceChildren(createYouTubePlayer(embedUrl, video.title, index, true));
         videoModal.showModal();
       }

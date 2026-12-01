@@ -447,6 +447,17 @@ a {
   font-weight: 400;
 }
 
+.video-modal__sections {
+  display: grid;
+  gap: 20px;
+}
+
+.video-modal__section h3 {
+  margin: 0 0 6px;
+  font-size: clamp(16px, 1.4vw, 19px);
+  font-weight: 500;
+}
+
 .video-modal__details p {
   margin: 0;
   font-size: clamp(17px, 1.5vw, 21px);
