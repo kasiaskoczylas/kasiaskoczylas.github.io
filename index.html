@@ -152,7 +152,10 @@
       const videoModalTitle = document.getElementById("video-modal-title");
       const videoModalClose = videoModal.querySelector(".video-modal__close");
       let videoModalOpener = null;
+      let activeModalPreview = null;
+      let activeModalAspectRatio = null;
       let suppressedPreviewCard = null;
+      const modalAspectRatios = { portrait: 9 / 16, landscape: 16 / 9, square: 1 };
       const videoModalSections = Object.fromEntries(
         ["overview", "role", "approach"].map((key) => [key, videoModal.querySelector(`[data-modal-section="${key}"]`)])
       );
@@ -237,7 +240,8 @@
         preview.setAttribute("aria-hidden", "true");
 
         const callToAction = document.createElement("span");
-        callToAction.className = "video-preview__cta";
+        const buttonTheme = video.buttonTheme === "light" ? "light" : "dark";
+        callToAction.className = `video-preview__cta video-preview__cta--${buttonTheme}`;
         callToAction.setAttribute("aria-hidden", "true");
         callToAction.textContent = "see more ↗";
         card.append(preview, callToAction);
@@ -268,6 +272,9 @@
 
       function openVideoModal(video, embedUrl, index, opener) {
         videoModalOpener = opener;
+        activeModalPreview = opener.querySelector("video");
+        activeModalAspectRatio = null;
+        videoModal.dataset.orientation = "portrait";
         videoModalTitle.textContent = video.title || `Video ${index + 1}`;
         for (const [key, section] of Object.entries(videoModalSections)) {
           const text = typeof video[key] === "string" ? video[key].trim() : "";
@@ -275,10 +282,49 @@
           section.querySelector("p").textContent = text;
         }
         videoModalPlayer.replaceChildren(createYouTubePlayer(embedUrl, video.title, index, true));
+
+        const applyPreviewOrientation = () => {
+          if (videoModalOpener !== opener) return false;
+
+          const manualOrientation = video.orientation;
+          let orientation;
+          let ratio;
+          if (manualOrientation && manualOrientation !== "auto" && modalAspectRatios[manualOrientation]) {
+            orientation = manualOrientation;
+            ratio = modalAspectRatios[manualOrientation];
+          } else if (activeModalPreview?.videoWidth && activeModalPreview.videoHeight) {
+            ratio = activeModalPreview.videoWidth / activeModalPreview.videoHeight;
+            orientation = ratio > 1.05 ? "landscape" : ratio < 0.95 ? "portrait" : "square";
+          } else {
+            return false;
+          }
+
+          videoModal.dataset.orientation = orientation;
+          activeModalAspectRatio = ratio;
+          requestAnimationFrame(updateVideoModalFrame);
+          return true;
+        };
+
+        if (!applyPreviewOrientation()) {
+          activeModalPreview?.addEventListener("loadedmetadata", applyPreviewOrientation, { once: true });
+        }
         videoModal.showModal();
+        requestAnimationFrame(updateVideoModalFrame);
         // Keep keyboard focus outside the YouTube iframe so Escape reaches the dialog.
         videoModalClose.focus({ preventScroll: true });
       }
+
+      function updateVideoModalFrame() {
+        const iframe = videoModalPlayer.querySelector("iframe");
+        if (!videoModal.open || !iframe || !activeModalAspectRatio) return;
+
+        const playerBounds = videoModalPlayer.getBoundingClientRect();
+        const width = Math.min(playerBounds.width, playerBounds.height * activeModalAspectRatio);
+        iframe.style.width = `${width}px`;
+        iframe.style.height = `${width / activeModalAspectRatio}px`;
+      }
+
+      window.addEventListener("resize", updateVideoModalFrame);
 
       videoModalClose.addEventListener("click", () => videoModal.close());
       videoModal.addEventListener("click", (event) => {
@@ -287,6 +333,8 @@
       videoModal.addEventListener("close", () => {
         suppressedPreviewCard = videoModalOpener;
         videoModalOpener = null;
+        activeModalPreview = null;
+        activeModalAspectRatio = null;
         const player = videoModalPlayer.querySelector("iframe");
         if (player) {
           player.contentWindow?.postMessage(
@@ -300,6 +348,7 @@
           preview.pause();
           preview.currentTime = 0;
         });
+        videoModal.removeAttribute("data-orientation");
       });
 
       function renderPortfolioSections(sectionsByKey, siteLayout) {

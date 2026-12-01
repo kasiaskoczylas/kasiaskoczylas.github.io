@@ -24,6 +24,29 @@ components:
         options:
           min: -100
           max: 100
+  previewButtonTheme:
+    type: select
+    default: dark
+    options:
+      values:
+        - value: dark
+          label: Dark button, light text
+        - value: light
+          label: Light button, dark text
+  videoOrientation:
+    type: select
+    default: auto
+    description: Auto uses the uploaded preview clip's dimensions. Choose an orientation manually if the YouTube video's shape differs from its preview.
+    options:
+      values:
+        - value: auto
+          label: Detect from preview clip
+        - value: portrait
+          label: Portrait
+        - value: landscape
+          label: Landscape
+        - value: square
+          label: Square
   portfolioVideo:
     type: object
     fields:
@@ -40,14 +63,19 @@ components:
         label: Hover preview clip (MP4)
         type: file
         required: false
-        description: Optional short, muted preview. Upload it here; it will be stored in this repository's
-          videos folder.
+        description: Optional short, muted preview. Upload it here; its dimensions determine the pop-up player orientation.
         options:
           media: videoPreviews
           categories:
             - video
           extensions:
             - mp4
+      - name: buttonTheme
+        label: Preview button theme
+        component: previewButtonTheme
+      - name: orientation
+        label: Pop-up player orientation
+        component: videoOrientation
   shortVideo:
     type: object
     fields:
@@ -64,14 +92,19 @@ components:
         label: Hover preview clip (MP4)
         type: file
         required: false
-        description: Optional short, muted preview. Upload it here; it will be stored in this repository's
-          videos folder.
+        description: Optional short, muted preview. Upload it here; its dimensions determine the pop-up player orientation.
         options:
           media: videoPreviews
           categories:
             - video
           extensions:
             - mp4
+      - name: buttonTheme
+        label: Preview button theme
+        component: previewButtonTheme
+      - name: orientation
+        label: Pop-up player orientation
+        component: videoOrientation
       - name: overview
         label: Project overview
         type: string
@@ -133,7 +166,7 @@ content:
             type: boolean
           - name: videos
             label: Videos
-            component: portfolioVideo
+            component: shortVideo
             list:
               collapsible:
                 collapsed: true
@@ -153,7 +186,7 @@ content:
             type: boolean
           - name: videos
             label: Videos
-            component: portfolioVideo
+            component: shortVideo
             list:
               collapsible:
                 collapsed: true

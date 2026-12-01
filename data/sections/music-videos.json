@@ -4,7 +4,8 @@
     {
       "title": "CAMINO DEL POCICO, Cuarteto Majao & Julián Sánchez",
       "url": "https://youtu.be/Cg9t852kMSI",
-      "preview": "/videos/CAMINO POCICO SHORT.mp4"
+      "preview": "/videos/CAMINO POCICO SHORT.mp4",
+      "buttonTheme": "dark"
     }
   ]
 }

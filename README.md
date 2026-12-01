@@ -30,7 +30,8 @@ Pages CMS separates editing into **Portfolio content** (with one entry for each 
 
 - Add, remove, or update videos in Shorts, Music Videos, Corporate, Animation, and Podcast.
 - Change a video's title or YouTube link.
-- Upload or select an optional MP4 hover preview. The clip is stored in `videos/` in the repository.
+- Upload or select an optional MP4 hover preview in `videos/`. Its dimensions determine the pop-up player orientation by default; the orientation can be overridden if the YouTube video's shape differs. Choose a dark or light preview button theme per video.
+- Add project overview, role, and creative approach details to Shorts, Music Videos, and Corporate entries.
 - Show or hide an existing section. Hiding a section also hides its navigation link.
 - Change section title text, relative size, and alignment, including the contact title and CV label.
 
