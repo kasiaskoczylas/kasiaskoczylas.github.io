@@ -2,6 +2,14 @@
   "visible": true,
   "videos": [
     {
+      "title": "Youth 4 change recap",
+      "url": "https://www.instagram.com/p/DZxuCUIjf7s/",
+      "preview": "/videos/dresden short.mp4",
+      "overview": "",
+      "role": "video postproduction, color correction",
+      "approach": "I applied music video formula to video blog material."
+    },
+    {
       "title": "Short video 1",
       "url": "https://www.youtube.com/watch?v=RyhNA_OqKrU&list=PLAWtm5LwH30EtY9-Ne3fCnfaPpD73xaDp"
     },
@@ -28,14 +36,6 @@
     {
       "title": "Exhibition - Yashiko y Hanami, La Guajira",
       "url": "https://youtu.be/_-QFro94Zd4?si=N78zHO6sv6Bj1Elp"
-    },
-    {
-      "title": "Youth 4 change recap",
-      "url": "https://www.instagram.com/p/DZxuCUIjf7s/",
-      "preview": "/videos/dresden short.mp4",
-      "overview": "",
-      "role": "video postproduction, color correction",
-      "approach": "I applied music video formula to video blog material."
     }
   ]
 }
