@@ -8,7 +8,7 @@ A responsive, single-page portfolio for Kasia Skoczylas, hosted with GitHub Page
 - Navigation links to Shorts, Music Videos, Corporate, Animation, Podcast, and CV/Contact.
 - A sticky navigation bar that gains a light translucent background while scrolling.
 - Responsive layouts for desktop and mobile, using Pixelify Sans for the page text.
-- YouTube video embeds, rendered from separate data files for each portfolio section. The embeds use YouTube's privacy-enhanced domain.
+- YouTube and Instagram video embeds, rendered from separate data files for each portfolio section. YouTube uses its privacy-enhanced embed domain; Instagram embeds hide the post caption.
 - A light color scheme declaration to discourage browsers from automatically recoloring the site in dark mode.
 - A contact form that opens the visitor's email app using `mailto:`; it does not send messages through a server.
 
@@ -37,7 +37,7 @@ Pages CMS separates editing into **Portfolio content** (with one entry for each 
 
 Title sizes are Figma font-size values scaled against the Bio text size of 36 px. For example, `200` renders at `200 / 36` times the Bio text size. For section-title alignment, `-100` aligns the beginning of the text with the left edge of the video row, `0` centers it, and `100` aligns its end with the right edge.
 
-The CMS configuration supports the sections already in the site; adding a brand-new section requires a code change. Use a full YouTube video link, Shorts link, or `youtu.be` link. The page extracts the video ID and builds the embed automatically. A preview clip is optional and is separate from the YouTube video shown in the pop-up.
+The CMS configuration supports the sections already in the site; adding a brand-new section requires a code change. Use a full YouTube video link, Shorts link, `youtu.be` link, or public Instagram post/Reel link. The page recognizes supported links and builds the embed automatically. A preview clip is optional and is separate from the video shown in the pop-up.
 
 To change the design, page text, or images, edit `index.html`, `styles.css`, or the files under `images/`. Keep image references in `index.html` in sync with the filenames in `images/`.
 

@@ -16,7 +16,7 @@ This is Kasia Skoczylas's static portfolio site, published with GitHub Pages at 
 
 ## Important files and content model
 
-- `index.html` contains the page structure and the JavaScript that loads portfolio data, builds YouTube embeds, and hides disabled sections and their navigation links.
+- `index.html` contains the page structure and the JavaScript that loads portfolio data, builds YouTube and Instagram embeds, and hides disabled sections and their navigation links.
 - `styles.css` contains visual styling, layout, breakpoints, and the sticky navigation behavior.
 - `data/sections/` contains one JSON file per existing portfolio section, with video titles, YouTube URLs, optional preview clip paths and project descriptions, plus section visibility.
 - `data/site-layout.json` holds section title text, sizes, and alignments.
@@ -26,7 +26,7 @@ This is Kasia Skoczylas's static portfolio site, published with GitHub Pages at 
 
 Pages CMS groups editing into portfolio content (with one editor entry per existing section) and site appearance. It edits the titles, size, and alignment for the existing portfolio sections and the CV label, along with video titles, links, optional MP4 hover clips, and visibility for Shorts, Music Videos, Corporate, Animation, and Podcast. Shorts, Music Videos, and Corporate also have editable project overview, role, and creative-approach fields. Preview clips upload into `videos/` and are referenced by their public `/videos/...` path; their dimensions determine whether the pop-up player is laid out for a landscape, portrait, or square video unless a per-video orientation override is selected. The preview button's dark/light theme is selected per video in Pages CMS. Title alignment ranges from -100 (left edge) through 0 (center) to 100 (right edge). Title sizes are Figma font-size values scaled against the Bio text size of 36 px; for example, `200` renders at `200 / 36` times the Bio text size. Hiding a section also hides its navigation link. Adding a new section is a code change: keep the navigation, section markup, JavaScript section definition, CMS configuration, and data shape in sync. Do not imply a new section can be created through the CMS unless that configuration has actually been added.
 
-When editing CMS video behavior, preserve support for YouTube watch links, Shorts links, and `youtu.be` links. The page uses YouTube's privacy-enhanced embed domain. Keep the video layout appropriate to its section (vertical tiles for Shorts and wide frames for horizontal video sections).
+When editing CMS video behavior, preserve support for YouTube watch links, Shorts links, `youtu.be` links, and public Instagram post/Reel links. The page uses YouTube's privacy-enhanced embed domain and hides Instagram captions in the embedded player. Keep the video layout appropriate to its section (vertical tiles for Shorts and wide frames for horizontal video sections).
 
 The contact form uses `mailto:` and opens the visitor's email app; it is not backed by a server. Do not describe it as a server-submitted form.
 

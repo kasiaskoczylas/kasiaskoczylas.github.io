@@ -55,10 +55,10 @@ components:
         type: string
         required: true
       - name: url
-        label: YouTube video link
+        label: Video link (YouTube or Instagram)
         type: string
         required: true
-        description: Paste a full YouTube watch, Shorts, or youtu.be link.
+        description: Paste a YouTube watch, Shorts, or youtu.be link, or a public Instagram post/Reel link.
       - name: preview
         label: Hover preview clip (MP4)
         type: file
@@ -84,10 +84,10 @@ components:
         type: string
         required: true
       - name: url
-        label: YouTube video link
+        label: Video link (YouTube or Instagram)
         type: string
         required: true
-        description: Paste a full YouTube watch, Shorts, or youtu.be link.
+        description: Paste a YouTube watch, Shorts, or youtu.be link, or a public Instagram post/Reel link.
       - name: preview
         label: Hover preview clip (MP4)
         type: file

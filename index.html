@@ -192,23 +192,50 @@
         }
       }
 
-      function createVideoCard(video, layout, index) {
-        const embedUrl = getYouTubeEmbedUrl(video?.url);
-        if (!embedUrl) return null;
+      function getInstagramEmbedUrl(rawUrl) {
+        try {
+          const url = new URL(rawUrl);
+          const hostname = url.hostname.toLowerCase().replace(/^www\./, "");
+          if (hostname !== "instagram.com" && hostname !== "m.instagram.com") return null;
 
-        if (video?.preview) return createPreviewCard(video, layout, index, embedUrl);
+          const [kind, shortcode] = url.pathname.split("/").filter(Boolean);
+          if (!["p", "reel", "tv"].includes(kind) || !/^[A-Za-z0-9_-]+$/.test(shortcode || "")) return null;
+
+          const embedUrl = new URL(`https://www.instagram.com/${kind}/${shortcode}/embed/`);
+          embedUrl.searchParams.set("hidecaption", "true");
+          return embedUrl.toString();
+        } catch {
+          return null;
+        }
+      }
+
+      function getVideoEmbed(rawUrl) {
+        const youtubeUrl = getYouTubeEmbedUrl(rawUrl);
+        if (youtubeUrl) return { provider: "youtube", url: youtubeUrl };
+
+        const instagramUrl = getInstagramEmbedUrl(rawUrl);
+        if (instagramUrl) return { provider: "instagram", url: instagramUrl };
+
+        return null;
+      }
+
+      function createVideoCard(video, layout, index) {
+        const embed = getVideoEmbed(video?.url);
+        if (!embed) return null;
+
+        if (video?.preview) return createPreviewCard(video, layout, index, embed);
 
         const card = document.createElement("div");
         card.className = `video-embed video-embed--${layout}`;
 
-        card.append(createYouTubePlayer(embedUrl, video.title, index));
+        card.append(createVideoPlayer(embed, video.title, index));
         return card;
       }
 
-      function createYouTubePlayer(embedUrl, title, index, autoplay = false) {
+      function createVideoPlayer(embed, title, index, autoplay = false) {
         const iframe = document.createElement("iframe");
-        const playerUrl = new URL(embedUrl);
-        if (autoplay) {
+        const playerUrl = new URL(embed.url);
+        if (embed.provider === "youtube" && autoplay) {
           playerUrl.searchParams.delete("list");
           playerUrl.searchParams.delete("index");
           playerUrl.searchParams.set("playsinline", "1");
@@ -225,7 +252,7 @@
         return iframe;
       }
 
-      function createPreviewCard(video, layout, index, embedUrl) {
+      function createPreviewCard(video, layout, index, embed) {
         const card = document.createElement("button");
         card.type = "button";
         card.className = `video-embed video-embed--${layout} video-preview`;
@@ -265,12 +292,12 @@
         card.addEventListener("blur", stopPreview);
         card.addEventListener("click", () => {
           stopPreview();
-          openVideoModal(video, embedUrl, index, card);
+          openVideoModal(video, embed, index, card);
         });
         return card;
       }
 
-      function openVideoModal(video, embedUrl, index, opener) {
+      function openVideoModal(video, embed, index, opener) {
         videoModalOpener = opener;
         activeModalPreview = opener.querySelector("video");
         activeModalAspectRatio = null;
@@ -281,7 +308,7 @@
           section.hidden = !text;
           section.querySelector("p").textContent = text;
         }
-        videoModalPlayer.replaceChildren(createYouTubePlayer(embedUrl, video.title, index, true));
+        videoModalPlayer.replaceChildren(createVideoPlayer(embed, video.title, index, true));
 
         const applyPreviewOrientation = () => {
           if (videoModalOpener !== opener) return false;
@@ -318,6 +345,21 @@
         const iframe = videoModalPlayer.querySelector("iframe");
         if (!videoModal.open || !iframe || !activeModalAspectRatio) return;
 
+        if (window.matchMedia("(min-width: 761px)").matches) {
+          const maxDialogWidth = Math.min(1200, window.innerWidth - 32);
+          const detailsWidth = maxDialogWidth >= 570 ? 320 : 250;
+          const maxPlayerWidth = Math.max(1, maxDialogWidth - detailsWidth);
+          const maxDialogHeight = Math.min(760, window.innerHeight - 32);
+          const videoHeight = Math.min(maxDialogHeight, maxPlayerWidth / activeModalAspectRatio);
+          const videoWidth = videoHeight * activeModalAspectRatio;
+
+          videoModal.style.width = `${videoWidth + detailsWidth}px`;
+          videoModal.style.height = `${videoHeight}px`;
+        } else {
+          videoModal.style.removeProperty("width");
+          videoModal.style.removeProperty("height");
+        }
+
         const playerBounds = videoModalPlayer.getBoundingClientRect();
         const width = Math.min(playerBounds.width, playerBounds.height * activeModalAspectRatio);
         iframe.style.width = `${width}px`;
@@ -337,10 +379,12 @@
         activeModalAspectRatio = null;
         const player = videoModalPlayer.querySelector("iframe");
         if (player) {
-          player.contentWindow?.postMessage(
-            JSON.stringify({ event: "command", func: "pauseVideo", args: [] }),
-            "https://www.youtube-nocookie.com"
-          );
+          if (player.src.startsWith("https://www.youtube-nocookie.com/")) {
+            player.contentWindow?.postMessage(
+              JSON.stringify({ event: "command", func: "pauseVideo", args: [] }),
+              "https://www.youtube-nocookie.com"
+            );
+          }
           player.src = "about:blank";
           player.remove();
         }
@@ -349,6 +393,8 @@
           preview.currentTime = 0;
         });
         videoModal.removeAttribute("data-orientation");
+        videoModal.style.removeProperty("width");
+        videoModal.style.removeProperty("height");
       });
 
       function renderPortfolioSections(sectionsByKey, siteLayout) {
