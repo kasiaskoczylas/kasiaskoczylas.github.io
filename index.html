@@ -157,11 +157,11 @@
         ["overview", "role", "approach"].map((key) => [key, videoModal.querySelector(`[data-modal-section="${key}"]`)])
       );
       const cmsVideoSections = [
-        { key: "shorts", id: "shorts", layout: "vertical" },
-        { key: "musicVideos", id: "music-videos", layout: "horizontal" },
-        { key: "corporate", id: "corporate", layout: "horizontal" },
-        { key: "animation", id: "animation", layout: "landscape" },
-        { key: "podcast", id: "podcast", layout: "tile" },
+        { key: "shorts", id: "shorts", layout: "vertical", dataPath: "data/sections/shorts.json" },
+        { key: "musicVideos", id: "music-videos", layout: "horizontal", dataPath: "data/sections/music-videos.json" },
+        { key: "corporate", id: "corporate", layout: "horizontal", dataPath: "data/sections/corporate.json" },
+        { key: "animation", id: "animation", layout: "landscape", dataPath: "data/sections/animation.json" },
+        { key: "podcast", id: "podcast", layout: "tile", dataPath: "data/sections/podcast.json" },
       ];
 
       function getYouTubeEmbedUrl(rawUrl) {
@@ -302,14 +302,14 @@
         });
       });
 
-      function renderPortfolioSections(portfolio, siteLayout) {
+      function renderPortfolioSections(sectionsByKey, siteLayout) {
         applyPortfolioTitles(siteLayout?.titles || {});
 
         for (const definition of cmsVideoSections) {
           const section = document.getElementById(definition.id);
           const navigationLink = sectionNavigation?.querySelector(`[data-section-link="${definition.id}"]`);
           const videoList = section?.querySelector(`[data-cms-video-list="${definition.key}"]`);
-          const sectionData = portfolio?.sections?.[definition.key] || {};
+          const sectionData = sectionsByKey?.[definition.key] || {};
           const visible = sectionData.visible !== false;
 
           if (section) section.hidden = !visible;
@@ -419,17 +419,22 @@
         window.addEventListener("resize", updateTitlePositions);
       }
 
+      const fetchJson = async (path, label) => {
+        const response = await fetch(path);
+        if (!response.ok) throw new Error(`${label} could not be loaded (${response.status})`);
+        return response.json();
+      };
+
       Promise.all([
-        fetch("data/portfolio.json").then((response) => {
-          if (!response.ok) throw new Error(`Portfolio content could not be loaded (${response.status})`);
-          return response.json();
-        }),
-        fetch("data/site-layout.json").then((response) => {
-          if (!response.ok) throw new Error(`Site layout could not be loaded (${response.status})`);
-          return response.json();
-        })
+        fetchJson("data/site-layout.json", "Site layout"),
+        ...cmsVideoSections.map((definition) => fetchJson(definition.dataPath, `${definition.key} content`))
       ])
-        .then(([portfolio, siteLayout]) => renderPortfolioSections(portfolio, siteLayout))
+        .then(([siteLayout, ...sectionData]) => {
+          const sectionsByKey = Object.fromEntries(
+            cmsVideoSections.map((definition, index) => [definition.key, sectionData[index]])
+          );
+          renderPortfolioSections(sectionsByKey, siteLayout);
+        })
         .catch((error) => console.error(error));
 
       if (sectionNavigation) {

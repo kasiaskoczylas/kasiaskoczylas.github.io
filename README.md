@@ -8,7 +8,7 @@ A responsive, single-page portfolio for Kasia Skoczylas, hosted with GitHub Page
 - Navigation links to Shorts, Music Videos, Corporate, Animation, Podcast, and CV/Contact.
 - A sticky navigation bar that gains a light translucent background while scrolling.
 - Responsive layouts for desktop and mobile, using Pixelify Sans for the page text.
-- YouTube video embeds, rendered from the portfolio data file. The embeds use YouTube's privacy-enhanced domain.
+- YouTube video embeds, rendered from separate data files for each portfolio section. The embeds use YouTube's privacy-enhanced domain.
 - A light color scheme declaration to discourage browsers from automatically recoloring the site in dark mode.
 - A contact form that opens the visitor's email app using `mailto:`; it does not send messages through a server.
 
@@ -18,7 +18,7 @@ A responsive, single-page portfolio for Kasia Skoczylas, hosted with GitHub Page
 | --- | --- |
 | `index.html` | Page structure and the small script that loads video data and controls section visibility. |
 | `styles.css` | Typography, layout, backgrounds, navigation, video presentation, and responsive styling. |
-| `data/portfolio.json` | Video titles, YouTube links, preview clip paths, descriptions, and section visibility. |
+| `data/sections/` | One JSON file per section, containing its visibility and video entries. |
 | `data/site-layout.json` | Editable section title text, sizes, and alignments. |
 | `videos/` | Short MP4 clips used as hover previews. |
 | `.pages.yml` | Pages CMS groups for portfolio content and site appearance, plus the video upload library. |
@@ -26,7 +26,7 @@ A responsive, single-page portfolio for Kasia Skoczylas, hosted with GitHub Page
 
 ## Updating portfolio content
 
-Pages CMS separates editing into **Portfolio content** and **Site appearance**. It can be used to:
+Pages CMS separates editing into **Portfolio content** (with one entry for each existing section) and **Site appearance**. It can be used to:
 
 - Add, remove, or update videos in Shorts, Music Videos, Corporate, Animation, and Podcast.
 - Change a video's title or YouTube link.
@@ -61,6 +61,6 @@ This repository has evolved through design and feature updates. It does not curr
 1. **Portfolio foundation** — created the single-page portfolio from the supplied visual design, with biography, project sections, contact area, and image assets.
 2. **Visual refinements** — added the Pixelify Sans typography and title artwork, refined the grid background, colors, spacing, alignment, mobile layout, and floating decorative forms.
 3. **Navigation and video presentation** — added the scrolling navigation treatment and embedded videos in the existing portfolio sections, including portrait and landscape layouts.
-4. **Pages CMS editing** — made video titles, links, section visibility, and title layout editable without changing page layout code. Video data and title layout live in separate JSON files.
+4. **Pages CMS editing** — made video titles, links, section visibility, and title layout editable without changing page layout code. Each portfolio section and site layout has its own JSON file and CMS entry.
 5. **Hover previews** — added short, optional MP4 previews that play on hover and open a YouTube player with project details when selected.
 6. **Light color scheme support** — declared the site's light color scheme in HTML and CSS to reduce unwanted automatic dark-mode recoloring.
