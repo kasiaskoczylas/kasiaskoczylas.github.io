@@ -302,8 +302,8 @@
         });
       });
 
-      function renderPortfolioSections(portfolio) {
-        applyPortfolioTitles(portfolio?.titles || {});
+      function renderPortfolioSections(portfolio, siteLayout) {
+        applyPortfolioTitles(siteLayout?.titles || {});
 
         for (const definition of cmsVideoSections) {
           const section = document.getElementById(definition.id);
@@ -419,12 +419,17 @@
         window.addEventListener("resize", updateTitlePositions);
       }
 
-      fetch("data/portfolio.json")
-        .then((response) => {
-          if (!response.ok) throw new Error(`Portfolio settings could not be loaded (${response.status})`);
+      Promise.all([
+        fetch("data/portfolio.json").then((response) => {
+          if (!response.ok) throw new Error(`Portfolio content could not be loaded (${response.status})`);
+          return response.json();
+        }),
+        fetch("data/site-layout.json").then((response) => {
+          if (!response.ok) throw new Error(`Site layout could not be loaded (${response.status})`);
           return response.json();
         })
-        .then(renderPortfolioSections)
+      ])
+        .then(([portfolio, siteLayout]) => renderPortfolioSections(portfolio, siteLayout))
         .catch((error) => console.error(error));
 
       if (sectionNavigation) {

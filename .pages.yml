@@ -23,195 +23,263 @@ components:
           min: -100
           max: 100
 
+media:
+  - name: videoPreviews
+    label: Hover preview clips
+    input: videos
+    output: /videos
+    categories: [video]
+    extensions: [mp4]
+
 content:
-  - name: portfolio
-    label: Portfolio videos and sections
-    type: file
-    path: data/portfolio.json
-    format: json
-    operations:
-      create: false
-      rename: false
-      delete: false
-    fields:
-      - name: titles
+  - name: portfolioContent
+    label: Portfolio content
+    type: group
+    items:
+      - name: portfolio
+        label: Videos and sections
+        type: file
+        path: data/portfolio.json
+        format: json
+        operations:
+          create: false
+          rename: false
+          delete: false
+        fields:
+          - name: sections
+            label: Existing website sections
+            type: object
+            fields:
+              - name: shorts
+                label: Shorts
+                type: object
+                fields:
+                  - name: visible
+                    label: Show this section and its navigation link
+                    type: boolean
+                  - name: videos
+                    label: Videos
+                    type: object
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: "{title}"
+                    fields:
+                      - name: title
+                        label: Video title
+                        type: string
+                        required: true
+                      - name: url
+                        label: YouTube video link
+                        type: string
+                        required: true
+                        description: Paste a full YouTube watch, Shorts, or youtu.be link.
+                      - name: preview
+                        label: Hover preview clip (MP4)
+                        type: file
+                        required: false
+                        description: Optional short, muted preview. Upload it here; it will be stored in this repository's videos folder.
+                        options:
+                          media: videoPreviews
+                          categories: [video]
+                          extensions: [mp4]
+                      - name: overview
+                        label: Project overview
+                        type: string
+                        required: false
+                      - name: role
+                        label: My role
+                        type: string
+                        required: false
+                      - name: approach
+                        label: Creative approach
+                        type: string
+                        required: false
+              - name: musicVideos
+                label: Music Videos
+                type: object
+                fields:
+                  - name: visible
+                    label: Show this section and its navigation link
+                    type: boolean
+                  - name: videos
+                    label: Videos
+                    type: object
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: "{title}"
+                    fields:
+                      - name: title
+                        label: Video title
+                        type: string
+                        required: true
+                      - name: url
+                        label: YouTube video link
+                        type: string
+                        required: true
+                        description: Paste a full YouTube watch, Shorts, or youtu.be link.
+                      - name: preview
+                        label: Hover preview clip (MP4)
+                        type: file
+                        required: false
+                        description: Optional short, muted preview. Upload it here; it will be stored in this repository's videos folder.
+                        options:
+                          media: videoPreviews
+                          categories: [video]
+                          extensions: [mp4]
+              - name: corporate
+                label: Corporate
+                type: object
+                fields:
+                  - name: visible
+                    label: Show this section and its navigation link
+                    type: boolean
+                  - name: videos
+                    label: Videos
+                    type: object
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: "{title}"
+                    fields:
+                      - name: title
+                        label: Video title
+                        type: string
+                        required: true
+                      - name: url
+                        label: YouTube video link
+                        type: string
+                        required: true
+                        description: Paste a full YouTube watch, Shorts, or youtu.be link.
+                      - name: preview
+                        label: Hover preview clip (MP4)
+                        type: file
+                        required: false
+                        description: Optional short, muted preview. Upload it here; it will be stored in this repository's videos folder.
+                        options:
+                          media: videoPreviews
+                          categories: [video]
+                          extensions: [mp4]
+              - name: animation
+                label: Animation
+                type: object
+                fields:
+                  - name: visible
+                    label: Show this section and its navigation link
+                    type: boolean
+                  - name: videos
+                    label: Videos
+                    type: object
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: "{title}"
+                    fields:
+                      - name: title
+                        label: Video title
+                        type: string
+                        required: true
+                      - name: url
+                        label: YouTube video link
+                        type: string
+                        required: true
+                        description: Paste a full YouTube watch, Shorts, or youtu.be link.
+                      - name: preview
+                        label: Hover preview clip (MP4)
+                        type: file
+                        required: false
+                        description: Optional short, muted preview. Upload it here; it will be stored in this repository's videos folder.
+                        options:
+                          media: videoPreviews
+                          categories: [video]
+                          extensions: [mp4]
+              - name: podcast
+                label: Podcast
+                type: object
+                fields:
+                  - name: visible
+                    label: Show this section and its navigation link
+                    type: boolean
+                  - name: videos
+                    label: Videos
+                    type: object
+                    list:
+                      collapsible:
+                        collapsed: true
+                        summary: "{title}"
+                    fields:
+                      - name: title
+                        label: Video title
+                        type: string
+                        required: true
+                      - name: url
+                        label: YouTube video link
+                        type: string
+                        required: true
+                        description: Paste a full YouTube watch, Shorts, or youtu.be link.
+                      - name: preview
+                        label: Hover preview clip (MP4)
+                        type: file
+                        required: false
+                        description: Optional short, muted preview. Upload it here; it will be stored in this repository's videos folder.
+                        options:
+                          media: videoPreviews
+                          categories: [video]
+                          extensions: [mp4]
+
+  - name: siteAppearance
+    label: Site appearance
+    type: group
+    items:
+      - name: siteLayout
         label: Section title layout
-        type: object
+        type: file
+        path: data/site-layout.json
+        format: json
+        operations:
+          create: false
+          rename: false
+          delete: false
         fields:
-          - name: shorts
-            label: Shorts title
-            component: sectionTitle
-          - name: musicVideos
-            label: Music videos title
-            component: sectionTitle
-          - name: corporate
-            label: Corporate title
-            component: sectionTitle
-          - name: animation
-            label: Animation title
-            component: sectionTitle
-          - name: podcast
-            label: Podcast title
-            component: sectionTitle
-          - name: contact
-            label: Contact title
-            component: sectionTitle
-          - name: cv
-            label: CV label
+          - name: titles
+            label: Section title layout
             type: object
             fields:
-              - name: text
-                label: Label text
-                type: string
-                required: true
-              - name: size
-                label: Size (Figma px)
-                type: number
-                required: true
-                description: Enter the Figma font size. The Bio text is 36 px; this value scales against it.
-                options:
-                  min: 1
-                  max: 300
-      - name: sections
-        label: Existing website sections
-        type: object
-        fields:
-          - name: shorts
-            label: Shorts
-            type: object
-            fields:
-              - name: visible
-                label: Show this section and its navigation link
-                type: boolean
-              - name: videos
-                label: Videos
+              - name: shorts
+                label: Shorts title
+                component: sectionTitle
+              - name: musicVideos
+                label: Music videos title
+                component: sectionTitle
+              - name: corporate
+                label: Corporate title
+                component: sectionTitle
+              - name: animation
+                label: Animation title
+                component: sectionTitle
+              - name: podcast
+                label: Podcast title
+                component: sectionTitle
+              - name: contact
+                label: Contact title
+                component: sectionTitle
+              - name: cv
+                label: CV label
                 type: object
-                list:
-                  collapsible:
-                    collapsed: true
-                    summary: "{title}"
                 fields:
-                  - name: title
-                    label: Video title
+                  - name: text
+                    label: Label text
                     type: string
                     required: true
-                  - name: url
-                    label: YouTube video link
-                    type: string
+                  - name: size
+                    label: Size (Figma px)
+                    type: number
                     required: true
-                    description: Paste a full YouTube watch, Shorts, or youtu.be link.
-                  - name: preview
-                    label: Hover preview video path
-                    type: string
-                    required: false
-                    description: Optional repository path to a muted MP4 clip, for example videos/short movement.mp4.
-                  - name: overview
-                    label: Project overview
-                    type: string
-                    required: false
-                  - name: role
-                    label: My role
-                    type: string
-                    required: false
-                  - name: approach
-                    label: Creative approach
-                    type: string
-                    required: false
-          - name: musicVideos
-            label: Music Videos
-            type: object
-            fields:
-              - name: visible
-                label: Show this section and its navigation link
-                type: boolean
-              - name: videos
-                label: Videos
-                type: object
-                list:
-                  collapsible:
-                    collapsed: true
-                    summary: "{title}"
-                fields:
-                  - name: title
-                    label: Video title
-                    type: string
-                    required: true
-                  - name: url
-                    label: YouTube video link
-                    type: string
-                    required: true
-                    description: Paste a full YouTube watch, Shorts, or youtu.be link.
-          - name: corporate
-            label: Corporate
-            type: object
-            fields:
-              - name: visible
-                label: Show this section and its navigation link
-                type: boolean
-              - name: videos
-                label: Videos
-                type: object
-                list:
-                  collapsible:
-                    collapsed: true
-                    summary: "{title}"
-                fields:
-                  - name: title
-                    label: Video title
-                    type: string
-                    required: true
-                  - name: url
-                    label: YouTube video link
-                    type: string
-                    required: true
-                    description: Paste a full YouTube watch, Shorts, or youtu.be link.
-          - name: animation
-            label: Animation
-            type: object
-            fields:
-              - name: visible
-                label: Show this section and its navigation link
-                type: boolean
-              - name: videos
-                label: Videos
-                type: object
-                list:
-                  collapsible:
-                    collapsed: true
-                    summary: "{title}"
-                fields:
-                  - name: title
-                    label: Video title
-                    type: string
-                    required: true
-                  - name: url
-                    label: YouTube video link
-                    type: string
-                    required: true
-                    description: Paste a full YouTube watch, Shorts, or youtu.be link.
-          - name: podcast
-            label: Podcast
-            type: object
-            fields:
-              - name: visible
-                label: Show this section and its navigation link
-                type: boolean
-              - name: videos
-                label: Videos
-                type: object
-                list:
-                  collapsible:
-                    collapsed: true
-                    summary: "{title}"
-                fields:
-                  - name: title
-                    label: Video title
-                    type: string
-                    required: true
-                  - name: url
-                    label: YouTube video link
-                    type: string
-                    required: true
+                    description: Enter the Figma font size. The Bio text is 36 px; this value scales against it.
+                    options:
+                      min: 1
+                      max: 300
 
 settings:
   content:

@@ -1,40 +1,4 @@
 {
-  "titles": {
-    "shorts": {
-      "text": "shorts",
-      "size": 200,
-      "alignment": -100
-    },
-    "musicVideos": {
-      "text": "music videos",
-      "size": 150,
-      "alignment": 75
-    },
-    "corporate": {
-      "text": "corporate",
-      "size": 128,
-      "alignment": -100
-    },
-    "animation": {
-      "text": "animation",
-      "size": 200,
-      "alignment": 100
-    },
-    "podcast": {
-      "text": "podcast",
-      "size": 140,
-      "alignment": -100
-    },
-    "contact": {
-      "text": "contact",
-      "size": 96,
-      "alignment": 100
-    },
-    "cv": {
-      "text": "CV",
-      "size": 147.2
-    }
-  },
   "sections": {
     "shorts": {
       "visible": true,
@@ -50,7 +14,7 @@
         {
           "title": "Movement Workshop",
           "url": "https://www.youtube.com/watch?v=aeL0103xt-c&list=PLAWtm5LwH30EtY9-Ne3fCnfaPpD73xaDp&index=3",
-          "preview": "videos/short movement.mp4",
+          "preview": "/videos/short movement.mp4",
           "overview": "A short film documenting a movement workshop and the energy shared between its participants.",
           "role": "Filming and editing, shaping the workshop footage into a concise, rhythmic piece.",
           "approach": "The pacing follows the participants’ gestures and shifts in movement, keeping the group dynamic at the center."
