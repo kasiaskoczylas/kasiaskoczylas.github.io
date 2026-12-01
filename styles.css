@@ -347,7 +347,7 @@ a {
 .video-preview::after {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.18);
+  background: rgba(0, 0, 0, 0.1);
   content: "";
   opacity: 0;
   transition: opacity 180ms ease;
@@ -356,15 +356,15 @@ a {
 .video-preview__cta {
   position: absolute;
   z-index: 1;
-  top: 50%;
+  bottom: clamp(18px, 2.4vw, 28px);
   left: 50%;
   padding: 10px 16px;
   border: 1px solid rgba(255, 255, 255, 0.8);
   border-radius: 2px;
-  background: rgba(40, 40, 40, 0.58);
+  background: rgba(40, 40, 40, 0.38);
   font-size: clamp(16px, 1.8vw, 22px);
   opacity: 0;
-  transform: translate(-50%, -50%);
+  transform: translateX(-50%);
   transition: opacity 180ms ease;
   white-space: nowrap;
 }

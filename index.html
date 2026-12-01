@@ -188,7 +188,12 @@
       function createYouTubePlayer(embedUrl, title, index, autoplay = false) {
         const iframe = document.createElement("iframe");
         const playerUrl = new URL(embedUrl);
-        if (autoplay) playerUrl.searchParams.set("autoplay", "1");
+        if (autoplay) {
+          playerUrl.searchParams.delete("list");
+          playerUrl.searchParams.delete("index");
+          playerUrl.searchParams.set("playsinline", "1");
+          playerUrl.searchParams.set("autoplay", "1");
+        }
         iframe.src = playerUrl.toString();
         iframe.title = `Kasia Skoczylas — ${title || `video ${index + 1}`}`;
         iframe.loading = autoplay ? "eager" : "lazy";
