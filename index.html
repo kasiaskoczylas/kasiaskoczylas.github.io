@@ -332,12 +332,15 @@
           if (manualOrientation && manualOrientation !== "auto" && modalAspectRatios[manualOrientation]) {
             orientation = manualOrientation;
             ratio = modalAspectRatios[manualOrientation];
-          } else if (orientationSource?.videoWidth && orientationSource.videoHeight) {
-            ratio = orientationSource.videoWidth / orientationSource.videoHeight;
+          } else if (modalVideo?.videoWidth && modalVideo.videoHeight) {
+            ratio = modalVideo.videoWidth / modalVideo.videoHeight;
             orientation = ratio > 1.05 ? "landscape" : ratio < 0.95 ? "portrait" : "square";
           } else if (embed.provider === "instagram") {
             orientation = "portrait";
             ratio = modalAspectRatios.portrait;
+          } else if (orientationSource?.videoWidth && orientationSource.videoHeight) {
+            ratio = orientationSource.videoWidth / orientationSource.videoHeight;
+            orientation = ratio > 1.05 ? "landscape" : ratio < 0.95 ? "portrait" : "square";
           } else {
             return false;
           }
