@@ -166,6 +166,11 @@
         { key: "animation", id: "animation", layout: "landscape", dataPath: "data/sections/animation.json" },
         { key: "podcast", id: "podcast", layout: "tile", dataPath: "data/sections/podcast.json" },
       ];
+      const videoSectionLabels = {
+        shorts: "shorts",
+        musicVideos: "music videos",
+        corporate: "corporate",
+      };
 
       function getYouTubeEmbedUrl(rawUrl) {
         try {
@@ -468,7 +473,8 @@
                 cards.forEach((card, index) => {
                   card.hidden = !expanded && index >= limit;
                 });
-                toggle.textContent = expanded ? "see less" : "see more";
+                const action = expanded ? "show fewer" : "show more";
+                toggle.textContent = `${action} ${videoSectionLabels[definition.key] || definition.key}`;
                 toggle.setAttribute("aria-expanded", String(expanded));
               };
               toggle.addEventListener("click", () => {
