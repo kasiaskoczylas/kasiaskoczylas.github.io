@@ -122,14 +122,46 @@
         </div>
       </footer>
     </main>
+    <dialog class="video-modal" id="video-modal" aria-labelledby="video-modal-title" aria-describedby="video-modal-sections">
+      <div class="video-modal__layout">
+        <div class="video-modal__player"></div>
+        <aside class="video-modal__details">
+          <button class="video-modal__close" type="button" aria-label="Close video details">close ×</button>
+          <h2 id="video-modal-title"></h2>
+          <div class="video-modal__sections" id="video-modal-sections">
+            <section class="video-modal__section" data-modal-section="overview">
+              <h3>project</h3>
+              <p></p>
+            </section>
+            <section class="video-modal__section" data-modal-section="role">
+              <h3>my role</h3>
+              <p></p>
+            </section>
+            <section class="video-modal__section" data-modal-section="approach">
+              <h3>approach</h3>
+              <p></p>
+            </section>
+          </div>
+        </aside>
+      </div>
+    </dialog>
     <script>
       const sectionNavigation = document.querySelector(".main-nav");
+      const videoModal = document.getElementById("video-modal");
+      const videoModalPlayer = videoModal.querySelector(".video-modal__player");
+      const videoModalTitle = document.getElementById("video-modal-title");
+      const videoModalClose = videoModal.querySelector(".video-modal__close");
+      let videoModalOpener = null;
+      let suppressedPreviewCard = null;
+      const videoModalSections = Object.fromEntries(
+        ["overview", "role", "approach"].map((key) => [key, videoModal.querySelector(`[data-modal-section="${key}"]`)])
+      );
       const cmsVideoSections = [
-        { key: "shorts", id: "shorts", layout: "vertical" },
-        { key: "musicVideos", id: "music-videos", layout: "horizontal" },
-        { key: "corporate", id: "corporate", layout: "horizontal" },
-        { key: "animation", id: "animation", layout: "landscape" },
-        { key: "podcast", id: "podcast", layout: "tile" },
+        { key: "shorts", id: "shorts", layout: "vertical", dataPath: "data/sections/shorts.json" },
+        { key: "musicVideos", id: "music-videos", layout: "horizontal", dataPath: "data/sections/music-videos.json" },
+        { key: "corporate", id: "corporate", layout: "horizontal", dataPath: "data/sections/corporate.json" },
+        { key: "animation", id: "animation", layout: "landscape", dataPath: "data/sections/animation.json" },
+        { key: "podcast", id: "podcast", layout: "tile", dataPath: "data/sections/podcast.json" },
       ];
 
       function getYouTubeEmbedUrl(rawUrl) {
@@ -161,28 +193,123 @@
         const embedUrl = getYouTubeEmbedUrl(video?.url);
         if (!embedUrl) return null;
 
+        if (video?.preview) return createPreviewCard(video, layout, index, embedUrl);
+
         const card = document.createElement("div");
         card.className = `video-embed video-embed--${layout}`;
 
-        const iframe = document.createElement("iframe");
-        iframe.src = embedUrl;
-        iframe.title = `Kasia Skoczylas — ${video.title || `video ${index + 1}`}`;
-        iframe.loading = "lazy";
-        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-        iframe.referrerPolicy = "strict-origin-when-cross-origin";
-        iframe.allowFullscreen = true;
-        card.append(iframe);
+        card.append(createYouTubePlayer(embedUrl, video.title, index));
         return card;
       }
 
-      function renderPortfolioSections(portfolio) {
-        applyPortfolioTitles(portfolio?.titles || {});
+      function createYouTubePlayer(embedUrl, title, index, autoplay = false) {
+        const iframe = document.createElement("iframe");
+        const playerUrl = new URL(embedUrl);
+        if (autoplay) {
+          playerUrl.searchParams.delete("list");
+          playerUrl.searchParams.delete("index");
+          playerUrl.searchParams.set("playsinline", "1");
+          playerUrl.searchParams.set("autoplay", "1");
+          playerUrl.searchParams.set("enablejsapi", "1");
+          playerUrl.searchParams.set("origin", window.location.origin);
+        }
+        iframe.src = playerUrl.toString();
+        iframe.title = `Kasia Skoczylas — ${title || `video ${index + 1}`}`;
+        iframe.loading = autoplay ? "eager" : "lazy";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.allowFullscreen = true;
+        return iframe;
+      }
+
+      function createPreviewCard(video, layout, index, embedUrl) {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `video-embed video-embed--${layout} video-preview`;
+        card.setAttribute("aria-label", `See more about ${video.title || `video ${index + 1}`}`);
+
+        const preview = document.createElement("video");
+        preview.src = video.preview;
+        preview.muted = true;
+        preview.loop = true;
+        preview.playsInline = true;
+        preview.preload = "metadata";
+        preview.setAttribute("aria-hidden", "true");
+
+        const callToAction = document.createElement("span");
+        callToAction.className = "video-preview__cta";
+        callToAction.setAttribute("aria-hidden", "true");
+        callToAction.textContent = "see more ↗";
+        card.append(preview, callToAction);
+
+        const playPreview = () => {
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          preview.play().catch(() => {});
+        };
+        const stopPreview = () => {
+          preview.pause();
+          preview.currentTime = 0;
+        };
+
+        card.addEventListener("pointerenter", () => {
+          if (card !== suppressedPreviewCard) playPreview();
+        });
+        card.addEventListener("pointerleave", () => {
+          if (card === suppressedPreviewCard) suppressedPreviewCard = null;
+          stopPreview();
+        });
+        card.addEventListener("blur", stopPreview);
+        card.addEventListener("click", () => {
+          stopPreview();
+          openVideoModal(video, embedUrl, index, card);
+        });
+        return card;
+      }
+
+      function openVideoModal(video, embedUrl, index, opener) {
+        videoModalOpener = opener;
+        videoModalTitle.textContent = video.title || `Video ${index + 1}`;
+        for (const [key, section] of Object.entries(videoModalSections)) {
+          const text = typeof video[key] === "string" ? video[key].trim() : "";
+          section.hidden = !text;
+          section.querySelector("p").textContent = text;
+        }
+        videoModalPlayer.replaceChildren(createYouTubePlayer(embedUrl, video.title, index, true));
+        videoModal.showModal();
+        // Keep keyboard focus outside the YouTube iframe so Escape reaches the dialog.
+        videoModalClose.focus({ preventScroll: true });
+      }
+
+      videoModalClose.addEventListener("click", () => videoModal.close());
+      videoModal.addEventListener("click", (event) => {
+        if (event.target === videoModal) videoModal.close();
+      });
+      videoModal.addEventListener("close", () => {
+        suppressedPreviewCard = videoModalOpener;
+        videoModalOpener = null;
+        const player = videoModalPlayer.querySelector("iframe");
+        if (player) {
+          player.contentWindow?.postMessage(
+            JSON.stringify({ event: "command", func: "pauseVideo", args: [] }),
+            "https://www.youtube-nocookie.com"
+          );
+          player.src = "about:blank";
+          player.remove();
+        }
+        document.querySelectorAll(".video-preview video").forEach((preview) => {
+          preview.pause();
+          preview.currentTime = 0;
+        });
+      });
+
+      function renderPortfolioSections(sectionsByKey, siteLayout) {
+        applyPortfolioTitles(siteLayout?.titles || {});
 
         for (const definition of cmsVideoSections) {
           const section = document.getElementById(definition.id);
           const navigationLink = sectionNavigation?.querySelector(`[data-section-link="${definition.id}"]`);
           const videoList = section?.querySelector(`[data-cms-video-list="${definition.key}"]`);
-          const sectionData = portfolio?.sections?.[definition.key] || {};
+          const sectionData = sectionsByKey?.[definition.key] || {};
           const visible = sectionData.visible !== false;
 
           if (section) section.hidden = !visible;
@@ -292,12 +419,22 @@
         window.addEventListener("resize", updateTitlePositions);
       }
 
-      fetch("data/portfolio.json")
-        .then((response) => {
-          if (!response.ok) throw new Error(`Portfolio settings could not be loaded (${response.status})`);
-          return response.json();
+      const fetchJson = async (path, label) => {
+        const response = await fetch(path);
+        if (!response.ok) throw new Error(`${label} could not be loaded (${response.status})`);
+        return response.json();
+      };
+
+      Promise.all([
+        fetchJson("data/site-layout.json", "Site layout"),
+        ...cmsVideoSections.map((definition) => fetchJson(definition.dataPath, `${definition.key} content`))
+      ])
+        .then(([siteLayout, ...sectionData]) => {
+          const sectionsByKey = Object.fromEntries(
+            cmsVideoSections.map((definition, index) => [definition.key, sectionData[index]])
+          );
+          renderPortfolioSections(sectionsByKey, siteLayout);
         })
-        .then(renderPortfolioSections)
         .catch((error) => console.error(error));
 
       if (sectionNavigation) {
