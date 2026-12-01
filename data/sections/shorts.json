@@ -1,5 +1,6 @@
 {
   "visible": true,
+  "initialVideoLimit": 6,
   "videos": [
     {
       "title": "Youth 4 change recap",

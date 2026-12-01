@@ -1,5 +1,6 @@
 {
   "visible": true,
+  "initialVideoLimit": 2,
   "videos": [
     {
       "title": "Corporate video - La Guajira",
