@@ -384,7 +384,7 @@ a {
 }
 
 .video-modal {
-  width: min(760px, calc(100vw - 32px), calc(56.25vh + 302px));
+  width: min(747.5px, calc(100vw - 32px), calc(56.25vh + 302px));
   height: min(760px, calc(100vh - 32px));
   max-width: none;
   max-height: none;
