@@ -36,11 +36,11 @@ components:
   videoOrientation:
     type: select
     default: auto
-    description: Auto uses the uploaded preview clip's dimensions; Instagram embeds default to portrait. Choose an orientation manually if the embedded video's shape differs.
+    description: Auto uses the full video file when present, otherwise the preview clip; Instagram embeds default to portrait when neither is uploaded. Choose an orientation manually if needed.
     options:
       values:
         - value: auto
-          label: Detect from preview clip
+          label: Detect from video file or preview
         - value: portrait
           label: Portrait
         - value: landscape
@@ -59,11 +59,22 @@ components:
         type: string
         required: true
         description: Paste a YouTube watch, Shorts, or youtu.be link, or a public Instagram post/Reel link.
+      - name: fullVideo
+        label: Full video file (MP4)
+        type: file
+        required: false
+        description: Optional full-length video. When provided, it opens in a clean player instead of the YouTube or Instagram embed.
+        options:
+          media: portfolioVideos
+          categories:
+            - video
+          extensions:
+            - mp4
       - name: preview
         label: Hover preview clip (MP4)
         type: file
         required: false
-        description: Optional short, muted preview. Upload it here; its dimensions determine the pop-up player orientation.
+        description: Optional short, muted hover preview. Upload a full video file separately for clean playback without platform UI.
         options:
           media: videoPreviews
           categories:
@@ -88,11 +99,22 @@ components:
         type: string
         required: true
         description: Paste a YouTube watch, Shorts, or youtu.be link, or a public Instagram post/Reel link.
+      - name: fullVideo
+        label: Full video file (MP4)
+        type: file
+        required: false
+        description: Optional full-length video. When provided, it opens in a clean player instead of the YouTube or Instagram embed.
+        options:
+          media: portfolioVideos
+          categories:
+            - video
+          extensions:
+            - mp4
       - name: preview
         label: Hover preview clip (MP4)
         type: file
         required: false
-        description: Optional short, muted preview. Upload it here; its dimensions determine the pop-up player orientation.
+        description: Optional short, muted hover preview. Upload a full video file separately for clean playback without platform UI.
         options:
           media: videoPreviews
           categories:
@@ -118,6 +140,14 @@ components:
         type: string
         required: false
 media:
+  - name: portfolioVideos
+    label: Full-length portfolio videos
+    input: videos
+    output: /videos
+    categories:
+      - video
+    extensions:
+      - mp4
   - name: videoPreviews
     label: Hover preview clips
     input: videos
