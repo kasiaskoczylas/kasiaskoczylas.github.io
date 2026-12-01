@@ -151,6 +151,8 @@
       const videoModalPlayer = videoModal.querySelector(".video-modal__player");
       const videoModalTitle = document.getElementById("video-modal-title");
       const videoModalClose = videoModal.querySelector(".video-modal__close");
+      let videoModalOpener = null;
+      let suppressedPreviewCard = null;
       const videoModalSections = Object.fromEntries(
         ["overview", "role", "approach"].map((key) => [key, videoModal.querySelector(`[data-modal-section="${key}"]`)])
       );
@@ -249,18 +251,23 @@
           preview.currentTime = 0;
         };
 
-        card.addEventListener("pointerenter", playPreview);
-        card.addEventListener("pointerleave", stopPreview);
-        card.addEventListener("focus", playPreview);
+        card.addEventListener("pointerenter", () => {
+          if (card !== suppressedPreviewCard) playPreview();
+        });
+        card.addEventListener("pointerleave", () => {
+          if (card === suppressedPreviewCard) suppressedPreviewCard = null;
+          stopPreview();
+        });
         card.addEventListener("blur", stopPreview);
         card.addEventListener("click", () => {
           stopPreview();
-          openVideoModal(video, embedUrl, index);
+          openVideoModal(video, embedUrl, index, card);
         });
         return card;
       }
 
-      function openVideoModal(video, embedUrl, index) {
+      function openVideoModal(video, embedUrl, index, opener) {
+        videoModalOpener = opener;
         videoModalTitle.textContent = video.title || `Video ${index + 1}`;
         for (const [key, section] of Object.entries(videoModalSections)) {
           const text = typeof video[key] === "string" ? video[key].trim() : "";
@@ -269,6 +276,8 @@
         }
         videoModalPlayer.replaceChildren(createYouTubePlayer(embedUrl, video.title, index, true));
         videoModal.showModal();
+        // Keep keyboard focus outside the YouTube iframe so Escape reaches the dialog.
+        videoModalClose.focus({ preventScroll: true });
       }
 
       videoModalClose.addEventListener("click", () => videoModal.close());
@@ -276,14 +285,21 @@
         if (event.target === videoModal) videoModal.close();
       });
       videoModal.addEventListener("close", () => {
+        suppressedPreviewCard = videoModalOpener;
+        videoModalOpener = null;
         const player = videoModalPlayer.querySelector("iframe");
-        if (!player) return;
-        player.contentWindow?.postMessage(
-          JSON.stringify({ event: "command", func: "pauseVideo", args: [] }),
-          "https://www.youtube-nocookie.com"
-        );
-        player.src = "about:blank";
-        player.remove();
+        if (player) {
+          player.contentWindow?.postMessage(
+            JSON.stringify({ event: "command", func: "pauseVideo", args: [] }),
+            "https://www.youtube-nocookie.com"
+          );
+          player.src = "about:blank";
+          player.remove();
+        }
+        document.querySelectorAll(".video-preview video").forEach((preview) => {
+          preview.pause();
+          preview.currentTime = 0;
+        });
       });
 
       function renderPortfolioSections(portfolio) {
