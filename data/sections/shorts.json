@@ -1,5 +1,6 @@
 {
   "visible": true,
+  "initialVideoLimit": 6,
   "videos": [
     {
       "title": "Youth 4 change recap",
@@ -7,7 +8,8 @@
       "preview": "/videos/dresden short.mp4",
       "overview": "",
       "role": "video postproduction, color correction",
-      "approach": "I applied music video formula to video blog material."
+      "approach": "I applied music video formula to video blog material.",
+      "buttonTheme": "dark"
     },
     {
       "title": "Short video 2",
@@ -19,7 +21,9 @@
       "preview": "/videos/short movement.mp4",
       "overview": "A short film documenting a movement workshop and the energy shared between its participants.",
       "role": "Filming and editing, shaping the workshop footage into a concise, rhythmic piece.",
-      "approach": "The pacing follows the participants’ gestures and shifts in movement, keeping the group dynamic at the center."
+      "approach": "The pacing follows the participants’ gestures and shifts in movement, keeping the group dynamic at the center.",
+      "buttonTheme": "dark",
+      "orientation": "portrait"
     },
     {
       "title": "Exposition \"Entre mareas\" - Alba García",

@@ -152,17 +152,25 @@
       const videoModalTitle = document.getElementById("video-modal-title");
       const videoModalClose = videoModal.querySelector(".video-modal__close");
       let videoModalOpener = null;
+      let activeModalPreview = null;
+      let activeModalAspectRatio = null;
       let suppressedPreviewCard = null;
+      const modalAspectRatios = { portrait: 9 / 16, landscape: 16 / 9, square: 1 };
       const videoModalSections = Object.fromEntries(
         ["overview", "role", "approach"].map((key) => [key, videoModal.querySelector(`[data-modal-section="${key}"]`)])
       );
       const cmsVideoSections = [
-        { key: "shorts", id: "shorts", layout: "vertical", dataPath: "data/sections/shorts.json" },
-        { key: "musicVideos", id: "music-videos", layout: "horizontal", dataPath: "data/sections/music-videos.json" },
-        { key: "corporate", id: "corporate", layout: "horizontal", dataPath: "data/sections/corporate.json" },
+        { key: "shorts", id: "shorts", layout: "vertical", dataPath: "data/sections/shorts.json", defaultVisibleVideoLimit: 6 },
+        { key: "musicVideos", id: "music-videos", layout: "horizontal", dataPath: "data/sections/music-videos.json", defaultVisibleVideoLimit: 2 },
+        { key: "corporate", id: "corporate", layout: "horizontal", dataPath: "data/sections/corporate.json", defaultVisibleVideoLimit: 2 },
         { key: "animation", id: "animation", layout: "landscape", dataPath: "data/sections/animation.json" },
         { key: "podcast", id: "podcast", layout: "tile", dataPath: "data/sections/podcast.json" },
       ];
+      const videoSectionLabels = {
+        shorts: "shorts",
+        musicVideos: "music videos",
+        corporate: "corporate",
+      };
 
       function getYouTubeEmbedUrl(rawUrl) {
         try {
@@ -189,23 +197,61 @@
         }
       }
 
-      function createVideoCard(video, layout, index) {
-        const embedUrl = getYouTubeEmbedUrl(video?.url);
-        if (!embedUrl) return null;
+      function getInstagramEmbedUrl(rawUrl) {
+        try {
+          const url = new URL(rawUrl);
+          const hostname = url.hostname.toLowerCase().replace(/^www\./, "");
+          if (hostname !== "instagram.com" && hostname !== "m.instagram.com") return null;
 
-        if (video?.preview) return createPreviewCard(video, layout, index, embedUrl);
+          const [kind, shortcode] = url.pathname.split("/").filter(Boolean);
+          if (!["p", "reel", "tv"].includes(kind) || !/^[A-Za-z0-9_-]+$/.test(shortcode || "")) return null;
+
+          const embedUrl = new URL(`https://www.instagram.com/${kind}/${shortcode}/embed/`);
+          embedUrl.searchParams.set("hidecaption", "true");
+          return embedUrl.toString();
+        } catch {
+          return null;
+        }
+      }
+
+      function getVideoEmbed(rawUrl) {
+        const youtubeUrl = getYouTubeEmbedUrl(rawUrl);
+        if (youtubeUrl) return { provider: "youtube", url: youtubeUrl };
+
+        const instagramUrl = getInstagramEmbedUrl(rawUrl);
+        if (instagramUrl) return { provider: "instagram", url: instagramUrl };
+
+        return null;
+      }
+
+      function createVideoCard(video, layout, index) {
+        const embed = getVideoEmbed(video?.url);
+        if (!embed) return null;
+
+        if (video?.preview || video?.fullVideo) return createPreviewCard(video, layout, index, embed);
 
         const card = document.createElement("div");
         card.className = `video-embed video-embed--${layout}`;
 
-        card.append(createYouTubePlayer(embedUrl, video.title, index));
+        card.append(createVideoPlayer(video, embed, index));
         return card;
       }
 
-      function createYouTubePlayer(embedUrl, title, index, autoplay = false) {
+      function createVideoPlayer(video, embed, index, autoplay = false) {
+        if (video.fullVideo) {
+          const player = document.createElement("video");
+          player.src = video.fullVideo;
+          player.controls = true;
+          player.autoplay = autoplay;
+          player.playsInline = true;
+          player.preload = autoplay ? "auto" : "metadata";
+          player.setAttribute("aria-label", `Kasia Skoczylas — ${video.title || `video ${index + 1}`}`);
+          return player;
+        }
+
         const iframe = document.createElement("iframe");
-        const playerUrl = new URL(embedUrl);
-        if (autoplay) {
+        const playerUrl = new URL(embed.url);
+        if (embed.provider === "youtube" && autoplay) {
           playerUrl.searchParams.delete("list");
           playerUrl.searchParams.delete("index");
           playerUrl.searchParams.set("playsinline", "1");
@@ -214,7 +260,7 @@
           playerUrl.searchParams.set("origin", window.location.origin);
         }
         iframe.src = playerUrl.toString();
-        iframe.title = `Kasia Skoczylas — ${title || `video ${index + 1}`}`;
+        iframe.title = `Kasia Skoczylas — ${video.title || `video ${index + 1}`}`;
         iframe.loading = autoplay ? "eager" : "lazy";
         iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
         iframe.referrerPolicy = "strict-origin-when-cross-origin";
@@ -222,14 +268,14 @@
         return iframe;
       }
 
-      function createPreviewCard(video, layout, index, embedUrl) {
+      function createPreviewCard(video, layout, index, embed) {
         const card = document.createElement("button");
         card.type = "button";
         card.className = `video-embed video-embed--${layout} video-preview`;
         card.setAttribute("aria-label", `See more about ${video.title || `video ${index + 1}`}`);
 
         const preview = document.createElement("video");
-        preview.src = video.preview;
+        preview.src = video.preview || video.fullVideo;
         preview.muted = true;
         preview.loop = true;
         preview.playsInline = true;
@@ -237,13 +283,14 @@
         preview.setAttribute("aria-hidden", "true");
 
         const callToAction = document.createElement("span");
-        callToAction.className = "video-preview__cta";
+        const buttonTheme = video.buttonTheme === "light" ? "light" : "dark";
+        callToAction.className = `video-preview__cta video-preview__cta--${buttonTheme}`;
         callToAction.setAttribute("aria-hidden", "true");
         callToAction.textContent = "see more ↗";
         card.append(preview, callToAction);
 
         const playPreview = () => {
-          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+          if (!video.preview || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
           preview.play().catch(() => {});
         };
         const stopPreview = () => {
@@ -261,24 +308,91 @@
         card.addEventListener("blur", stopPreview);
         card.addEventListener("click", () => {
           stopPreview();
-          openVideoModal(video, embedUrl, index, card);
+          openVideoModal(video, embed, index, card);
         });
         return card;
       }
 
-      function openVideoModal(video, embedUrl, index, opener) {
+      function openVideoModal(video, embed, index, opener) {
         videoModalOpener = opener;
+        activeModalPreview = opener.querySelector("video");
+        activeModalAspectRatio = null;
+        videoModal.dataset.orientation = "portrait";
         videoModalTitle.textContent = video.title || `Video ${index + 1}`;
         for (const [key, section] of Object.entries(videoModalSections)) {
           const text = typeof video[key] === "string" ? video[key].trim() : "";
           section.hidden = !text;
           section.querySelector("p").textContent = text;
         }
-        videoModalPlayer.replaceChildren(createYouTubePlayer(embedUrl, video.title, index, true));
+        videoModalPlayer.replaceChildren(createVideoPlayer(video, embed, index, true));
+
+        const applyPreviewOrientation = () => {
+          if (videoModalOpener !== opener) return false;
+
+          const manualOrientation = video.orientation;
+          const modalVideo = videoModalPlayer.querySelector("video");
+          const orientationSource = modalVideo || activeModalPreview;
+          let orientation;
+          let ratio;
+          if (manualOrientation && manualOrientation !== "auto" && modalAspectRatios[manualOrientation]) {
+            orientation = manualOrientation;
+            ratio = modalAspectRatios[manualOrientation];
+          } else if (modalVideo?.videoWidth && modalVideo.videoHeight) {
+            ratio = modalVideo.videoWidth / modalVideo.videoHeight;
+            orientation = ratio > 1.05 ? "landscape" : ratio < 0.95 ? "portrait" : "square";
+          } else if (embed.provider === "instagram") {
+            orientation = "portrait";
+            ratio = modalAspectRatios.portrait;
+          } else if (orientationSource?.videoWidth && orientationSource.videoHeight) {
+            ratio = orientationSource.videoWidth / orientationSource.videoHeight;
+            orientation = ratio > 1.05 ? "landscape" : ratio < 0.95 ? "portrait" : "square";
+          } else {
+            return false;
+          }
+
+          videoModal.dataset.orientation = orientation;
+          activeModalAspectRatio = ratio;
+          requestAnimationFrame(updateVideoModalFrame);
+          return true;
+        };
+
+        if (!applyPreviewOrientation()) {
+          const modalVideo = videoModalPlayer.querySelector("video");
+          const orientationSource = modalVideo || activeModalPreview;
+          orientationSource?.addEventListener("loadedmetadata", applyPreviewOrientation, { once: true });
+        }
         videoModal.showModal();
+        requestAnimationFrame(updateVideoModalFrame);
         // Keep keyboard focus outside the YouTube iframe so Escape reaches the dialog.
         videoModalClose.focus({ preventScroll: true });
       }
+
+      function updateVideoModalFrame() {
+        const player = videoModalPlayer.querySelector("iframe, video");
+        if (!videoModal.open || !player || !activeModalAspectRatio) return;
+
+        if (window.matchMedia("(min-width: 761px)").matches) {
+          const maxDialogWidth = Math.min(1200, window.innerWidth - 32);
+          const detailsWidth = maxDialogWidth >= 570 ? 320 : 250;
+          const maxPlayerWidth = Math.max(1, maxDialogWidth - detailsWidth);
+          const maxDialogHeight = Math.min(760, window.innerHeight - 32);
+          const videoHeight = Math.min(maxDialogHeight, maxPlayerWidth / activeModalAspectRatio);
+          const videoWidth = videoHeight * activeModalAspectRatio;
+
+          videoModal.style.width = `${videoWidth + detailsWidth}px`;
+          videoModal.style.height = `${videoHeight}px`;
+        } else {
+          videoModal.style.removeProperty("width");
+          videoModal.style.removeProperty("height");
+        }
+
+        const playerBounds = videoModalPlayer.getBoundingClientRect();
+        const width = Math.min(playerBounds.width, playerBounds.height * activeModalAspectRatio);
+        player.style.width = `${width}px`;
+        player.style.height = `${width / activeModalAspectRatio}px`;
+      }
+
+      window.addEventListener("resize", updateVideoModalFrame);
 
       videoModalClose.addEventListener("click", () => videoModal.close());
       videoModal.addEventListener("click", (event) => {
@@ -287,19 +401,33 @@
       videoModal.addEventListener("close", () => {
         suppressedPreviewCard = videoModalOpener;
         videoModalOpener = null;
-        const player = videoModalPlayer.querySelector("iframe");
+        activeModalPreview = null;
+        activeModalAspectRatio = null;
+        const player = videoModalPlayer.querySelector("iframe, video");
         if (player) {
-          player.contentWindow?.postMessage(
-            JSON.stringify({ event: "command", func: "pauseVideo", args: [] }),
-            "https://www.youtube-nocookie.com"
-          );
-          player.src = "about:blank";
+          if (player instanceof HTMLIFrameElement && player.src.startsWith("https://www.youtube-nocookie.com/")) {
+            player.contentWindow?.postMessage(
+              JSON.stringify({ event: "command", func: "pauseVideo", args: [] }),
+              "https://www.youtube-nocookie.com"
+            );
+          }
+          if (player instanceof HTMLVideoElement) {
+            player.pause();
+            player.removeAttribute("src");
+            player.load();
+          } else {
+            player.src = "about:blank";
+          }
           player.remove();
         }
+        videoModalPlayer.replaceChildren();
         document.querySelectorAll(".video-preview video").forEach((preview) => {
           preview.pause();
           preview.currentTime = 0;
         });
+        videoModal.removeAttribute("data-orientation");
+        videoModal.style.removeProperty("width");
+        videoModal.style.removeProperty("height");
       });
 
       function renderPortfolioSections(sectionsByKey, siteLayout) {
@@ -320,9 +448,43 @@
             .map((video, index) => createVideoCard(video, definition.layout, index))
             .filter(Boolean);
 
+          section.querySelector(`[data-video-limit-toggle="${definition.key}"]`)?.remove();
+          const configuredLimit = Number(sectionData.initialVideoLimit);
+          const limit = Number.isFinite(configuredLimit) && configuredLimit >= 1
+            ? Math.floor(configuredLimit)
+            : definition.defaultVisibleVideoLimit || cards.length;
+
           if (cards.length) {
             videoList.querySelectorAll(".work-placeholder").forEach((placeholder) => placeholder.remove());
-            cards.forEach((card) => videoList.append(card));
+            const hasMoreCards = cards.length > limit;
+            cards.forEach((card, index) => {
+              card.hidden = hasMoreCards && index >= limit;
+              videoList.append(card);
+            });
+
+            if (hasMoreCards) {
+              const toggle = document.createElement("button");
+              toggle.type = "button";
+              toggle.className = "video-limit-toggle";
+              toggle.dataset.videoLimitToggle = definition.key;
+              toggle.setAttribute("aria-controls", videoList.id || (videoList.id = `video-list-${definition.key}`));
+              let expanded = false;
+              const updateToggle = () => {
+                cards.forEach((card, index) => {
+                  card.hidden = !expanded && index >= limit;
+                });
+                const action = expanded ? "show fewer" : "show more";
+                toggle.textContent = `${action} ${videoSectionLabels[definition.key] || definition.key}`;
+                toggle.setAttribute("aria-expanded", String(expanded));
+              };
+              toggle.addEventListener("click", () => {
+                expanded = !expanded;
+                updateToggle();
+              });
+              updateToggle();
+              videoList.after(toggle);
+            }
+
           }
         }
       }

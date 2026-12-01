@@ -24,6 +24,29 @@ components:
         options:
           min: -100
           max: 100
+  previewButtonTheme:
+    type: select
+    default: dark
+    options:
+      values:
+        - value: dark
+          label: Dark button, white text
+        - value: light
+          label: Light button, dark text
+  videoOrientation:
+    type: select
+    default: auto
+    description: Auto uses the full video file when present, otherwise the preview clip; Instagram embeds default to portrait when neither is uploaded. Choose an orientation manually if needed.
+    options:
+      values:
+        - value: auto
+          label: Detect from video file or preview
+        - value: portrait
+          label: Portrait
+        - value: landscape
+          label: Landscape
+        - value: square
+          label: Square
   portfolioVideo:
     type: object
     fields:
@@ -32,22 +55,38 @@ components:
         type: string
         required: true
       - name: url
-        label: YouTube video link
+        label: Video link (YouTube or Instagram)
         type: string
         required: true
-        description: Paste a full YouTube watch, Shorts, or youtu.be link.
+        description: Paste a YouTube watch, Shorts, or youtu.be link, or a public Instagram post/Reel link.
+      - name: fullVideo
+        label: Full video file (MP4)
+        type: file
+        required: false
+        description: Optional full-length video. When provided, it opens in a clean player instead of the YouTube or Instagram embed.
+        options:
+          media: portfolioVideos
+          categories:
+            - video
+          extensions:
+            - mp4
       - name: preview
         label: Hover preview clip (MP4)
         type: file
         required: false
-        description: Optional short, muted preview. Upload it here; it will be stored in this repository's
-          videos folder.
+        description: Optional short, muted hover preview. Upload a full video file separately for clean playback without platform UI.
         options:
           media: videoPreviews
           categories:
             - video
           extensions:
             - mp4
+      - name: buttonTheme
+        label: Preview button theme
+        component: previewButtonTheme
+      - name: orientation
+        label: Pop-up player orientation
+        component: videoOrientation
   shortVideo:
     type: object
     fields:
@@ -56,22 +95,38 @@ components:
         type: string
         required: true
       - name: url
-        label: YouTube video link
+        label: Video link (YouTube or Instagram)
         type: string
         required: true
-        description: Paste a full YouTube watch, Shorts, or youtu.be link.
+        description: Paste a YouTube watch, Shorts, or youtu.be link, or a public Instagram post/Reel link.
+      - name: fullVideo
+        label: Full video file (MP4)
+        type: file
+        required: false
+        description: Optional full-length video. When provided, it opens in a clean player instead of the YouTube or Instagram embed.
+        options:
+          media: portfolioVideos
+          categories:
+            - video
+          extensions:
+            - mp4
       - name: preview
         label: Hover preview clip (MP4)
         type: file
         required: false
-        description: Optional short, muted preview. Upload it here; it will be stored in this repository's
-          videos folder.
+        description: Optional short, muted hover preview. Upload a full video file separately for clean playback without platform UI.
         options:
           media: videoPreviews
           categories:
             - video
           extensions:
             - mp4
+      - name: buttonTheme
+        label: Preview button theme
+        component: previewButtonTheme
+      - name: orientation
+        label: Pop-up player orientation
+        component: videoOrientation
       - name: overview
         label: Project overview
         type: string
@@ -85,6 +140,14 @@ components:
         type: string
         required: false
 media:
+  - name: portfolioVideos
+    label: Full-length portfolio videos
+    input: videos
+    output: /videos
+    categories:
+      - video
+    extensions:
+      - mp4
   - name: videoPreviews
     label: Hover preview clips
     input: videos
@@ -111,6 +174,14 @@ content:
           - name: visible
             label: Show this section and its navigation link
             type: boolean
+          - name: initialVideoLimit
+            label: Videos shown before “see more”
+            type: number
+            required: false
+            description: Additional videos stay hidden until the visitor chooses “see more.”
+            options:
+              min: 1
+              max: 50
           - name: videos
             label: Videos
             component: shortVideo
@@ -131,9 +202,17 @@ content:
           - name: visible
             label: Show this section and its navigation link
             type: boolean
+          - name: initialVideoLimit
+            label: Videos shown before “see more”
+            type: number
+            required: false
+            description: Additional videos stay hidden until the visitor chooses “see more.”
+            options:
+              min: 1
+              max: 50
           - name: videos
             label: Videos
-            component: portfolioVideo
+            component: shortVideo
             list:
               collapsible:
                 collapsed: true
@@ -151,9 +230,17 @@ content:
           - name: visible
             label: Show this section and its navigation link
             type: boolean
+          - name: initialVideoLimit
+            label: Videos shown before “see more”
+            type: number
+            required: false
+            description: Additional videos stay hidden until the visitor chooses “see more.”
+            options:
+              min: 1
+              max: 50
           - name: videos
             label: Videos
-            component: portfolioVideo
+            component: shortVideo
             list:
               collapsible:
                 collapsed: true
