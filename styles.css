@@ -169,8 +169,8 @@ a {
 
 .social-links a::after {
   display: inline-block;
-  width: 1.15em;
-  height: 1.15em;
+  width: clamp(24px, 2.3vw, 31px);
+  height: clamp(24px, 2.3vw, 31px);
   margin-left: 0.3em;
   background: url("images/link-arrow.png") center / contain no-repeat;
   content: "";
@@ -421,6 +421,11 @@ a {
 }
 
 .social-links a:last-child {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.social-links a[href*="youtube.com"] {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
