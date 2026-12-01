@@ -167,6 +167,16 @@ a {
   text-decoration: none;
 }
 
+.social-links a::after {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  margin-left: 0.3em;
+  background: url("images/link-arrow.png") center / contain no-repeat;
+  content: "";
+  vertical-align: -0.22em;
+}
+
 .main-nav a {
   white-space: nowrap;
   transition: color 160ms ease, transform 160ms ease;
