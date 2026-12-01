@@ -415,10 +415,11 @@ a {
 }
 
 .video-modal__player iframe {
-  width: auto;
-  height: 100%;
+  display: block;
+  width: min(100%, 427.5px, calc(56.25vh - 18px));
+  height: min(760px, calc(100vh - 32px));
   max-width: 100%;
-  aspect-ratio: 9 / 16;
+  border: 0;
 }
 
 .video-modal__details {
@@ -671,6 +672,7 @@ a {
   }
 
   .video-modal__player iframe {
+    width: min(100%, 281.25px, 29.25vh);
     height: min(52vh, 500px);
   }
 
