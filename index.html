@@ -319,6 +319,9 @@
           if (manualOrientation && manualOrientation !== "auto" && modalAspectRatios[manualOrientation]) {
             orientation = manualOrientation;
             ratio = modalAspectRatios[manualOrientation];
+          } else if (embed.provider === "instagram") {
+            orientation = "portrait";
+            ratio = modalAspectRatios.portrait;
           } else if (activeModalPreview?.videoWidth && activeModalPreview.videoHeight) {
             ratio = activeModalPreview.videoWidth / activeModalPreview.videoHeight;
             orientation = ratio > 1.05 ? "landscape" : ratio < 0.95 ? "portrait" : "square";

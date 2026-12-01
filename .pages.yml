@@ -30,13 +30,13 @@ components:
     options:
       values:
         - value: dark
-          label: Dark button, light text
+          label: Dark button, white text
         - value: light
           label: Light button, dark text
   videoOrientation:
     type: select
     default: auto
-    description: Auto uses the uploaded preview clip's dimensions. Choose an orientation manually if the YouTube video's shape differs from its preview.
+    description: Auto uses the uploaded preview clip's dimensions; Instagram embeds default to portrait. Choose an orientation manually if the embedded video's shape differs.
     options:
       values:
         - value: auto
