@@ -155,7 +155,6 @@
       let activeModalPreview = null;
       let activeModalAspectRatio = null;
       let suppressedPreviewCard = null;
-      let instagramEmbedScriptPromise = null;
       const modalAspectRatios = { portrait: 9 / 16, landscape: 16 / 9, square: 1 };
       const videoModalSections = Object.fromEntries(
         ["overview", "role", "approach"].map((key) => [key, videoModal.querySelector(`[data-modal-section="${key}"]`)])
@@ -193,7 +192,7 @@
         }
       }
 
-      function getInstagramPermalink(rawUrl) {
+      function getInstagramEmbedUrl(rawUrl) {
         try {
           const url = new URL(rawUrl);
           const hostname = url.hostname.toLowerCase().replace(/^www\./, "");
@@ -202,7 +201,9 @@
           const [kind, shortcode] = url.pathname.split("/").filter(Boolean);
           if (!["p", "reel", "tv"].includes(kind) || !/^[A-Za-z0-9_-]+$/.test(shortcode || "")) return null;
 
-          return `https://www.instagram.com/${kind}/${shortcode}/`;
+          const embedUrl = new URL(`https://www.instagram.com/${kind}/${shortcode}/embed/`);
+          embedUrl.searchParams.set("hidecaption", "true");
+          return embedUrl.toString();
         } catch {
           return null;
         }
@@ -212,7 +213,7 @@
         const youtubeUrl = getYouTubeEmbedUrl(rawUrl);
         if (youtubeUrl) return { provider: "youtube", url: youtubeUrl };
 
-        const instagramUrl = getInstagramPermalink(rawUrl);
+        const instagramUrl = getInstagramEmbedUrl(rawUrl);
         if (instagramUrl) return { provider: "instagram", url: instagramUrl };
 
         return null;
@@ -243,8 +244,6 @@
           return player;
         }
 
-        if (embed.provider === "instagram") return createInstagramEmbed(embed.url);
-
         const iframe = document.createElement("iframe");
         const playerUrl = new URL(embed.url);
         if (embed.provider === "youtube" && autoplay) {
@@ -262,56 +261,6 @@
         iframe.referrerPolicy = "strict-origin-when-cross-origin";
         iframe.allowFullscreen = true;
         return iframe;
-      }
-
-      function createInstagramEmbed(permalink) {
-        const container = document.createElement("div");
-        container.className = "instagram-embed";
-
-        const quote = document.createElement("blockquote");
-        quote.className = "instagram-media";
-        quote.setAttribute("data-instgrm-permalink", permalink);
-        quote.setAttribute("data-instgrm-version", "14");
-
-        const fallbackLink = document.createElement("a");
-        fallbackLink.href = permalink;
-        fallbackLink.target = "_blank";
-        fallbackLink.rel = "noopener noreferrer";
-        fallbackLink.textContent = "View this video on Instagram";
-        quote.append(fallbackLink);
-        container.append(quote);
-        return container;
-      }
-
-      function processInstagramEmbeds(container) {
-        if (!container.querySelector(".instagram-media")) return;
-
-        const processEmbeds = () => {
-          if (!window.instgrm?.Embeds?.process) throw new Error("Instagram embed script did not initialize.");
-          window.instgrm.Embeds.process();
-        };
-
-        if (window.instgrm?.Embeds?.process) {
-          processEmbeds();
-          return;
-        }
-
-        if (!instagramEmbedScriptPromise) {
-          instagramEmbedScriptPromise = new Promise((resolve, reject) => {
-            const script = document.createElement("script");
-            script.src = "https://www.instagram.com/embed.js";
-            script.async = true;
-            script.onload = resolve;
-            script.onerror = reject;
-            document.head.append(script);
-          });
-        }
-
-        instagramEmbedScriptPromise.then(processEmbeds).catch(() => {
-          container.querySelectorAll(".instagram-media").forEach((quote) => {
-            quote.classList.add("instagram-media--fallback");
-          });
-        });
       }
 
       function createPreviewCard(video, layout, index, embed) {
@@ -364,7 +313,6 @@
         activeModalPreview = opener.querySelector("video");
         activeModalAspectRatio = null;
         videoModal.dataset.orientation = "portrait";
-        videoModal.dataset.provider = video.fullVideo ? "local" : embed.provider;
         videoModalTitle.textContent = video.title || `Video ${index + 1}`;
         for (const [key, section] of Object.entries(videoModalSections)) {
           const text = typeof video[key] === "string" ? video[key].trim() : "";
@@ -409,7 +357,6 @@
           orientationSource?.addEventListener("loadedmetadata", applyPreviewOrientation, { once: true });
         }
         videoModal.showModal();
-        if (embed.provider === "instagram" && !video.fullVideo) processInstagramEmbeds(videoModalPlayer);
         requestAnimationFrame(updateVideoModalFrame);
         // Keep keyboard focus outside the YouTube iframe so Escape reaches the dialog.
         videoModalClose.focus({ preventScroll: true });
@@ -417,7 +364,7 @@
 
       function updateVideoModalFrame() {
         const player = videoModalPlayer.querySelector("iframe, video");
-        if (!videoModal.open || !activeModalAspectRatio) return;
+        if (!videoModal.open || !player || !activeModalAspectRatio) return;
 
         if (window.matchMedia("(min-width: 761px)").matches) {
           const maxDialogWidth = Math.min(1200, window.innerWidth - 32);
@@ -433,8 +380,6 @@
           videoModal.style.removeProperty("width");
           videoModal.style.removeProperty("height");
         }
-
-        if (!player || videoModal.dataset.provider === "instagram") return;
 
         const playerBounds = videoModalPlayer.getBoundingClientRect();
         const width = Math.min(playerBounds.width, playerBounds.height * activeModalAspectRatio);
@@ -476,7 +421,6 @@
           preview.currentTime = 0;
         });
         videoModal.removeAttribute("data-orientation");
-        videoModal.removeAttribute("data-provider");
         videoModal.style.removeProperty("width");
         videoModal.style.removeProperty("height");
       });
@@ -535,7 +479,6 @@
               videoList.after(toggle);
             }
 
-            processInstagramEmbeds(videoList);
           }
         }
       }
