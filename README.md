@@ -47,7 +47,7 @@ Pages CMS separates editing into **Portfolio content**, **Section ordering**, an
 - Under **Site appearance → Available backgrounds**, use **Add background** to name and upload an image or choose an existing file from **Website images**. Save the new entry to make it available in the background selector. Adding a background does not replace the active one.
 - Under **Site appearance → Background settings**, use the **Active background** dropdown to select a saved background by name and set its opacity from 0 to 100. The default is the original image at 50%; 0 hides it and 100 shows its full color. Clearing the selection gives a plain white background. This affects the image only, keeping text, artwork, and videos fully visible.
 
-Background images fit the page width and repeat vertically by default, continuing down the page when one copy is not tall enough. Copies overlap slightly to hide thin export borders and gaps from fractional pixel sizing. The selected image opacity applies to the whole background layer.
+Background images fit the page width and repeat vertically by default, continuing down the page when one copy is not tall enough. The selected image opacity applies to every repetition.
 
 Clearing the active selection or removing a named background entry does not delete the image file. Files remain in **Website images** until explicitly deleted from that media library. The background selector saves the image's public path and opacity in `data/background-settings.json`. Section title controls are separate under **Site appearance → Section title layout**, stored in `data/site-layout.json`.
 

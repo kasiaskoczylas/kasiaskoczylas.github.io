@@ -635,35 +635,6 @@
           const opacity = Math.max(0, Math.min(100, background.opacity)) / 100;
           sheet.style.setProperty("--background-wash", String(1 - opacity));
         }
-
-        if (!image) return;
-        const tile = new Image();
-        tile.alt = "";
-        tile.onload = () => {
-          tile.width = tile.naturalWidth;
-          tile.height = tile.naturalHeight;
-          const layer = document.createElement("div");
-          layer.className = "background-tiles";
-          layer.setAttribute("aria-hidden", "true");
-          layer.append(tile);
-          sheet.prepend(layer);
-
-          const updateTiles = () => {
-            const scale = sheet.clientWidth / tile.naturalWidth;
-            const height = tile.naturalHeight * scale;
-            // Cover the thin export edge and fractional-pixel joins with the next copy.
-            const overlap = Math.min(height / 2, Math.ceil(3 * scale));
-            const count = Math.ceil(sheet.offsetHeight / (height - overlap));
-            layer.style.setProperty("--background-overlap", `${overlap}px`);
-            while (layer.children.length < count) layer.append(tile.cloneNode());
-            while (layer.children.length > count) layer.lastElementChild.remove();
-          };
-
-          updateTiles();
-          sheet.classList.add("has-background-tiles");
-          new ResizeObserver(updateTiles).observe(sheet);
-        };
-        tile.src = image;
       }
 
       function applyPortfolioTitles(titles) {
@@ -717,7 +688,7 @@
             const descent = metrics.fontBoundingBoxDescent || fontSize * 0.2;
             const leading = Math.max(0, lineHeight - ascent - descent) / 2;
             const inset = leading + ascent - (metrics.actualBoundingBoxAscent || ascent);
-            cvLabel.style.setProperty("--cv-top-inset", `${Math.max(0, inset)}px`);
+            cvLabel.closest(".social-links")?.style.setProperty("--cv-top-inset", `${Math.max(0, inset)}px`);
           }
 
           const headings = [...document.querySelectorAll(".section-title[data-alignment]")];

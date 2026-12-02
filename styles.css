@@ -37,7 +37,6 @@ a {
   --background-image: url("images/portfolio-background.jpg");
   --background-wash: 0.5;
   position: relative;
-  isolation: isolate;
   width: 100%;
   min-height: 100vh;
   background-color: var(--paper);
@@ -48,26 +47,6 @@ a {
   background-position: center top;
   background-size: 100% auto;
   color: #000;
-}
-
-.portfolio-sheet.has-background-tiles {
-  background-image: none;
-}
-
-.background-tiles {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  opacity: calc(1 - var(--background-wash));
-  pointer-events: none;
-}
-
-.background-tiles img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-bottom: calc(-1 * var(--background-overlap));
 }
 
 .portfolio-sheet :is(h1, h2, p, a, span, label, input, textarea, button) {
@@ -671,7 +650,7 @@ a {
 }
 
 @media (min-width: 761px) {
-  .social-links .cv-label {
+  .contact-content .social-links {
     transform: translateY(calc(-1 * var(--cv-top-inset, 0px)));
   }
 }
