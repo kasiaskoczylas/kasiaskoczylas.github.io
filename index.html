@@ -122,8 +122,8 @@
         <div class="contact-content">
           <div class="social-links" aria-label="Contact links">
             <a class="cv-label" data-cv-label href="documents/kasia-skoczylas-cv-en.pdf" target="_blank" rel="noreferrer" aria-label="View CV (PDF)">CV</a>
-            <a href="https://www.youtube.com/@Kasiapostproduction" target="_blank" rel="noreferrer">youtube</a>
             <a href="mailto:skoczylas.kat@gmail.com">skoczylas.kat@gmail.com</a>
+            <a href="https://www.youtube.com/@Kasiapostproduction" target="_blank" rel="noreferrer">youtube</a>
           </div>
           <form class="contact-form" action="mailto:skoczylas.kat@gmail.com" method="post" enctype="text/plain">
             <input id="email" name="email" type="email" placeholder="email address..." required />
@@ -635,6 +635,35 @@
           const opacity = Math.max(0, Math.min(100, background.opacity)) / 100;
           sheet.style.setProperty("--background-wash", String(1 - opacity));
         }
+
+        if (!image) return;
+        const tile = new Image();
+        tile.alt = "";
+        tile.onload = () => {
+          tile.width = tile.naturalWidth;
+          tile.height = tile.naturalHeight;
+          const layer = document.createElement("div");
+          layer.className = "background-tiles";
+          layer.setAttribute("aria-hidden", "true");
+          layer.append(tile);
+          sheet.prepend(layer);
+
+          const updateTiles = () => {
+            const scale = sheet.clientWidth / tile.naturalWidth;
+            const height = tile.naturalHeight * scale;
+            // Cover the thin export edge and fractional-pixel joins with the next copy.
+            const overlap = Math.min(height / 2, Math.ceil(3 * scale));
+            const count = Math.ceil(sheet.offsetHeight / (height - overlap));
+            layer.style.setProperty("--background-overlap", `${overlap}px`);
+            while (layer.children.length < count) layer.append(tile.cloneNode());
+            while (layer.children.length > count) layer.lastElementChild.remove();
+          };
+
+          updateTiles();
+          sheet.classList.add("has-background-tiles");
+          new ResizeObserver(updateTiles).observe(sheet);
+        };
+        tile.src = image;
       }
 
       function applyPortfolioTitles(titles) {
@@ -678,6 +707,18 @@
           const bioFontSize = Number.parseFloat(getComputedStyle(bioCopy).fontSize);
           const cvSize = Number(cvLabel?.dataset.titleSize);
           if (cvLabel && Number.isFinite(cvSize)) cvLabel.style.fontSize = `${bioFontSize * cvSize / 36}px`;
+          if (cvLabel && textMetricsContext) {
+            const style = getComputedStyle(cvLabel);
+            const fontSize = Number.parseFloat(style.fontSize);
+            const lineHeight = Number.parseFloat(style.lineHeight);
+            textMetricsContext.font = `${style.fontStyle} ${style.fontWeight} ${fontSize}px ${style.fontFamily}`;
+            const metrics = textMetricsContext.measureText(cvLabel.textContent || "");
+            const ascent = metrics.fontBoundingBoxAscent || fontSize * 0.8;
+            const descent = metrics.fontBoundingBoxDescent || fontSize * 0.2;
+            const leading = Math.max(0, lineHeight - ascent - descent) / 2;
+            const inset = leading + ascent - (metrics.actualBoundingBoxAscent || ascent);
+            cvLabel.style.setProperty("--cv-top-inset", `${Math.max(0, inset)}px`);
+          }
 
           const headings = [...document.querySelectorAll(".section-title[data-alignment]")];
           headings.forEach((heading) => {
