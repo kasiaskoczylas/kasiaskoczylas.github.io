@@ -36,7 +36,7 @@ components:
   videoOrientation:
     type: select
     default: auto
-    description: Auto uses the full video file when present, otherwise the preview clip; Instagram embeds default to portrait when neither is uploaded. Choose an orientation manually if needed.
+    description: Auto detects an uploaded MP4. Without a local MP4, Instagram uses portrait and YouTube uses the section's usual shape. Choose an orientation manually when needed.
     options:
       values:
         - value: auto
@@ -85,7 +85,7 @@ components:
         label: Preview button theme
         component: previewButtonTheme
       - name: orientation
-        label: Pop-up player orientation
+        label: Video orientation
         component: videoOrientation
   shortVideo:
     type: object
@@ -125,7 +125,7 @@ components:
         label: Preview button theme
         component: previewButtonTheme
       - name: orientation
-        label: Pop-up player orientation
+        label: Video orientation
         component: videoOrientation
       - name: overview
         label: Project overview
@@ -217,6 +217,34 @@ content:
               collapsible:
                 collapsed: true
                 summary: '{title}'
+      - name: socialCampaigns
+        label: Social Campaigns
+        type: file
+        path: data/sections/social-campaigns.json
+        format: json
+        operations:
+          create: false
+          rename: false
+          delete: false
+        fields:
+          - name: visible
+            label: Show this section and its navigation link
+            type: boolean
+          - name: initialVideoLimit
+            label: Videos shown before “show more”
+            type: number
+            required: false
+            description: Additional videos stay hidden until the visitor chooses “show more.”
+            options:
+              min: 1
+              max: 50
+          - name: videos
+            label: Videos
+            component: shortVideo
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{title}'
       - name: corporate
         label: Corporate
         type: file
@@ -285,6 +313,37 @@ content:
               collapsible:
                 collapsed: true
                 summary: '{title}'
+  - name: sectionOrdering
+    label: Section ordering
+    type: file
+    path: data/section-order.json
+    format: json
+    operations:
+      create: false
+      rename: false
+      delete: false
+    fields:
+      - name: order
+        label: Portfolio section order
+        type: select
+        list:
+          min: 6
+          max: 6
+        description: Reorder these entries by dragging them. Bio and Contact stay in their fixed positions.
+        options:
+          values:
+            - value: shorts
+              label: Shorts
+            - value: musicVideos
+              label: Music Videos
+            - value: socialCampaigns
+              label: Social Campaigns
+            - value: corporate
+              label: Corporate
+            - value: animation
+              label: Animation
+            - value: podcast
+              label: Podcast
   - name: siteAppearance
     label: Site appearance
     type: group
@@ -308,6 +367,9 @@ content:
                 component: sectionTitle
               - name: musicVideos
                 label: Music videos title
+                component: sectionTitle
+              - name: socialCampaigns
+                label: Social campaigns title
                 component: sectionTitle
               - name: corporate
                 label: Corporate title

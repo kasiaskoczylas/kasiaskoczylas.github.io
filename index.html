@@ -36,6 +36,7 @@
         <a href="#bio-decoration">bio</a>
         <a href="#shorts-title" data-section-link="shorts" data-title-nav="shorts">shorts</a>
         <a href="#music-title" data-section-link="music-videos" data-title-nav="musicVideos">music videos</a>
+        <a href="#social-campaigns-title" data-section-link="social-campaigns" data-title-nav="socialCampaigns">social campaigns</a>
         <a href="#corporate-title" data-section-link="corporate" data-title-nav="corporate">corporate</a>
         <a href="#animation-title" data-section-link="animation" data-title-nav="animation">animation</a>
         <a href="#podcast-title" data-section-link="podcast" data-title-nav="podcast">podcast</a>
@@ -82,6 +83,11 @@
           <h2 class="section-title" id="music-title" data-title-key="musicVideos"><span class="section-title-text">music videos</span></h2>
         </div>
         <div class="stacked-placeholders cms-video-list" data-cms-video-list="musicVideos" aria-label="Music video projects"></div>
+      </section>
+
+      <section class="section gallery-section wide-work compact-section" id="social-campaigns" aria-labelledby="social-campaigns-title">
+        <h2 class="section-title" id="social-campaigns-title" data-title-key="socialCampaigns"><span class="section-title-text">social campaigns</span></h2>
+        <div class="stacked-placeholders cms-video-list" data-cms-video-list="socialCampaigns" aria-label="Social campaign projects"></div>
       </section>
 
       <section class="section gallery-section wide-work compact-section" id="corporate" aria-labelledby="corporate-title">
@@ -162,6 +168,7 @@
       const cmsVideoSections = [
         { key: "shorts", id: "shorts", layout: "vertical", dataPath: "data/sections/shorts.json", defaultVisibleVideoLimit: 6 },
         { key: "musicVideos", id: "music-videos", layout: "horizontal", dataPath: "data/sections/music-videos.json", defaultVisibleVideoLimit: 2 },
+        { key: "socialCampaigns", id: "social-campaigns", layout: "horizontal", dataPath: "data/sections/social-campaigns.json", defaultVisibleVideoLimit: 2 },
         { key: "corporate", id: "corporate", layout: "horizontal", dataPath: "data/sections/corporate.json", defaultVisibleVideoLimit: 2 },
         { key: "animation", id: "animation", layout: "landscape", dataPath: "data/sections/animation.json" },
         { key: "podcast", id: "podcast", layout: "tile", dataPath: "data/sections/podcast.json" },
@@ -169,6 +176,7 @@
       const videoSectionLabels = {
         shorts: "shorts",
         musicVideos: "music videos",
+        socialCampaigns: "social campaigns",
         corporate: "corporate",
       };
 
@@ -224,16 +232,58 @@
         return null;
       }
 
+      function getCardLayout(video, fallbackLayout) {
+        const layoutByOrientation = { portrait: "vertical", landscape: "horizontal", square: "square" };
+        return layoutByOrientation[video?.orientation] || fallbackLayout;
+      }
+
+      function getOrientationForLayout(layout) {
+        if (layout === "vertical") return "portrait";
+        if (layout === "horizontal" || layout === "landscape") return "landscape";
+        return "square";
+      }
+
+      function getOrientationFromDimensions(width, height) {
+        const ratio = width / height;
+        return ratio > 1.05 ? "landscape" : ratio < 0.95 ? "portrait" : "square";
+      }
+
+      function setCardLayout(card, layout) {
+        card.classList.remove("video-embed--vertical", "video-embed--horizontal", "video-embed--landscape", "video-embed--tile", "video-embed--square");
+        card.classList.add(`video-embed--${layout}`);
+        card.dataset.orientation = getOrientationForLayout(layout);
+      }
+
       function createVideoCard(video, layout, index) {
         const embed = getVideoEmbed(video?.url);
         if (!embed) return null;
 
-        if (video?.preview || video?.fullVideo) return createPreviewCard(video, layout, index, embed);
+        const manualLayout = getCardLayout(video, layout);
+        const cardLayout = video?.orientation && video.orientation !== "auto"
+          ? manualLayout
+          : embed.provider === "instagram" && !video?.preview && !video?.fullVideo
+            ? "vertical"
+            : manualLayout;
+        const card = video?.preview || video?.fullVideo
+          ? createPreviewCard(video, cardLayout, index, embed)
+          : document.createElement("div");
 
-        const card = document.createElement("div");
-        card.className = `video-embed video-embed--${layout}`;
+        if (!card.classList.contains("video-preview")) {
+          card.className = `video-embed video-embed--${cardLayout}`;
+          card.append(createVideoPlayer(video, embed, index));
+        }
+        card.dataset.orientation = video?.orientation && video.orientation !== "auto"
+          ? video.orientation
+          : getOrientationForLayout(cardLayout);
 
-        card.append(createVideoPlayer(video, embed, index));
+        const preview = card.querySelector("video");
+        if (preview && (!video?.orientation || video.orientation === "auto")) {
+          preview.addEventListener("loadedmetadata", () => {
+            const orientation = getOrientationFromDimensions(preview.videoWidth, preview.videoHeight);
+            const layoutForOrientation = { portrait: "vertical", landscape: "horizontal", square: "square" };
+            setCardLayout(card, layoutForOrientation[orientation]);
+          }, { once: true });
+        }
         return card;
       }
 
@@ -317,7 +367,7 @@
         videoModalOpener = opener;
         activeModalPreview = opener.querySelector("video");
         activeModalAspectRatio = null;
-        videoModal.dataset.orientation = "portrait";
+        videoModal.dataset.orientation = opener.dataset.orientation || "portrait";
         videoModalTitle.textContent = video.title || `Video ${index + 1}`;
         for (const [key, section] of Object.entries(videoModalSections)) {
           const text = typeof video[key] === "string" ? video[key].trim() : "";
@@ -340,14 +390,15 @@
           } else if (modalVideo?.videoWidth && modalVideo.videoHeight) {
             ratio = modalVideo.videoWidth / modalVideo.videoHeight;
             orientation = ratio > 1.05 ? "landscape" : ratio < 0.95 ? "portrait" : "square";
-          } else if (embed.provider === "instagram") {
-            orientation = "portrait";
-            ratio = modalAspectRatios.portrait;
           } else if (orientationSource?.videoWidth && orientationSource.videoHeight) {
             ratio = orientationSource.videoWidth / orientationSource.videoHeight;
             orientation = ratio > 1.05 ? "landscape" : ratio < 0.95 ? "portrait" : "square";
+          } else if (embed.provider === "instagram") {
+            orientation = "portrait";
+            ratio = modalAspectRatios.portrait;
           } else {
-            return false;
+            orientation = opener.dataset.orientation || "portrait";
+            ratio = modalAspectRatios[orientation] || modalAspectRatios.portrait;
           }
 
           videoModal.dataset.orientation = orientation;
@@ -430,7 +481,7 @@
         videoModal.style.removeProperty("height");
       });
 
-      function renderPortfolioSections(sectionsByKey, siteLayout) {
+      function renderPortfolioSections(sectionsByKey, siteLayout, sectionOrder) {
         applyPortfolioTitles(siteLayout?.titles || {});
 
         for (const definition of cmsVideoSections) {
@@ -487,6 +538,31 @@
 
           }
         }
+
+        applySectionOrder(sectionOrder);
+      }
+
+      function applySectionOrder(sectionOrder) {
+        const requestedOrder = Array.isArray(sectionOrder?.order) ? sectionOrder.order : [];
+        const validKeys = new Set(cmsVideoSections.map((definition) => definition.key));
+        const order = [...new Set(requestedOrder.filter((key) => validKeys.has(key)))];
+        cmsVideoSections.forEach((definition) => {
+          if (!order.includes(definition.key)) order.push(definition.key);
+        });
+
+        const contactSection = document.getElementById("contact");
+        const contactLink = sectionNavigation?.querySelector('[data-title-nav="contact"]');
+        const sectionFragment = document.createDocumentFragment();
+        const linkFragment = document.createDocumentFragment();
+        order.forEach((key) => {
+          const definition = cmsVideoSections.find((item) => item.key === key);
+          const section = document.getElementById(definition.id);
+          const link = sectionNavigation?.querySelector(`[data-section-link="${definition.id}"]`);
+          if (section) sectionFragment.append(section);
+          if (link) linkFragment.append(link);
+        });
+        if (contactSection) contactSection.before(sectionFragment);
+        if (contactLink) contactLink.before(linkFragment);
       }
 
       function applyPortfolioTitles(titles) {
@@ -589,13 +665,14 @@
 
       Promise.all([
         fetchJson("data/site-layout.json", "Site layout"),
+        fetchJson("data/section-order.json", "Section ordering"),
         ...cmsVideoSections.map((definition) => fetchJson(definition.dataPath, `${definition.key} content`))
       ])
-        .then(([siteLayout, ...sectionData]) => {
+        .then(([siteLayout, sectionOrder, ...sectionData]) => {
           const sectionsByKey = Object.fromEntries(
             cmsVideoSections.map((definition, index) => [definition.key, sectionData[index]])
           );
-          renderPortfolioSections(sectionsByKey, siteLayout);
+          renderPortfolioSections(sectionsByKey, siteLayout, sectionOrder);
         })
         .catch((error) => console.error(error));
 

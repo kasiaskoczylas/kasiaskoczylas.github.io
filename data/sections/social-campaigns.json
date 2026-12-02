@@ -1,0 +1,12 @@
+{
+  "visible": true,
+  "initialVideoLimit": 2,
+  "videos": [
+    {
+      "title": "Los gritos",
+      "url": "https://www.youtube.com/watch?v=vjKDtF7JnU4",
+      "buttonTheme": "dark",
+      "orientation": "auto"
+    }
+  ]
+}
