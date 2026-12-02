@@ -6,36 +6,45 @@
       "title": "Youth 4 change recap",
       "url": "https://www.instagram.com/p/DZxuCUIjf7s/",
       "preview": "/videos/dresden short.mp4",
+      "buttonTheme": "dark",
+      "orientation": "auto",
       "overview": "",
       "role": "video postproduction, color correction",
-      "approach": "I applied music video formula to video blog material.",
-      "buttonTheme": "dark"
+      "approach": "I applied music video formula to video blog material."
     },
     {
-      "title": "Short video 2",
-      "url": "https://www.youtube.com/watch?v=6fStFyvgg08&list=PLAWtm5LwH30EtY9-Ne3fCnfaPpD73xaDp&index=2"
+      "title": "Theater course promo",
+      "url": "https://www.youtube.com/watch?v=6fStFyvgg08&list=PLAWtm5LwH30EtY9-Ne3fCnfaPpD73xaDp&index=2",
+      "buttonTheme": "dark",
+      "orientation": "auto"
     },
     {
       "title": "Movement Workshop",
       "url": "https://www.youtube.com/watch?v=aeL0103xt-c&list=PLAWtm5LwH30EtY9-Ne3fCnfaPpD73xaDp&index=3",
       "preview": "/videos/short movement.mp4",
+      "buttonTheme": "dark",
+      "orientation": "portrait",
       "overview": "A short film documenting a movement workshop and the energy shared between its participants.",
       "role": "Filming and editing, shaping the workshop footage into a concise, rhythmic piece.",
-      "approach": "The pacing follows the participants’ gestures and shifts in movement, keeping the group dynamic at the center.",
-      "buttonTheme": "dark",
-      "orientation": "portrait"
+      "approach": "The pacing follows the participants’ gestures and shifts in movement, keeping the group dynamic at the center."
     },
     {
       "title": "Exposition \"Entre mareas\" - Alba García",
-      "url": "https://youtu.be/Q6OQK1iXKGA?si=w3s9VZgOGG2vsv3E"
+      "url": "https://youtu.be/Q6OQK1iXKGA?si=w3s9VZgOGG2vsv3E",
+      "buttonTheme": "dark",
+      "orientation": "auto"
     },
     {
       "title": "Exposition \"Kilometros de la vida\" Kichi García",
-      "url": "https://youtu.be/6yqGqMSoTfI?si=rkuu_afJy5xOC0Ig"
+      "url": "https://youtu.be/6yqGqMSoTfI?si=rkuu_afJy5xOC0Ig",
+      "buttonTheme": "dark",
+      "orientation": "auto"
     },
     {
       "title": "Exhibition - Yashiko y Hanami, La Guajira",
-      "url": "https://youtu.be/_-QFro94Zd4?si=N78zHO6sv6Bj1Elp"
+      "url": "https://youtu.be/_-QFro94Zd4?si=N78zHO6sv6Bj1Elp",
+      "buttonTheme": "dark",
+      "orientation": "auto"
     }
   ]
 }
