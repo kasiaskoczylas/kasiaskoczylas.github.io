@@ -21,6 +21,7 @@ A responsive, single-page portfolio for Kasia Skoczylas, hosted with GitHub Page
 | `data/sections/` | One JSON file per section, containing its visibility and video entries. |
 | `data/bio.json` | Editable Bio paragraphs. |
 | `data/background-settings.json` | Active background image and its opacity. |
+| `data/site-colors.json` | Navigation bar and bottom contact-band colors. |
 | `data/site-layout.json` | Editable section title text, sizes, and alignments. |
 | `data/backgrounds/` | Named background choices for the CMS's Active background dropdown. |
 | `data/section-order.json` | CMS-managed order for the portfolio sections. |
@@ -41,8 +42,11 @@ Pages CMS separates editing into **Portfolio content**, **Section ordering**, an
 - Reorder the six portfolio sections in **Section ordering**. Bio and Contact remain in fixed positions.
 - Show or hide an existing section. Hiding a section also hides its navigation link.
 - Change section title text, relative size, and alignment, including the contact title and CV label.
+- Under **Site appearance → Navigation and footer colors**, enter separate six-digit hex color codes for the navigation bar and bottom contact band. Both default to the current coral, `#FC9686`; the title blue is `#738FC9`. Existing transparency is preserved: navigation at 20% normally and 55% when stuck to the top, and the contact band at 36%. Invalid or unavailable color settings leave the existing CSS colors in place.
 - Under **Site appearance → Available backgrounds**, use **Add background** to name and upload an image or choose an existing file from **Website images**. Save the new entry to make it available in the background selector. Adding a background does not replace the active one.
 - Under **Site appearance → Background settings**, use the **Active background** dropdown to select a saved background by name and set its opacity from 0 to 100. The default is the original image at 50%; 0 hides it and 100 shows its full color. Clearing the selection gives a plain white background. This affects the image only, keeping text, artwork, and videos fully visible.
+
+Background images fit the page width and repeat vertically by default, continuing down the page when one copy is not tall enough. The selected image opacity applies to every repetition.
 
 Clearing the active selection or removing a named background entry does not delete the image file. Files remain in **Website images** until explicitly deleted from that media library. The background selector saves the image's public path and opacity in `data/background-settings.json`. Section title controls are separate under **Site appearance → Section title layout**, stored in `data/site-layout.json`.
 
