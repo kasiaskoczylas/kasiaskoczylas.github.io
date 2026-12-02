@@ -565,6 +565,19 @@
         if (contactLink) contactLink.before(linkFragment);
       }
 
+      function applyPortfolioBackground(background) {
+        const sheet = document.querySelector(".portfolio-sheet");
+        if (!sheet || !background) return;
+
+        const image = typeof background.image === "string" ? background.image.trim() : "";
+        sheet.style.setProperty("--background-image", image ? `url(${JSON.stringify(image)})` : "none");
+
+        if (typeof background.opacity === "number" && Number.isFinite(background.opacity)) {
+          const opacity = Math.max(0, Math.min(100, background.opacity)) / 100;
+          sheet.style.setProperty("--background-wash", String(1 - opacity));
+        }
+      }
+
       function applyPortfolioTitles(titles) {
         const bioCopy = document.querySelector(".bio-copy");
         const cvLabel = document.querySelector("[data-cv-label]");
@@ -669,6 +682,7 @@
         ...cmsVideoSections.map((definition) => fetchJson(definition.dataPath, `${definition.key} content`))
       ])
         .then(([siteLayout, sectionOrder, ...sectionData]) => {
+          applyPortfolioBackground(siteLayout?.background);
           const sectionsByKey = Object.fromEntries(
             cmsVideoSections.map((definition, index) => [definition.key, sectionData[index]])
           );

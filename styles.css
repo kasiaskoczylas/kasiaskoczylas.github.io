@@ -34,13 +34,15 @@ a {
 }
 
 .portfolio-sheet {
+  --background-image: url("images/portfolio-background.jpg");
+  --background-wash: 0.5;
   position: relative;
   width: 100%;
   min-height: 100vh;
   background-color: var(--paper);
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)),
-    url("images/portfolio-background.jpg");
+    linear-gradient(rgba(255, 255, 255, var(--background-wash)), rgba(255, 255, 255, var(--background-wash))),
+    var(--background-image);
   background-repeat: no-repeat, no-repeat;
   background-position: center top;
   background-size: 100% auto;
@@ -90,8 +92,9 @@ a {
 .brand-title {
   position: relative;
   overflow: hidden;
-  margin: 0 0 0 auto;
-  width: 100%;
+  /* Compensate for the artwork's transparent inset to keep its right edge aligned. */
+  margin: 0 0.382% 0 auto;
+  width: 95%;
   aspect-ratio: 15.2;
 }
 

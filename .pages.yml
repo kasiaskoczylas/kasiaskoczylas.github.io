@@ -154,6 +154,19 @@ components:
         type: string
         required: false
 media:
+  - name: siteImages
+    label: Website images
+    input: images
+    output: /images
+    categories:
+      - image
+    extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+      - avif
+      - gif
   - name: portfolioVideos
     label: Full-length portfolio videos
     input: videos
@@ -363,7 +376,7 @@ content:
     type: group
     items:
       - name: siteLayout
-        label: Section title layout
+        label: Background and section titles
         type: file
         path: data/site-layout.json
         format: json
@@ -372,6 +385,25 @@ content:
           rename: false
           delete: false
         fields:
+          - name: background
+            label: Background image
+            type: object
+            fields:
+              - name: image
+                label: Image
+                type: image
+                description: Choose an existing image or upload a replacement. Clear the image for a plain white background.
+                options:
+                  media: siteImages
+              - name: opacity
+                label: Image opacity (%)
+                type: number
+                required: true
+                default: 50
+                description: 0 hides the image, 50 keeps the current faded appearance, and 100 shows the full image. Text and artwork stay fully visible.
+                options:
+                  min: 0
+                  max: 100
           - name: titles
             label: Section title layout
             type: object

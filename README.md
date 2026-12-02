@@ -19,7 +19,7 @@ A responsive, single-page portfolio for Kasia Skoczylas, hosted with GitHub Page
 | `index.html` | Page structure and the small script that loads video data and controls section visibility. |
 | `styles.css` | Typography, layout, backgrounds, navigation, video presentation, and responsive styling. |
 | `data/sections/` | One JSON file per section, containing its visibility and video entries. |
-| `data/site-layout.json` | Editable section title text, sizes, and alignments. |
+| `data/site-layout.json` | Editable background image and opacity, section title text, sizes, and alignments. |
 | `data/section-order.json` | CMS-managed order for the portfolio sections. |
 | `videos/` | Short MP4 clips used as hover previews. |
 | `.pages.yml` | Pages CMS groups for portfolio content, section ordering, and site appearance, plus the video upload library. |
@@ -37,6 +37,9 @@ Pages CMS separates editing into **Portfolio content**, **Section ordering**, an
 - Reorder the six portfolio sections in **Section ordering**. Bio and Contact remain in fixed positions.
 - Show or hide an existing section. Hiding a section also hides its navigation link.
 - Change section title text, relative size, and alignment, including the contact title and CV label.
+- Under **Site appearance → Background and section titles**, choose or upload a replacement background and set its opacity from 0 to 100. The default is the current image at 50%; 0 hides it and 100 shows its full color. Clearing the image gives a plain white background. This affects the image only, keeping text, artwork, and videos fully visible.
+
+Pages CMS's hosted editor uses number inputs for bounded settings: title placement (-100 to 100), title size (1 to 300), image opacity (0 to 100), and initial video count (1 to 50). Its built-in number field does not offer a slider setting. Custom sliders require a self-hosted Pages CMS instance with a custom field plugin; adding an unsupported slider type to `.pages.yml` would not enable them in the hosted editor.
 
 Title sizes are Figma font-size values scaled against the Bio text size of 36 px. For example, `200` renders at `200 / 36` times the Bio text size. For section-title alignment, `-100` aligns the beginning of the text with the left edge of the video row, `0` centers it, and `100` aligns its end with the right edge.
 
