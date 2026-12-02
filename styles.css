@@ -21,6 +21,7 @@ html {
 
 body {
   margin: 0;
+  cursor: url("images/cursor-normal.cur") 0 0, auto;
   background: var(--paper);
   color: #000;
   font-family: "Pixelify Sans", sans-serif;
@@ -331,6 +332,18 @@ a {
 
 .video-embed--vertical {
   aspect-ratio: 9 / 16;
+}
+
+.video-embed--portrait {
+  aspect-ratio: 9 / 16;
+}
+
+.video-embed--orientation-landscape {
+  aspect-ratio: 16 / 9;
+}
+
+.video-embed--orientation-square {
+  aspect-ratio: 1;
 }
 
 .video-embed--landscape {
