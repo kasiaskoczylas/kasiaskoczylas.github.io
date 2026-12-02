@@ -8,6 +8,13 @@
       "preview": "/videos/CAMINO POCICO SHORT.mp4",
       "buttonTheme": "light",
       "orientation": "auto"
+    },
+    {
+      "title": "Ruido - Yunque y Estribo",
+      "url": "https://youtu.be/seCyGs9NcIw",
+      "preview": "/videos/ruido short.mp4",
+      "buttonTheme": "dark",
+      "orientation": "portrait"
     }
   ]
 }
