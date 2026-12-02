@@ -49,6 +49,12 @@
       "preview": "/videos/yashiko short.mp4",
       "buttonTheme": "dark",
       "orientation": "portrait"
+    },
+    {
+      "title": "Flamenco concert",
+      "url": "https://youtu.be/RyhNA_OqKrU?si=o2MsVjTPKvL0-pzu",
+      "buttonTheme": "dark",
+      "orientation": "portrait"
     }
   ]
 }
