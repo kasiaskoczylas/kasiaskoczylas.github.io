@@ -3,11 +3,18 @@
   "initialVideoLimit": 2,
   "videos": [
     {
-      "title": "Los gritos",
+      "title": "Los gritos - RETO campaign",
       "url": "https://www.youtube.com/watch?v=vjKDtF7JnU4",
       "preview": "/videos/gritos short.mp4",
       "buttonTheme": "dark",
       "orientation": "auto"
+    },
+    {
+      "title": "Los prejuicios -RETO campaign",
+      "url": "https://youtu.be/DkU5wRctZHo",
+      "preview": "/videos/prejuicios short.mp4",
+      "buttonTheme": "dark",
+      "orientation": "landscape"
     }
   ]
 }
