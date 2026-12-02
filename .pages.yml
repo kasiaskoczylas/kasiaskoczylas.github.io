@@ -47,6 +47,20 @@ components:
           label: Landscape
         - value: square
           label: Square
+  shortVideoOrientation:
+    type: select
+    default: portrait
+    description: Shorts are portrait by default. Change this only when a project's pop-up should use another shape.
+    options:
+      values:
+        - value: portrait
+          label: Portrait
+        - value: auto
+          label: Detect from video file or preview
+        - value: landscape
+          label: Landscape
+        - value: square
+          label: Square
   portfolioVideo:
     type: object
     fields:
@@ -126,7 +140,7 @@ components:
         component: previewButtonTheme
       - name: orientation
         label: Video orientation
-        component: videoOrientation
+        component: shortVideoOrientation
       - name: overview
         label: Project overview
         type: string
