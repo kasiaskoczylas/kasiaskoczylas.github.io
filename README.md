@@ -19,7 +19,8 @@ A responsive, single-page portfolio for Kasia Skoczylas, hosted with GitHub Page
 | `index.html` | Page structure and the small script that loads video data and controls section visibility. |
 | `styles.css` | Typography, layout, backgrounds, navigation, video presentation, and responsive styling. |
 | `data/sections/` | One JSON file per section, containing its visibility and video entries. |
-| `data/site-layout.json` | Editable background image and opacity, section title text, sizes, and alignments. |
+| `data/background-settings.json` | Active background image and its opacity. |
+| `data/site-layout.json` | Editable section title text, sizes, and alignments. |
 | `data/backgrounds/` | Named background choices for the CMS's Active background dropdown. |
 | `data/section-order.json` | CMS-managed order for the portfolio sections. |
 | `videos/` | Short MP4 clips used as hover previews. |
@@ -39,9 +40,9 @@ Pages CMS separates editing into **Portfolio content**, **Section ordering**, an
 - Show or hide an existing section. Hiding a section also hides its navigation link.
 - Change section title text, relative size, and alignment, including the contact title and CV label.
 - Under **Site appearance → Available backgrounds**, use **Add background** to name and upload an image or choose an existing file from **Website images**. Save the new entry to make it available in the background selector. Adding a background does not replace the active one.
-- Under **Site appearance → Background and section titles**, use the **Active background** dropdown to select a saved background by name and set its opacity from 0 to 100. The default is the original image at 50%; 0 hides it and 100 shows its full color. Clearing the selection gives a plain white background. This affects the image only, keeping text, artwork, and videos fully visible.
+- Under **Site appearance → Background settings**, use the **Active background** dropdown to select a saved background by name and set its opacity from 0 to 100. The default is the original image at 50%; 0 hides it and 100 shows its full color. Clearing the selection gives a plain white background. This affects the image only, keeping text, artwork, and videos fully visible.
 
-Clearing the active selection or removing a named background entry does not delete the image file. Files remain in **Website images** until explicitly deleted from that media library. The background selector saves the image's public path in `data/site-layout.json`, so the website keeps using the same format as before.
+Clearing the active selection or removing a named background entry does not delete the image file. Files remain in **Website images** until explicitly deleted from that media library. The background selector saves the image's public path and opacity in `data/background-settings.json`. Section title controls are separate under **Site appearance → Section title layout**, stored in `data/site-layout.json`.
 
 Pages CMS's hosted editor uses number inputs for bounded settings: title placement (-100 to 100), title size (1 to 300), image opacity (0 to 100), and initial video count (1 to 50). Its built-in number field does not offer a slider setting. Custom sliders require a self-hosted Pages CMS instance with a custom field plugin; adding an unsupported slider type to `.pages.yml` would not enable them in the hosted editor.
 

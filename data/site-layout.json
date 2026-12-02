@@ -1,8 +1,4 @@
 {
-  "background": {
-    "image": "/images/portfolio-background.jpg",
-    "opacity": 50
-  },
   "titles": {
     "shorts": {
       "text": "shorts",

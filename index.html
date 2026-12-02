@@ -677,12 +677,13 @@
       };
 
       Promise.all([
+        fetchJson("data/background-settings.json", "Background settings"),
         fetchJson("data/site-layout.json", "Site layout"),
         fetchJson("data/section-order.json", "Section ordering"),
         ...cmsVideoSections.map((definition) => fetchJson(definition.dataPath, `${definition.key} content`))
       ])
-        .then(([siteLayout, sectionOrder, ...sectionData]) => {
-          applyPortfolioBackground(siteLayout?.background);
+        .then(([backgroundSettings, siteLayout, sectionOrder, ...sectionData]) => {
+          applyPortfolioBackground(backgroundSettings);
           const sectionsByKey = Object.fromEntries(
             cmsVideoSections.map((definition, index) => [definition.key, sectionData[index]])
           );
