@@ -5,6 +5,7 @@ A responsive, single-page portfolio for Kasia Skoczylas, hosted with GitHub Page
 ## What the site includes
 
 - A visual introduction and biography with custom artwork and portrait images.
+- Two animations displayed side by side at equal height: a continuously looping, muted MP4 on the left and the existing Puerta Cerrada GIF on the right. The new clip respects reduced-motion preferences.
 - Navigation links to Shorts, Music Videos, Social Campaigns, Corporate, Animation, Podcast, and CV/Contact.
 - A sticky navigation bar that gains a light translucent background while scrolling.
 - Responsive layouts for desktop and mobile, using Pixelify Sans for the page text.
