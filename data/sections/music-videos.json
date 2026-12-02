@@ -6,7 +6,14 @@
       "title": "CAMINO DEL POCICO, Cuarteto Majao & Julián Sánchez",
       "url": "https://youtu.be/Cg9t852kMSI",
       "preview": "/videos/CAMINO POCICO SHORT.mp4",
-      "buttonTheme": "light"
+      "buttonTheme": "light",
+      "orientation": "auto"
+    },
+    {
+      "title": "Los gritos",
+      "url": "https://youtu.be/vjKDtF7JnU4",
+      "buttonTheme": "dark",
+      "orientation": "auto"
     }
   ]
 }
