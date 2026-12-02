@@ -12,8 +12,8 @@
     },
     "socialCampaigns": {
       "text": "social campaigns",
-      "size": 100,
-      "alignment": -100
+      "size": 90,
+      "alignment": 0
     },
     "corporate": {
       "text": "corporate",
