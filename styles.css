@@ -634,7 +634,7 @@ a {
   font-size: clamp(21px, 2vw, 27px);
 }
 
-.social-links a:last-child {
+.social-links a[href^="mailto:"] {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -647,6 +647,12 @@ a {
 .social-links .cv-label {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+@media (min-width: 761px) {
+  .contact-content .social-links {
+    transform: translateY(calc(-1 * var(--cv-top-inset, 0px)));
+  }
 }
 
 .contact-form {
