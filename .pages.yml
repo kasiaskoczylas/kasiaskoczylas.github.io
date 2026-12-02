@@ -1,4 +1,11 @@
 components:
+  hexColor:
+    type: string
+    required: true
+    default: '#fc9686'
+    pattern:
+      regex: '^#[0-9a-fA-F]{6}$'
+      message: 'Use a six-digit hex color code, such as #FC9686.'
   sectionTitle:
     type: object
     fields:
@@ -392,6 +399,28 @@ content:
     label: Site appearance
     type: group
     items:
+      - name: siteColors
+        label: Colors
+        type: file
+        path: data/site-colors.json
+        format: json
+        operations:
+          create: false
+          rename: false
+          delete: false
+        fields:
+          - name: navigationColor
+            label: Navigation bar color
+            component: hexColor
+            description: 'Enter a color code such as #FC9686 (the current coral) or #738FC9 (the title blue). The navigation keeps its existing transparency before and after scrolling.'
+          - name: footerColor
+            label: Bottom contact band color
+            component: hexColor
+            description: 'Enter a six-digit color code for the band containing the contact form. The current color is #FC9686; its transparency stays the same.'
+          - name: popupColor
+            label: Video pop-up panel color
+            component: hexColor
+            description: 'Enter a six-digit color code for the panel containing the video title and description. The current color is #FC9686; its transparency stays the same.'
       - name: backgrounds
         label: Available backgrounds
         type: collection
