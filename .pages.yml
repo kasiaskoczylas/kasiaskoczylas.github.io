@@ -400,7 +400,7 @@ content:
     type: group
     items:
       - name: siteColors
-        label: Navigation and footer colors
+        label: Colors
         type: file
         path: data/site-colors.json
         format: json
@@ -417,6 +417,10 @@ content:
             label: Bottom contact band color
             component: hexColor
             description: 'Enter a six-digit color code for the band containing the contact form. The current color is #FC9686; its transparency stays the same.'
+          - name: popupColor
+            label: Video pop-up panel color
+            component: hexColor
+            description: 'Enter a six-digit color code for the panel containing the video title and description. The current color is #FC9686; its transparency stays the same.'
       - name: backgrounds
         label: Available backgrounds
         type: collection

@@ -603,6 +603,9 @@
 
         const footer = toChannels(colors.footerColor);
         if (footer) sheet.style.setProperty("--footer-panel", `rgb(${footer} / 36%)`);
+
+        const popup = toChannels(colors.popupColor);
+        if (popup && videoModal) videoModal.style.setProperty("--popup-panel", `rgb(${popup} / 36%)`);
       }
 
       function applyPortfolioBackground(background) {

@@ -491,7 +491,7 @@ a {
   position: relative;
   overflow-y: auto;
   padding: 64px 28px 28px;
-  background: var(--contact-panel);
+  background: var(--popup-panel, var(--contact-panel));
 }
 
 .video-modal__close {
