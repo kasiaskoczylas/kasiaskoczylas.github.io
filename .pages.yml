@@ -375,6 +375,36 @@ content:
     label: Site appearance
     type: group
     items:
+      - name: backgrounds
+        label: Available backgrounds
+        type: collection
+        path: data/backgrounds
+        format: json
+        filename: '{primary}.json'
+        subfolders: false
+        create:
+          label: Add background
+        view:
+          fields: [name, image]
+          primary: name
+          search: [name]
+          sort: [name]
+          default:
+            sort: name
+            order: asc
+        fields:
+          - name: name
+            label: Background name
+            type: string
+            required: true
+            description: Give this image a name so you can find it in the Active background dropdown.
+          - name: image
+            label: Background image
+            type: image
+            required: true
+            description: Upload a new image or choose one from Website images. Adding a background keeps the current active image selected.
+            options:
+              media: siteImages
       - name: siteLayout
         label: Background and section titles
         type: file
@@ -390,11 +420,14 @@ content:
             type: object
             fields:
               - name: image
-                label: Image
-                type: image
-                description: Choose an existing image or upload a replacement. Clear the image for a plain white background.
+                label: Active background
+                type: reference
+                description: Choose a saved background by name. Add more under Site appearance → Available backgrounds without clearing this selection. Clear this field for a plain white background.
                 options:
-                  media: siteImages
+                  collection: backgrounds
+                  value: '{fields.image}'
+                  label: '{fields.name}'
+                  search: name
               - name: opacity
                 label: Image opacity (%)
                 type: number
