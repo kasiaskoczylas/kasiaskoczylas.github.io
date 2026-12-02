@@ -579,14 +579,21 @@ a {
   aspect-ratio: 1.15;
 }
 
-.landscape-tiles .animation-piece {
+.animation-pair {
+  display: grid;
+  grid-column: 1 / -1;
+  /* The 16:9 video and 9:16 GIF share the same visible height. */
+  grid-template-columns: minmax(0, 256fr) minmax(0, 81fr);
+  align-items: start;
+  gap: inherit;
+}
+
+.animation-pair .animation-piece {
   display: block;
-  width: 80%;
-  justify-self: end;
-  aspect-ratio: 1.15;
+  width: 100%;
+  min-width: 0;
+  height: auto;
   object-fit: contain;
-  object-position: right center;
-  grid-column: 2 / span 2;
 }
 
 .podcast-section {
@@ -805,10 +812,6 @@ a {
 
   .tile-grid {
     gap: 12px;
-  }
-
-  .landscape-tiles .animation-piece {
-    grid-column: 1 / -1;
   }
 
   .portrait-tiles .work-placeholder {

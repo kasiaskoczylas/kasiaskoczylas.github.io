@@ -98,7 +98,12 @@
       <section class="section gallery-section" id="animation" aria-labelledby="animation-title">
         <h2 class="section-title" id="animation-title" data-title-key="animation"><span class="section-title-text">animation</span></h2>
         <div class="tile-grid tile-grid-three landscape-tiles cms-video-list" data-cms-video-list="animation" aria-label="Animation projects">
-          <img class="animation-piece" src="images/puerta_cerrada.gif" alt="Animated scene from Puerta Cerrada" />
+          <div class="animation-pair">
+            <video class="animation-piece animation-loop" src="videos/animation-2.mp4" width="1280" height="720" autoplay loop muted playsinline preload="metadata" aria-label="Looping animation">
+              <a href="videos/animation-2.mp4">View the animation</a>
+            </video>
+            <img class="animation-piece" src="images/puerta_cerrada.gif" width="648" height="1152" alt="Animated scene from Puerta Cerrada" />
+          </div>
         </div>
       </section>
 
@@ -153,6 +158,17 @@
     </dialog>
     <script>
       const sectionNavigation = document.querySelector(".main-nav");
+      const loopingAnimation = document.querySelector(".animation-loop");
+      if (loopingAnimation) {
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const updateAnimationPlayback = () => {
+          loopingAnimation.autoplay = !reducedMotion.matches;
+          if (reducedMotion.matches) loopingAnimation.pause();
+          else loopingAnimation.play().catch(() => {});
+        };
+        reducedMotion.addEventListener("change", updateAnimationPlayback);
+        updateAnimationPlayback();
+      }
       const videoModal = document.getElementById("video-modal");
       const videoModalPlayer = videoModal.querySelector(".video-modal__player");
       const videoModalTitle = document.getElementById("video-modal-title");
