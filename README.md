@@ -19,6 +19,7 @@ A responsive, single-page portfolio for Kasia Skoczylas, hosted with GitHub Page
 | `index.html` | Page structure and the small script that loads video data and controls section visibility. |
 | `styles.css` | Typography, layout, backgrounds, navigation, video presentation, and responsive styling. |
 | `data/sections/` | One JSON file per section, containing its visibility and video entries. |
+| `data/bio.json` | Editable Bio paragraphs. |
 | `data/background-settings.json` | Active background image and its opacity. |
 | `data/site-layout.json` | Editable section title text, sizes, and alignments. |
 | `data/backgrounds/` | Named background choices for the CMS's Active background dropdown. |
@@ -31,6 +32,7 @@ A responsive, single-page portfolio for Kasia Skoczylas, hosted with GitHub Page
 
 Pages CMS separates editing into **Portfolio content**, **Section ordering**, and **Site appearance**. It can be used to:
 
+- Edit the biography under **Portfolio content → Bio**. Each paragraph has its own text box; paragraphs can be added, removed, or reordered. Line breaks are preserved on desktop and become spaces on phones so text wraps naturally. The Bio expands to fit longer text. The existing HTML copy remains as a fallback if the Bio data cannot load.
 - Add, remove, or update videos in Shorts, Music Videos, Social Campaigns, Corporate, Animation, and Podcast.
 - Change a video's title or YouTube/Instagram link.
 - Upload or select an optional MP4 hover preview in `videos/`. The page detects its orientation and uses a matching vertical, square, or horizontal card and pop-up. For YouTube or Instagram videos without an MP4, choose the orientation in Pages CMS. A full-length MP4 can be uploaded for clean playback without third-party embed UI. Choose a dark or light preview button theme per video.

@@ -565,6 +565,27 @@
         if (contactLink) contactLink.before(linkFragment);
       }
 
+      function applyBio(bio) {
+        const copy = document.getElementById("bio-copy");
+        if (!copy || !Array.isArray(bio?.paragraphs)) return;
+        const paragraphs = bio.paragraphs.filter((text) => typeof text === "string" && text.trim());
+        if (!paragraphs.length) return;
+
+        copy.replaceChildren(...paragraphs.map((text) => {
+          const paragraph = document.createElement("p");
+          const lines = text.replace(/\r\n?/g, "\n").split("\n");
+          lines.forEach((line, index) => {
+            if (index) {
+              const lineBreak = document.createElement("br");
+              lineBreak.className = "desktop-break";
+              paragraph.append(lineBreak, "\n");
+            }
+            paragraph.append(document.createTextNode(line));
+          });
+          return paragraph;
+        }));
+      }
+
       function applyPortfolioBackground(background) {
         const sheet = document.querySelector(".portfolio-sheet");
         if (!sheet || !background) return;
@@ -675,6 +696,10 @@
         if (!response.ok) throw new Error(`${label} could not be loaded (${response.status})`);
         return response.json();
       };
+
+      fetchJson("data/bio.json", "Bio")
+        .then(applyBio)
+        .catch((error) => console.error(error));
 
       Promise.all([
         fetchJson("data/background-settings.json", "Background settings"),
