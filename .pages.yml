@@ -188,6 +188,23 @@ content:
     label: Portfolio content
     type: group
     items:
+      - name: bio
+        label: Bio
+        type: file
+        path: data/bio.json
+        format: json
+        operations:
+          create: false
+          rename: false
+          delete: false
+        fields:
+          - name: paragraphs
+            label: Bio paragraphs
+            type: text
+            required: true
+            list:
+              min: 1
+            description: Edit, add, remove, or reorder paragraphs here. Line breaks are kept on desktop; text wraps naturally on phones. Save to publish your changes.
       - name: shorts
         label: Shorts
         type: file
