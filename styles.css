@@ -341,6 +341,10 @@ a {
   aspect-ratio: 0.9;
 }
 
+.video-embed--square {
+  aspect-ratio: 1;
+}
+
 .video-embed iframe {
   position: absolute;
   inset: 0;

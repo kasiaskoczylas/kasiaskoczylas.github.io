@@ -5,7 +5,7 @@ A responsive, single-page portfolio for Kasia Skoczylas, hosted with GitHub Page
 ## What the site includes
 
 - A visual introduction and biography with custom artwork and portrait images.
-- Navigation links to Shorts, Music Videos, Corporate, Animation, Podcast, and CV/Contact.
+- Navigation links to Shorts, Music Videos, Social Campaigns, Corporate, Animation, Podcast, and CV/Contact.
 - A sticky navigation bar that gains a light translucent background while scrolling.
 - Responsive layouts for desktop and mobile, using Pixelify Sans for the page text.
 - YouTube and Instagram video embeds, rendered from separate data files for each portfolio section. YouTube uses its privacy-enhanced embed domain; Instagram embeds hide the post caption.
@@ -20,19 +20,21 @@ A responsive, single-page portfolio for Kasia Skoczylas, hosted with GitHub Page
 | `styles.css` | Typography, layout, backgrounds, navigation, video presentation, and responsive styling. |
 | `data/sections/` | One JSON file per section, containing its visibility and video entries. |
 | `data/site-layout.json` | Editable section title text, sizes, and alignments. |
+| `data/section-order.json` | CMS-managed order for the portfolio sections. |
 | `videos/` | Short MP4 clips used as hover previews. |
-| `.pages.yml` | Pages CMS groups for portfolio content and site appearance, plus the video upload library. |
+| `.pages.yml` | Pages CMS groups for portfolio content, section ordering, and site appearance, plus the video upload library. |
 | `images/` | Portfolio artwork, title graphics, portrait, background, and page icon. |
 
 ## Updating portfolio content
 
-Pages CMS separates editing into **Portfolio content** (with one entry for each existing section) and **Site appearance**. It can be used to:
+Pages CMS separates editing into **Portfolio content**, **Section ordering**, and **Site appearance**. It can be used to:
 
-- Add, remove, or update videos in Shorts, Music Videos, Corporate, Animation, and Podcast.
+- Add, remove, or update videos in Shorts, Music Videos, Social Campaigns, Corporate, Animation, and Podcast.
 - Change a video's title or YouTube/Instagram link.
-- Upload or select an optional MP4 hover preview in `videos/`. When a full-length MP4 is present, its dimensions determine the pop-up player orientation; otherwise the preview clip is used, with Instagram embeds defaulting to portrait. The orientation can be overridden. A full-length MP4 can be uploaded for clean playback without third-party embed UI. Choose a dark or light preview button theme per video.
-- Add project overview, role, and creative approach details to Shorts, Music Videos, and Corporate entries.
-- Set how many videos appear initially in Shorts, Music Videos, and Corporate. Additional entries get a “see more” toggle; current values are 6, 2, and 2.
+- Upload or select an optional MP4 hover preview in `videos/`. The page detects its orientation and uses a matching vertical, square, or horizontal card and pop-up. For YouTube or Instagram videos without an MP4, choose the orientation in Pages CMS. A full-length MP4 can be uploaded for clean playback without third-party embed UI. Choose a dark or light preview button theme per video.
+- Add project overview, role, and creative approach details to Shorts, Music Videos, Social Campaigns, and Corporate entries.
+- Set how many videos appear initially in Shorts, Music Videos, Social Campaigns, and Corporate. Additional entries get a section-specific “show more” toggle; current values are 6, 2, 2, and 2.
+- Reorder the six portfolio sections in **Section ordering**. Bio and Contact remain in fixed positions.
 - Show or hide an existing section. Hiding a section also hides its navigation link.
 - Change section title text, relative size, and alignment, including the contact title and CV label.
 
