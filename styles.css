@@ -34,13 +34,15 @@ a {
 }
 
 .portfolio-sheet {
+  --background-image: url("images/portfolio-background.jpg");
+  --background-wash: 0.5;
   position: relative;
   width: 100%;
   min-height: 100vh;
   background-color: var(--paper);
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)),
-    url("images/portfolio-background.jpg");
+    linear-gradient(rgba(255, 255, 255, var(--background-wash)), rgba(255, 255, 255, var(--background-wash))),
+    var(--background-image);
   background-repeat: no-repeat, no-repeat;
   background-position: center top;
   background-size: 100% auto;
@@ -68,12 +70,12 @@ a {
 
 .hero-object {
   position: absolute;
-  top: -1%;
-  left: -2.8%;
-  width: min(60%, 720px);
+  top: max(-4.5vw, -59px);
+  left: max(-6.4%, -84px);
+  width: min(64.3%, 841px);
   height: auto;
-  transform: scale(0.85);
-  transform-origin: right top;
+  transform: rotate(-10deg) scale(0.85);
+  transform-origin: center;
   pointer-events: none;
 }
 
@@ -82,20 +84,17 @@ a {
   grid-column: 1 / -1;
   justify-self: end;
   z-index: 3;
-  width: min(68vw, 980px);
-  margin: calc(clamp(90px, 13vw, 150px) + 1vw) 3.8% 0 0;
+  width: min(73.1%, 956px);
+  margin: min(11.85vw, 155px) 0.9% 0 0;
   text-align: right;
 }
 
-.brand-title,
-.brand-subtitle {
+.brand-title {
   position: relative;
   overflow: hidden;
-  margin: 0 0 0 auto;
-}
-
-.brand-title {
-  width: 85%;
+  /* Compensate for the artwork's transparent inset to keep its right edge aligned. */
+  margin: 0 0.382% 0 auto;
+  width: 95%;
   aspect-ratio: 15.2;
 }
 
@@ -109,21 +108,14 @@ a {
   transform: translateY(-62.5%);
 }
 
-.brand-subtitle {
-  width: 21.25%;
-  aspect-ratio: 6;
-  margin-top: 4px;
-  margin-right: 3%;
-}
-
-.brand-subtitle img {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  display: block;
-  width: 100%;
-  height: auto;
-  transform: translateY(-50%);
+/* Align the label with the visible right edge of the title artwork. */
+.portfolio-sheet .brand-subtitle {
+  margin: 0 8.5% 0 0;
+  color: #738fc9;
+  font-size: clamp(14px, 1.9vw, 30px);
+  font-weight: 400;
+  line-height: 0.85;
+  text-transform: uppercase;
 }
 
 .visually-hidden {
@@ -713,19 +705,15 @@ a {
   }
 
   .hero-object {
-    top: 2%;
-    left: -4%;
-    width: min(76%, 500px);
+    top: -1vw;
+    left: -8%;
+    width: 82%;
   }
 
   .brand {
-    margin-top: 84px;
-    margin-right: 2.7%;
-    width: min(78vw, 980px);
-  }
-
-  .brand-subtitle {
-    width: 22.95%;
+    margin-top: 17vw;
+    margin-right: 0.9%;
+    width: 86%;
   }
 
   .main-nav {

@@ -154,6 +154,19 @@ components:
         type: string
         required: false
 media:
+  - name: siteImages
+    label: Website images
+    input: images
+    output: /images
+    categories:
+      - image
+    extensions:
+      - jpg
+      - jpeg
+      - png
+      - webp
+      - avif
+      - gif
   - name: portfolioVideos
     label: Full-length portfolio videos
     input: videos
@@ -362,6 +375,64 @@ content:
     label: Site appearance
     type: group
     items:
+      - name: backgrounds
+        label: Available backgrounds
+        type: collection
+        path: data/backgrounds
+        format: json
+        filename: '{primary}.json'
+        subfolders: false
+        create:
+          label: Add background
+        view:
+          fields: [name, image]
+          primary: name
+          search: [name]
+          sort: [name]
+          default:
+            sort: name
+            order: asc
+        fields:
+          - name: name
+            label: Background name
+            type: string
+            required: true
+            description: Give this image a name so you can find it in the Active background dropdown.
+          - name: image
+            label: Background image
+            type: image
+            required: true
+            description: Upload a new image or choose one from Website images. Adding a background keeps the current active image selected.
+            options:
+              media: siteImages
+      - name: backgroundSettings
+        label: Background settings
+        type: file
+        path: data/background-settings.json
+        format: json
+        operations:
+          create: false
+          rename: false
+          delete: false
+        fields:
+          - name: image
+            label: Active background
+            type: reference
+            description: Choose a saved background by name. Add more under Site appearance → Available backgrounds without clearing this selection. Clear this field for a plain white background.
+            options:
+              collection: backgrounds
+              value: '{fields.image}'
+              label: '{fields.name}'
+              search: name
+          - name: opacity
+            label: Image opacity (%)
+            type: number
+            required: true
+            default: 50
+            description: 0 hides the image, 50 keeps the current faded appearance, and 100 shows the full image. Text and artwork stay fully visible.
+            options:
+              min: 0
+              max: 100
       - name: siteLayout
         label: Section title layout
         type: file
