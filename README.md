@@ -32,6 +32,8 @@ A responsive, single-page portfolio for Kasia Skoczylas, hosted with GitHub Page
 
 ## Updating portfolio content
 
+For a step-by-step guide to Pages CMS edits, Codex changes, local preview, and pull requests, see [`GETTING_STARTED.md`](GETTING_STARTED.md).
+
 Pages CMS separates editing into **Portfolio content**, **Section ordering**, and **Site appearance**. It can be used to:
 
 - Edit the biography under **Portfolio content → Bio**. Each paragraph has its own text box; paragraphs can be added, removed, or reordered. Line breaks are preserved on desktop and become spaces on phones so text wraps naturally. The Bio expands to fit longer text. The existing HTML copy remains as a fallback if the Bio data cannot load.
