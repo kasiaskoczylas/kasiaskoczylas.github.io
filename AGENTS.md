@@ -29,6 +29,20 @@ Pages CMS groups editing into Portfolio content, Section ordering, and Site appe
 
 When editing CMS video behavior, preserve support for YouTube watch links, Shorts links, `youtu.be` links, and public Instagram post/Reel links. The page uses YouTube's privacy-enhanced embed domain and hides Instagram captions in the embedded player. Uploaded MP4 dimensions and the per-video orientation setting control both card and pop-up shape; do not assume vertical videos only appear in the Shorts section.
 
+## Check Pages CMS before changing code
+
+For every request that changes portfolio content or an existing CMS setting, first inspect `.pages.yml` and the relevant JSON file under `data/` to see whether Pages CMS already provides the requested control. Do not start by editing HTML, CSS, JavaScript, or JSON when the owner can make the requested change in Pages CMS.
+
+- If the requested change is available in Pages CMS, tell the owner where to find it using the current group, section, and field labels from `.pages.yml`, and explain the steps to update and save it. For videos, mention the correct section and relevant fields (such as title, link, preview clip, full video, orientation, or button theme). For section visibility, explain that the visibility control also hides or restores its navigation link.
+- For adding or editing a video in an existing section, guide the owner to that section's **Videos** list under **Portfolio content**. Explain how to expand and edit an entry or add one, but verify the current CMS config before promising a particular control such as drag-and-drop ordering.
+- For whole-section order, direct the owner to **Section ordering** and explain the controls currently configured there.
+- For title text, size, or alignment, point to **Site appearance → Section title layout** and explain the corresponding fields. Alignment runs from `-100` (left) through `0` (center) to `100` (right). Size is entered as the Figma font-size value and scales relative to the 36 px Bio text size.
+- Before advising how CMS edits are published, check the repository's current Pages CMS/GitHub setup if available. Explain whether saving writes to a branch or directly to the publishing branch; never assume that the CMS uses a PR workflow.
+- If the requested setting is not present in `.pages.yml`, say so clearly and offer the appropriate code/configuration change. New sections require synchronized site markup, JavaScript, data, and CMS configuration; do not claim the CMS can add them until those pieces exist.
+- If the owner explicitly asks for a code change, proceed with the code change even when a CMS control exists, while noting the CMS route when useful.
+
+For a non-programmer-friendly walkthrough of the Pages CMS and Codex workflows, see [`GETTING_STARTED.md`](GETTING_STARTED.md).
+
 The contact form uses `mailto:` and opens the visitor's email app; it is not backed by a server. Do not describe it as a server-submitted form.
 
 ## Git workflow
