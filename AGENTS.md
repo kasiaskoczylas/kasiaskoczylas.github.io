@@ -47,6 +47,7 @@ The contact form uses `mailto:` and opens the visitor's email app; it is not bac
 
 ## Git workflow
 
+- At the start of each new request, check for existing uncommitted work, an active feature branch, or an open PR. Whenever work is already in progress, ask the owner whether the new request belongs in that same change/PR or should have its own branch and PR; wait for the answer before editing. Do not guess based on whether the changes seem related. If the owner chooses a separate change, branch from the latest `origin/main`; if they choose to combine it, continue on the existing branch and update its PR.
 - Start every change from the latest remote `main`: check the worktree, fetch `origin/main`, and create the dedicated branch from `origin/main` (not from a possibly stale local `main`). For example, use `git fetch origin main` followed by `git switch -c docs/short-description origin/main`. Do not commit or push work directly to `main`, and preserve any pre-existing user changes.
 - Use short, descriptive, lowercase kebab-case branch names with a type prefix: `feat/`, `fix/`, `docs/`, or `chore/` (for example, `docs/add-agent-guidance`).
 - Keep each change focused, review the final diff, and run the appropriate validation before publishing. For documentation-only changes, run `git diff --check`; for visual changes, start and inspect the local preview when requested or available. Avoid unrelated formatting or asset renames.
