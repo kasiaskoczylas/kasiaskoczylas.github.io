@@ -47,11 +47,15 @@ The contact form uses `mailto:` and opens the visitor's email app; it is not bac
 
 ## Git workflow
 
-- Start from the latest `origin/main` and create a dedicated branch for each change. Do not commit or push work directly to `main`.
+- At the start of each new request, check for existing uncommitted work, an active feature branch, or an open PR. Whenever work is already in progress, ask the owner whether the new request belongs in that same change/PR or should have its own branch and PR; wait for the answer before editing. Do not guess based on whether the changes seem related. If the owner chooses a separate change, branch from the latest `origin/main`; if they choose to combine it, continue on the existing branch and update its PR.
+- Start every change from the latest remote `main`: check the worktree, fetch `origin/main`, and create the dedicated branch from `origin/main` (not from a possibly stale local `main`). For example, use `git fetch origin main` followed by `git switch -c docs/short-description origin/main`. Do not commit or push work directly to `main`, and preserve any pre-existing user changes.
 - Use short, descriptive, lowercase kebab-case branch names with a type prefix: `feat/`, `fix/`, `docs/`, or `chore/` (for example, `docs/add-agent-guidance`).
-- Keep each change focused and review the final diff before committing. Avoid unrelated formatting or asset renames.
+- Keep each change focused, review the final diff, and run the appropriate validation before publishing. For documentation-only changes, run `git diff --check`; for visual changes, start and inspect the local preview when requested or available. Avoid unrelated formatting or asset renames.
 - Write concise commit subjects in the form `<type>(optional-scope): <imperative summary>`, such as `docs: add agent guidance` or `fix(layout): align portrait with video frames`. Use `feat`, `fix`, `docs`, or `chore` as appropriate.
-- Push the feature branch and use a pull request to merge into `main`. Do not merge or deploy unless the user asks you to.
+- If the owner asks to review a preview or result before publication, wait for that approval before committing or pushing. After approval, complete the commit, push, and PR steps without asking again.
+- Before pushing, verify GitHub authentication without displaying or copying any token. If `gh` is installed, check `gh auth status --hostname github.com`; `gh auth setup-git --hostname github.com` configures Git to use an authenticated GitHub CLI login. On macOS, if `gh` is not on `PATH`, check common Homebrew locations such as `/opt/homebrew/bin/gh` and `/usr/local/bin/gh`. Never ask the owner to paste a password or token into chat. If authentication is unavailable, explain the specific sign-in step needed and continue once it is ready.
+- Push the feature branch to `origin`, confirm the remote branch exists, then open a pull request from that branch into `main`. Opening the PR is part of completing a code change; do not stop after a local commit or branch push. Base the PR title and description on the actual diff, verify the PR's base, head, and open state, and give the owner its URL.
+- Do not merge or deploy unless the user asks you to.
 - There are no numbered releases or formal version-bump rules at present. Do not invent version numbers or add version files without a request.
 
 ## Validation and reporting
