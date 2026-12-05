@@ -191,9 +191,12 @@
             const details = Array.isArray(result?.errors)
               ? result.errors.map((error) => error.message).filter(Boolean).join(" ")
               : "";
-            throw new Error(details || (response.status === 429
-              ? "Too many messages. Please wait a moment and try again."
-              : "Your message could not be sent. Please try again."));
+            const errorMessage = response.status === 429
+              ? "Too many messages. Please try again later."
+              : response.status >= 500
+                ? "Your message could not be sent. Please try again later."
+                : details || "Your message could not be sent. Please try again later.";
+            throw new Error(errorMessage);
           }
 
           contactForm.reset();
@@ -211,9 +214,10 @@
           }, 5000);
         } catch (error) {
           contactStatus.dataset.state = "error";
-          contactStatus.textContent = error instanceof TypeError
-            ? "Could not connect. Please check your connection and try again."
-            : error.message || "Your message could not be sent. Please try again.";
+          const errorMessage = error instanceof TypeError
+            ? "Could not connect. Please check your connection and try again later."
+            : error.message || "Your message could not be sent. Please try again later.";
+          contactStatus.textContent = `⚠️ ${errorMessage}`;
         } finally {
           contactStatus.hidden = false;
           contactSubmitButton.disabled = false;
