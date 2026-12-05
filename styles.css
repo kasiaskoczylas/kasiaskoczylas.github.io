@@ -292,7 +292,7 @@ a {
   position: relative;
   min-width: 0;
   overflow: hidden;
-  background: #111;
+  background: transparent;
 }
 
 .video-embed[hidden],
