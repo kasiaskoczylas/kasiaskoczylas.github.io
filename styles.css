@@ -713,6 +713,11 @@ a {
   padding: 12px 14px;
   background: rgba(255, 255, 255, 0.82);
   overflow-wrap: anywhere;
+  transition: opacity 350ms ease;
+}
+
+.contact-form-status.is-dismissing {
+  opacity: 0;
 }
 
 @media (max-width: 760px) {

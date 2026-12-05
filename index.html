@@ -162,12 +162,17 @@
       const contactSubmitButton = contactForm.querySelector('button[type="submit"]');
       const contactStatus = contactForm.querySelector(".contact-form-status");
       const contactSubmitLabel = contactSubmitButton.textContent;
+      let contactStatusDismissTimer;
+      let contactStatusHideTimer;
 
       contactForm.addEventListener("submit", async (event) => {
         event.preventDefault();
         if (contactSubmitButton.disabled) return;
 
         const formData = new FormData(contactForm);
+        clearTimeout(contactStatusDismissTimer);
+        clearTimeout(contactStatusHideTimer);
+        contactStatus.classList.remove("is-dismissing");
         contactStatus.hidden = true;
         contactStatus.textContent = "";
         contactSubmitButton.disabled = true;
@@ -193,7 +198,17 @@
 
           contactForm.reset();
           contactStatus.dataset.state = "success";
-          contactStatus.textContent = "Your message was sent successfully. Thank you!";
+          contactStatus.textContent = "✓ Your message was sent successfully. Thank you!";
+          contactStatusDismissTimer = setTimeout(() => {
+            contactStatus.classList.add("is-dismissing");
+            contactStatusHideTimer = setTimeout(() => {
+              if (document.activeElement === contactStatus) {
+                contactSubmitButton.focus({ preventScroll: true });
+              }
+              contactStatus.hidden = true;
+              contactStatus.classList.remove("is-dismissing");
+            }, 350);
+          }, 5000);
         } catch (error) {
           contactStatus.dataset.state = "error";
           contactStatus.textContent = error instanceof TypeError
