@@ -13,6 +13,15 @@
       "approach": "I applied music video formula to video blog material."
     },
     {
+      "title": "Exhibition - Yashiko y Hanami, La Guajira",
+      "url": "https://youtu.be/_-QFro94Zd4?si=N78zHO6sv6Bj1Elp",
+      "preview": "/videos/yashiko hanami short.mp4",
+      "buttonTheme": "dark",
+      "orientation": "portrait",
+      "overview": "",
+      "role": "video recording and postproduction"
+    },
+    {
       "title": "Theater course promo",
       "url": "https://www.youtube.com/watch?v=6fStFyvgg08&list=PLAWtm5LwH30EtY9-Ne3fCnfaPpD73xaDp&index=2",
       "preview": "/videos/lorclab short.mp4",
@@ -40,13 +49,6 @@
       "title": "Exposition \"Kilometros de la vida\" Kichi García",
       "url": "https://youtu.be/6yqGqMSoTfI?si=rkuu_afJy5xOC0Ig",
       "preview": "/videos/kichi short.mp4",
-      "buttonTheme": "dark",
-      "orientation": "portrait"
-    },
-    {
-      "title": "Exhibition - Yashiko y Hanami, La Guajira",
-      "url": "https://youtu.be/_-QFro94Zd4?si=N78zHO6sv6Bj1Elp",
-      "preview": "/videos/yashiko short.mp4",
       "buttonTheme": "dark",
       "orientation": "portrait"
     },
