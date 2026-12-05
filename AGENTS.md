@@ -43,7 +43,7 @@ For every request that changes portfolio content or an existing CMS setting, fir
 
 For a non-programmer-friendly walkthrough of the Pages CMS and Codex workflows, see [`GETTING_STARTED.md`](GETTING_STARTED.md).
 
-The contact form submits the visitor's email address and message to `https://formspree.io/f/mvkrogor` using JavaScript and displays a success or error banner on the site. Disable the send button while sending, reset fields only after success, and preserve the message when submission fails. Keep the standard HTML POST as a no-JavaScript fallback to Formspree's confirmation page. The site has no custom backend. The separate email link still uses `mailto:` and opens the visitor's email app.
+The contact form submits the visitor's email address, optional subject, and message to `https://formspree.io/f/mvkrogor` using JavaScript and displays a success or error banner on the site. The `subject` field sets the notification email's subject; omit it from the JavaScript submission when blank so Formspree uses its default. Disable the send button while sending, reset fields only after success, and preserve the message when submission fails. Keep the standard HTML POST as a no-JavaScript fallback to Formspree's confirmation page. The site has no custom backend. The separate email link still uses `mailto:` and opens the visitor's email app.
 
 ## Git workflow
 

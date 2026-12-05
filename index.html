@@ -127,6 +127,7 @@
           </div>
           <form class="contact-form" action="https://formspree.io/f/mvkrogor" method="post">
             <input id="email" name="email" type="email" aria-label="Email address" autocomplete="email" placeholder="email address..." required />
+            <input id="subject" name="subject" type="text" aria-label="Subject (optional)" placeholder="subject (optional)..." />
             <textarea id="message" name="message" aria-label="Message" placeholder="message..." rows="5" required></textarea>
             <button type="submit">send message ↗</button>
             <p class="contact-form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1" hidden></p>
@@ -170,6 +171,7 @@
         if (contactSubmitButton.disabled) return;
 
         const formData = new FormData(contactForm);
+        if (!formData.get("subject").trim()) formData.delete("subject");
         clearTimeout(contactStatusDismissTimer);
         clearTimeout(contactStatusHideTimer);
         contactStatus.classList.remove("is-dismissing");
