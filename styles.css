@@ -702,6 +702,24 @@ a {
   background: #e5e5e5;
 }
 
+.contact-form button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.contact-form-status {
+  margin: 0;
+  border: 1px solid currentColor;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.82);
+  overflow-wrap: anywhere;
+  transition: opacity 350ms ease;
+}
+
+.contact-form-status.is-dismissing {
+  opacity: 0;
+}
+
 @media (max-width: 760px) {
   html {
     scroll-padding-top: 72px;

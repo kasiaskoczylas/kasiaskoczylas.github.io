@@ -43,7 +43,7 @@ For every request that changes portfolio content or an existing CMS setting, fir
 
 For a non-programmer-friendly walkthrough of the Pages CMS and Codex workflows, see [`GETTING_STARTED.md`](GETTING_STARTED.md).
 
-The contact form uses `mailto:` and opens the visitor's email app; it is not backed by a server. Do not describe it as a server-submitted form.
+The contact form submits the visitor's email address, optional subject, and message to `https://formspree.io/f/mvkrogor` using JavaScript and displays a success or error banner on the site. The `subject` field sets the notification email's subject; omit it from the JavaScript submission when blank so Formspree uses its default. Disable the send button while sending, reset fields only after success, and preserve the message when submission fails. Keep the standard HTML POST as a no-JavaScript fallback to Formspree's confirmation page. The site has no custom backend. The separate email link still uses `mailto:` and opens the visitor's email app.
 
 ## Git workflow
 
@@ -55,6 +55,7 @@ The contact form uses `mailto:` and opens the visitor's email app; it is not bac
 - If the owner asks to review a preview or result before publication, wait for that approval before committing or pushing. After approval, complete the commit, push, and PR steps without asking again.
 - Before pushing, verify GitHub authentication without displaying or copying any token. If `gh` is installed, check `gh auth status --hostname github.com`; `gh auth setup-git --hostname github.com` configures Git to use an authenticated GitHub CLI login. On macOS, if `gh` is not on `PATH`, check common Homebrew locations such as `/opt/homebrew/bin/gh` and `/usr/local/bin/gh`. Never ask the owner to paste a password or token into chat. If authentication is unavailable, explain the specific sign-in step needed and continue once it is ready.
 - Push the feature branch to `origin`, confirm the remote branch exists, then open a pull request from that branch into `main`. Opening the PR is part of completing a code change; do not stop after a local commit or branch push. Base the PR title and description on the actual diff, verify the PR's base, head, and open state, and give the owner its URL.
+- Create pull requests as open and ready for review by default, not as drafts. Use `gh pr create` without `--draft`, and verify that `isDraft` is `false`. Only create a draft PR when the owner explicitly requests one.
 - Do not merge or deploy unless the user asks you to.
 - There are no numbered releases or formal version-bump rules at present. Do not invent version numbers or add version files without a request.
 
