@@ -31,7 +31,7 @@
     {
       "title": "Movement Workshop",
       "url": "https://www.youtube.com/watch?v=aeL0103xt-c&list=PLAWtm5LwH30EtY9-Ne3fCnfaPpD73xaDp&index=3",
-      "preview": "/videos/short movement.mp4",
+      "preview": "/videos/movement short.mp4",
       "buttonTheme": "dark",
       "orientation": "portrait",
       "overview": "A short film documenting a movement workshop and the energy shared between its participants.",
@@ -39,16 +39,16 @@
       "approach": "The pacing follows the participants’ gestures and shifts in movement, keeping the group dynamic at the center."
     },
     {
-      "title": "Exposition \"Entre mareas\" - Alba García",
-      "url": "https://youtu.be/Q6OQK1iXKGA?si=w3s9VZgOGG2vsv3E",
-      "preview": "/videos/alba short.mp4",
+      "title": "Exposition \"Kilometros de la vida\" Kichi García",
+      "url": "https://youtu.be/6yqGqMSoTfI?si=rkuu_afJy5xOC0Ig",
+      "preview": "/videos/kichi short.mp4",
       "buttonTheme": "dark",
       "orientation": "portrait"
     },
     {
-      "title": "Exposition \"Kilometros de la vida\" Kichi García",
-      "url": "https://youtu.be/6yqGqMSoTfI?si=rkuu_afJy5xOC0Ig",
-      "preview": "/videos/kichi short.mp4",
+      "title": "Exposition \"Entre mareas\" - Alba García",
+      "url": "https://youtu.be/Q6OQK1iXKGA?si=w3s9VZgOGG2vsv3E",
+      "preview": "/videos/alba short.mp4",
       "buttonTheme": "dark",
       "orientation": "portrait"
     },
