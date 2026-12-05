@@ -43,7 +43,7 @@ For every request that changes portfolio content or an existing CMS setting, fir
 
 For a non-programmer-friendly walkthrough of the Pages CMS and Codex workflows, see [`GETTING_STARTED.md`](GETTING_STARTED.md).
 
-The contact form uses `mailto:` and opens the visitor's email app; it is not backed by a server. Do not describe it as a server-submitted form.
+The contact form submits the visitor's email address and message directly to `https://formspree.io/f/mvkrogor` using a standard HTML POST. Formspree handles submission and displays its confirmation page; the site has no custom backend. The separate email link still uses `mailto:` and opens the visitor's email app.
 
 ## Git workflow
 
