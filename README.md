@@ -11,7 +11,7 @@ A responsive, single-page portfolio for Kasia Skoczylas, hosted with GitHub Page
 - Responsive layouts for desktop and mobile, using Pixelify Sans for the page text.
 - YouTube and Instagram video embeds, rendered from separate data files for each portfolio section. YouTube uses its privacy-enhanced embed domain; Instagram embeds hide the post caption.
 - A light color scheme declaration to discourage browsers from automatically recoloring the site in dark mode.
-- A contact form that sends the visitor's email address and message to Formspree at `https://formspree.io/f/mvkrogor` using a standard HTML POST. Formspree handles submission and displays its confirmation page; no JavaScript or site backend is required. The separate email link still opens the visitor's email app.
+- A contact form that sends the visitor's email address and message to Formspree at `https://formspree.io/f/mvkrogor` in the background and shows a success banner without leaving the site. The send button is disabled while sending; errors leave the message in place for retrying. Without JavaScript, the form falls back to a standard POST and Formspree's confirmation page. No custom backend is required. The separate email link still opens the visitor's email app.
 
 ## Repository map
 
