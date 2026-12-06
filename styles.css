@@ -72,7 +72,7 @@ a {
 .hero-object {
   position: absolute;
   top: max(-4.5vw, -59px);
-  left: max(-6.4%, -84px);
+  left: max(-3.8%, -50px);
   width: min(64.3%, 841px);
   height: auto;
   transform: rotate(-10deg) scale(0.85);
@@ -93,20 +93,18 @@ a {
 .brand-title {
   position: relative;
   overflow: hidden;
-  /* Compensate for the artwork's transparent inset to keep its right edge aligned. */
-  margin: 0 0.382% 0 auto;
-  width: 95%;
-  aspect-ratio: 15.2;
+  margin: 0 8.5% 0 auto;
+  width: 80%;
+  aspect-ratio: 5167 / 397;
 }
 
 .brand-title img {
   position: absolute;
-  top: 62.5%;
+  top: 0;
   left: 0;
   display: block;
   width: 100%;
   height: auto;
-  transform: translateY(-62.5%);
 }
 
 /* Align the label with the visible right edge of the title artwork. */
@@ -125,6 +123,10 @@ a {
   }
 
   .portfolio-sheet .brand-subtitle {
+    margin-right: 7.5%;
+  }
+
+  .brand-title {
     margin-right: 7.5%;
   }
 }
@@ -769,7 +771,7 @@ a {
 
   .hero-object {
     top: -1vw;
-    left: -8%;
+    left: 2%;
     width: 82%;
   }
 
