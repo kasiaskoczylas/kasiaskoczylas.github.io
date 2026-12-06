@@ -193,7 +193,7 @@
         if (event.pointerType === "mouse") playHeroFlight();
       });
       heroFlight.addEventListener("animationend", (event) => {
-        if (event.animationName === "hero-flight-path" && event.target.classList.contains("hero-flight__echo--last")) {
+        if (event.animationName === "hero-flight-orbit" && event.target.classList.contains("hero-flight__echo--last")) {
           stopHeroFlight();
         }
       });

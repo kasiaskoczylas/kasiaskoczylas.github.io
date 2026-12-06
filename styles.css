@@ -129,41 +129,51 @@ a {
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-flight.is-flying .hero-flight__layer {
-    animation: hero-flight-path 4.6s cubic-bezier(0.45, 0, 0.25, 1) both,
+    offset-path: ellipse(32vw 3.5vw at calc(50% + 32vw) 50%);
+    offset-rotate: 0deg;
+    offset-anchor: center;
+    animation: hero-flight-orbit 4.6s ease-in-out both,
+      hero-flight-bank 4.6s ease-in-out both,
       hero-flight-depth 4.6s steps(1, end) both;
   }
 
   .hero-flight.is-flying .hero-flight__echo {
-    animation-name: hero-flight-path, hero-flight-depth, hero-flight-trail;
+    animation-name: hero-flight-orbit, hero-flight-bank, hero-flight-depth, hero-flight-trail;
     animation-delay: var(--echo-delay);
   }
 }
 
-/* The inner artwork keeps its original tilt/scale; only these outer layers fly. */
-@keyframes hero-flight-path {
+/* Start at the ellipse's left edge, then fly the lower arc out and upper arc home. */
+@keyframes hero-flight-orbit {
+  from { offset-distance: 50%; }
+  to { offset-distance: -50%; }
+}
+
+/* The inner artwork keeps its original tilt/scale; banking adds depth to the orbit. */
+@keyframes hero-flight-bank {
   0% {
-    transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1);
+    transform: perspective(900px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1);
   }
   12% {
-    transform: perspective(900px) translate3d(3vw, -0.5vw, 0) rotateX(0deg) rotateY(0deg) rotateZ(-3deg) scale(0.96);
+    transform: perspective(900px) rotateX(0deg) rotateY(0deg) rotateZ(-3deg) scale(0.96);
   }
   32% {
-    transform: perspective(900px) translate3d(53vw, -2vw, -90px) rotateX(10deg) rotateY(-26deg) rotateZ(-8deg) scale(0.7);
+    transform: perspective(900px) rotateX(10deg) rotateY(-26deg) rotateZ(-8deg) scale(0.7);
   }
   44% {
-    transform: perspective(900px) translate3d(66vw, -3vw, -240px) rotateX(22deg) rotateY(-140deg) rotateZ(9deg) scale(0.35);
+    transform: perspective(900px) rotateX(22deg) rotateY(-140deg) rotateZ(9deg) scale(0.35);
   }
   56% {
-    transform: perspective(900px) translate3d(49vw, -1vw, -300px) rotateX(8deg) rotateY(-180deg) rotateZ(5deg) scale(0.3);
+    transform: perspective(900px) rotateX(8deg) rotateY(-180deg) rotateZ(5deg) scale(0.3);
   }
   72% {
-    transform: perspective(900px) translate3d(23vw, 0, -200px) rotateX(-8deg) rotateY(-205deg) rotateZ(-5deg) scale(0.5);
+    transform: perspective(900px) rotateX(-8deg) rotateY(-205deg) rotateZ(-5deg) scale(0.5);
   }
   84% {
-    transform: perspective(900px) translate3d(5vw, 1vw, -70px) rotateX(2deg) rotateY(-340deg) rotateZ(3deg) scale(0.85);
+    transform: perspective(900px) rotateX(2deg) rotateY(-340deg) rotateZ(3deg) scale(0.85);
   }
   100% {
-    transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg) rotateY(-360deg) rotateZ(0deg) scale(1);
+    transform: perspective(900px) rotateX(0deg) rotateY(-360deg) rotateZ(0deg) scale(1);
   }
 }
 
