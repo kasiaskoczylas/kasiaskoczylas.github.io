@@ -127,7 +127,6 @@
           <div class="social-links" aria-label="Contact links">
             <a class="cv-label" data-cv-label href="documents/kasia-skoczylas-cv-en.pdf" target="_blank" rel="noreferrer" aria-label="View CV (PDF)">CV</a>
             <a href="mailto:skoczylas.kat@gmail.com">skoczylas.kat@gmail.com</a>
-            <a href="https://www.youtube.com/@Kasiapostproduction" target="_blank" rel="noreferrer">youtube</a>
           </div>
           <form class="contact-form" action="https://formspree.io/f/mvkrogor" method="post">
             <input id="email" name="email" type="email" aria-label="Email address" autocomplete="email" placeholder="email address..." required />
@@ -765,6 +764,14 @@
             const leading = Math.max(0, lineHeight - ascent - descent) / 2;
             const inset = leading + ascent - (metrics.actualBoundingBoxAscent || ascent);
             cvLabel.closest(".social-links")?.style.setProperty("--cv-top-inset", `${Math.max(0, inset)}px`);
+          }
+
+          const contactLinks = document.querySelector(".contact-content .social-links");
+          const messageField = document.querySelector(".contact-form textarea");
+          if (contactLinks && messageField && window.innerWidth > 760) {
+            const currentOffset = Number.parseFloat(contactLinks.style.getPropertyValue("--contact-links-offset")) || 0;
+            const offset = currentOffset + messageField.getBoundingClientRect().bottom - contactLinks.getBoundingClientRect().bottom;
+            contactLinks.style.setProperty("--contact-links-offset", `${offset}px`);
           }
 
           const headings = [...document.querySelectorAll(".section-title[data-alignment]")];

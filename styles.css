@@ -118,6 +118,16 @@ a {
   text-transform: uppercase;
 }
 
+@media (min-width: 761px) {
+  .brand {
+    margin-right: 3.5%;
+  }
+
+  .portfolio-sheet .brand-subtitle {
+    margin-right: 7.5%;
+  }
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -663,11 +673,6 @@ a {
   text-underline-offset: 3px;
 }
 
-.social-links a[href*="youtube.com"] {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .social-links .cv-label {
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -675,7 +680,7 @@ a {
 
 @media (min-width: 761px) {
   .contact-content .social-links {
-    transform: translateY(calc(-1 * var(--cv-top-inset, 0px)));
+    transform: translateY(calc(var(--contact-links-offset, 0px) - var(--cv-top-inset, 0px)));
   }
 }
 
