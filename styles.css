@@ -37,6 +37,7 @@ a {
   --background-image: url("images/portfolio-background.jpg");
   --background-wash: 0.5;
   position: relative;
+  margin-top: -30px;
   width: 100%;
   min-height: 100vh;
   background-color: var(--paper);
@@ -640,7 +641,7 @@ a {
 }
 
 .contact {
-  padding: clamp(40px, 5vw, 64px) 9% clamp(48px, 6vw, 76px);
+  padding: clamp(40px, 5vw, 64px) 9% calc(clamp(48px, 6vw, 76px) - 30px);
   background: var(--footer-panel, var(--contact-panel));
 }
 
