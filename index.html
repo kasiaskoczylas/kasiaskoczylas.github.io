@@ -22,7 +22,20 @@
     <main class="portfolio-sheet">
       <header class="hero" id="top">
         <div class="hero-composition">
-          <img class="hero-object" src="images/header-decoration.png" alt="Abstract dark sculptural form" />
+          <button class="hero-flight" type="button" aria-label="Replay the dark sculpture's starship flight" disabled>
+            <span class="hero-flight__layer hero-flight__echo hero-flight__echo--last" aria-hidden="true">
+              <img class="hero-object" src="images/header-decoration.png" alt="" />
+            </span>
+            <span class="hero-flight__layer hero-flight__echo" aria-hidden="true">
+              <img class="hero-object" src="images/header-decoration.png" alt="" />
+            </span>
+            <span class="hero-flight__layer hero-flight__echo" aria-hidden="true">
+              <img class="hero-object" src="images/header-decoration.png" alt="" />
+            </span>
+            <span class="hero-flight__layer hero-flight__ship">
+              <img class="hero-object" src="images/header-decoration.png" alt="" width="2378" height="1554" />
+            </span>
+          </button>
           <div class="brand">
             <h1 class="brand-title">
               <span class="visually-hidden">Kasia Skoczylas</span>
@@ -163,6 +176,37 @@
       </div>
     </dialog>
     <script>
+      const heroFlight = document.querySelector(".hero-flight");
+      const heroMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const stopHeroFlight = () => heroFlight.classList.remove("is-flying");
+      const playHeroFlight = () => {
+        if (heroMotionPreference.matches || document.hidden || heroFlight.classList.contains("is-flying")) return;
+        heroFlight.classList.add("is-flying");
+      };
+      const updateHeroMotion = () => {
+        heroFlight.disabled = heroMotionPreference.matches;
+        if (heroMotionPreference.matches) stopHeroFlight();
+      };
+
+      heroFlight.addEventListener("click", playHeroFlight);
+      heroFlight.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "mouse") playHeroFlight();
+      });
+      heroFlight.addEventListener("animationend", (event) => {
+        if (event.animationName === "hero-flight-path" && event.target.classList.contains("hero-flight__echo--last")) {
+          stopHeroFlight();
+        }
+      });
+      heroMotionPreference.addEventListener("change", updateHeroMotion);
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stopHeroFlight();
+      });
+      updateHeroMotion();
+      // Wait for the existing artwork so the first flight never starts with an empty ship.
+      heroFlight.querySelector(".hero-flight__ship img").decode()
+        .then(playHeroFlight)
+        .catch(() => {});
+
       const contactForm = document.querySelector(".contact-form");
       const contactSubmitButton = contactForm.querySelector('button[type="submit"]');
       const contactStatus = contactForm.querySelector(".contact-form-status");
