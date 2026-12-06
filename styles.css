@@ -223,7 +223,7 @@ a {
   justify-content: space-between;
   align-items: stretch;
   min-height: auto;
-  padding: var(--bio-content-top) 9% clamp(40px, 5vw, 64px) 10%;
+  padding: var(--bio-content-top) 9% clamp(40px, 5vw, 64px) 9%;
 }
 
 .bio-copy {
@@ -835,7 +835,7 @@ a {
     align-items: center;
     gap: 20px;
     min-height: auto;
-    padding: 90px 9% clamp(40px, 5vw, 64px);
+    padding: 90px 9% clamp(40px, 5vw, 64px) 6%;
   }
 
   .bio-copy {
