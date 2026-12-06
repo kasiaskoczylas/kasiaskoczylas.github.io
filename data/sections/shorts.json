@@ -61,8 +61,11 @@
     {
       "title": "Sinergia Solidaria",
       "url": "https://www.instagram.com/p/DVyUCISEhtF/",
+      "preview": "/videos/sinergia short.mp4",
       "buttonTheme": "dark",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "overview": "Video documentation of the event",
+      "role": "video postproduction"
     }
   ]
 }
