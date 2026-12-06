@@ -127,74 +127,52 @@ a {
   pointer-events: none;
 }
 
-.hero-flight__model {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  opacity: 0;
-}
-
-.hero-flight.has-model .hero-flight__echo .hero-flight__model {
-  opacity: 1;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .hero-flight.is-flying .hero-flight__layer {
-    offset-path: ellipse(40vw 5vw at calc(50% + 40vw) 50%);
-    offset-rotate: 0deg;
-    offset-anchor: center;
-    animation: hero-flight-orbit 4.6s ease-in-out both,
-      hero-flight-depth 4.6s steps(1, end) both;
+    animation: hero-flight-path 4.6s cubic-bezier(0.45, 0, 0.25, 1) both;
   }
 
   .hero-flight.is-flying .hero-flight__echo {
-    animation-name: hero-flight-orbit, hero-flight-depth, hero-flight-trail;
+    animation-name: hero-flight-path, hero-flight-trail;
     animation-delay: var(--echo-delay);
   }
 
-  .hero-flight.has-model.is-flying .hero-flight__ship > img {
-    animation: hero-flight-photo 4.6s linear both;
-  }
-
-  .hero-flight.has-model.is-flying .hero-flight__ship > canvas {
-    animation: hero-flight-model 4.6s linear both;
-  }
-
-  .hero-flight.is-paused .hero-flight__layer,
-  .hero-flight.is-paused .hero-flight__ship > img,
-  .hero-flight.is-paused .hero-flight__ship > canvas {
+  .hero-flight.is-paused .hero-flight__layer {
     animation-play-state: paused;
   }
 }
 
-/* Start at the ellipse's left edge, then fly the lower arc out and upper arc home. */
-@keyframes hero-flight-orbit {
-  from { offset-distance: 50%; }
-  to { offset-distance: -50%; }
-}
-
-/* Blend the original parked artwork with the live solid model on takeoff/landing. */
-@keyframes hero-flight-photo {
-  0%, 100% { opacity: 1; }
-  8%, 92% { opacity: 0; }
-}
-
-@keyframes hero-flight-model {
-  0%, 100% { opacity: 0; }
-  8%, 92% { opacity: 1; }
-}
-
-/* Switch depth independently so the turnaround stays smooth behind the name. */
-@keyframes hero-flight-depth {
-  0%, 100% { z-index: 1; }
-  8%, 36% { z-index: 4; }
-  37%, 84% { z-index: 1; }
-  85%, 94% { z-index: 4; }
+/* Leave through the bottom-right, reset offscreen, then arrive from the top-left. */
+@keyframes hero-flight-path {
+  0%, 5% {
+    transform: translate(0, 0);
+    visibility: visible;
+  }
+  42% {
+    transform: translate(110vw, 36vw);
+    visibility: visible;
+  }
+  43% {
+    transform: translate(110vw, 36vw);
+    visibility: hidden;
+  }
+  50% {
+    transform: translate(-100vw, -36vw);
+    visibility: hidden;
+  }
+  51% {
+    transform: translate(-100vw, -36vw);
+    visibility: visible;
+  }
+  100% {
+    transform: translate(0, 0);
+    visibility: visible;
+  }
 }
 
 @keyframes hero-flight-trail {
-  0%, 8%, 84%, 100% { opacity: 0; }
-  20%, 62% { opacity: var(--echo-opacity); }
+  0%, 6%, 43%, 50%, 96%, 100% { opacity: 0; }
+  16%, 38%, 60%, 82% { opacity: var(--echo-opacity); }
 }
 
 .brand {

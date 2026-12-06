@@ -19,9 +19,7 @@ A responsive, single-page portfolio for Kasia Skoczylas, hosted with GitHub Page
 | --- | --- |
 | `index.html` | Page structure and the small script that loads video data and controls section visibility. |
 | `styles.css` | Typography, layout, backgrounds, navigation, video presentation, and responsive styling. |
-| `hero-flight.js` | Local WebGL rendering and playback controls for the hero sculpture's flight. |
-| `images/hero-sculpture-mesh.bin` | Rounded solid model derived from the hero artwork's silhouette. |
-| `scripts/build-hero-mesh.py` | Optional model regeneration from the original PNG; requires Pillow, NumPy, and Shapely. |
+| `hero-flight.js` | Playback controls for the hero artwork's 2D flight. |
 | `data/sections/` | One JSON file per section, containing its visibility and video entries. |
 | `data/bio.json` | Editable Bio paragraphs. |
 | `data/background-settings.json` | Active background image and its opacity. |
@@ -74,9 +72,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000> in a browser. Stop the server with `Ctrl+C` when finished.
 
-The hero flight uses a solid model with a curved upper surface and underside, derived from the PNG silhouette. Its hidden surfaces are an approximation because the original 3D source model is not in this repository. The original PNG is shown when parked, when reduced motion is enabled, or when WebGL is unavailable. The flight follows an elliptical path for 4.6 seconds; click, tap, or use the keyboard to pause, resume, or replay. It returns behind the name and blends back into the original artwork on landing.
-
-The mesh is already included, so no build step or external runtime is needed. To regenerate it after changing the source artwork, install the optional Python dependencies listed above and run `python3 scripts/build-hero-mesh.py`.
+The hero artwork makes a 4.6-second 2D flight: it exits toward the bottom-right, re-enters from the top-left, and lands in its original position, leaving fading afterimages. Its original tilt and scale remain unchanged. Click, tap, or use the keyboard to pause, resume, or replay. Reduced motion keeps the artwork static. The animation uses the existing PNG and CSS, with no external runtime or build step.
 
 ## Deployment
 
