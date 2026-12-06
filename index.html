@@ -24,16 +24,17 @@
         <div class="hero-composition">
           <button class="hero-flight" type="button" aria-label="Replay the dark sculpture's starship flight" disabled>
             <span class="hero-flight__layer hero-flight__echo hero-flight__echo--last" aria-hidden="true">
-              <img class="hero-object" src="images/header-decoration.png" alt="" />
+              <canvas class="hero-object hero-flight__model" width="2378" height="1554" aria-hidden="true"></canvas>
             </span>
             <span class="hero-flight__layer hero-flight__echo" aria-hidden="true">
-              <img class="hero-object" src="images/header-decoration.png" alt="" />
+              <canvas class="hero-object hero-flight__model" width="2378" height="1554" aria-hidden="true"></canvas>
             </span>
             <span class="hero-flight__layer hero-flight__echo" aria-hidden="true">
-              <img class="hero-object" src="images/header-decoration.png" alt="" />
+              <canvas class="hero-object hero-flight__model" width="2378" height="1554" aria-hidden="true"></canvas>
             </span>
             <span class="hero-flight__layer hero-flight__ship">
               <img class="hero-object" src="images/header-decoration.png" alt="" width="2378" height="1554" />
+              <canvas class="hero-object hero-flight__model" width="2378" height="1554" aria-hidden="true"></canvas>
             </span>
           </button>
           <div class="brand">
@@ -176,45 +177,6 @@
       </div>
     </dialog>
     <script>
-      const heroFlight = document.querySelector(".hero-flight");
-      const heroMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-      const stopHeroFlight = () => {
-        heroFlight.classList.remove("is-flying", "is-paused");
-        heroFlight.setAttribute("aria-label", "Replay the dark sculpture's starship flight");
-      };
-      const playHeroFlight = () => {
-        if (heroMotionPreference.matches || document.hidden || heroFlight.classList.contains("is-flying")) return;
-        heroFlight.classList.add("is-flying");
-        heroFlight.setAttribute("aria-label", "Pause the dark sculpture's starship flight");
-      };
-      const updateHeroMotion = () => {
-        heroFlight.disabled = heroMotionPreference.matches;
-        if (heroMotionPreference.matches) stopHeroFlight();
-      };
-
-      heroFlight.addEventListener("click", () => {
-        if (!heroFlight.classList.contains("is-flying")) {
-          playHeroFlight();
-          return;
-        }
-        const paused = heroFlight.classList.toggle("is-paused");
-        heroFlight.setAttribute("aria-label", `${paused ? "Resume" : "Pause"} the dark sculpture's starship flight`);
-      });
-      heroFlight.addEventListener("animationend", (event) => {
-        if (event.animationName === "hero-flight-orbit" && event.target.classList.contains("hero-flight__echo--last")) {
-          stopHeroFlight();
-        }
-      });
-      heroMotionPreference.addEventListener("change", updateHeroMotion);
-      document.addEventListener("visibilitychange", () => {
-        if (document.hidden) stopHeroFlight();
-      });
-      updateHeroMotion();
-      // Wait for the existing artwork so the first flight never starts with an empty ship.
-      heroFlight.querySelector(".hero-flight__ship img").decode()
-        .then(playHeroFlight)
-        .catch(() => {});
-
       const contactForm = document.querySelector(".contact-form");
       const contactSubmitButton = contactForm.querySelector('button[type="submit"]');
       const contactStatus = contactForm.querySelector(".contact-form-status");
@@ -911,5 +873,6 @@
         updateNavigationBackground();
       }
     </script>
+    <script type="module" src="hero-flight.js"></script>
   </body>
 </html>
