@@ -258,10 +258,28 @@ a {
   position: absolute;
   z-index: 2;
   top: -30%;
-  left: calc(-30% - 15px);
+  left: calc(-30% - 17px);
   width: 68%;
+  translate: 0 10px;
   transform: rotate(-11deg);
-  pointer-events: none;
+  transform-origin: center;
+  pointer-events: auto;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bio-object:hover {
+    animation: bio-object-spin 8s linear infinite;
+  }
+}
+
+/* Animate rotation separately to preserve the sculpture's existing tilt. */
+@keyframes bio-object-spin {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
+  }
 }
 
 .gallery-section {
