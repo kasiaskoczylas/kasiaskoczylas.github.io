@@ -7,14 +7,18 @@
       "url": "https://youtu.be/Cg9t852kMSI",
       "preview": "/videos/CAMINO POCICO SHORT.mp4",
       "buttonTheme": "light",
-      "orientation": "auto"
+      "orientation": "auto",
+      "overview": "In series \"A puerta cerrada\" we recorded multiple music concerts with local spanish artists.",
+      "role": "Multicam recording (4 cameras in total), video postproduction, color grading."
     },
     {
       "title": "Ruido - Yunque y Estribo",
       "url": "https://youtu.be/seCyGs9NcIw",
       "preview": "/videos/ruido short.mp4",
       "buttonTheme": "dark",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "overview": "In series \"A puerta cerrada\" we recorded multiple music concerts with local spanish artists.",
+      "role": "video recording (5 cameras in total), video postproduction, color grading"
     }
   ]
 }
