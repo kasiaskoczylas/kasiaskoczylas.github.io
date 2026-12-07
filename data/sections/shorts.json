@@ -8,9 +8,9 @@
       "preview": "/videos/dresden short.mp4",
       "buttonTheme": "dark",
       "orientation": "portrait",
-      "overview": "",
+      "overview": "\"vlog style\" documentation of the trip to Dresden",
       "role": "video postproduction, color correction",
-      "approach": "I applied music video formula to video blog material."
+      "approach": ""
     },
     {
       "title": "Exhibition - Yashiko y Hanami, La Guajira",
@@ -18,7 +18,7 @@
       "preview": "/videos/yashiko hanami short.mp4",
       "buttonTheme": "dark",
       "orientation": "portrait",
-      "overview": "",
+      "overview": "Documentation and promotion of the exposition",
       "role": "video recording and postproduction"
     },
     {
@@ -26,7 +26,9 @@
       "url": "https://www.youtube.com/watch?v=6fStFyvgg08&list=PLAWtm5LwH30EtY9-Ne3fCnfaPpD73xaDp&index=2",
       "preview": "/videos/lorclab short.mp4",
       "buttonTheme": "dark",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "overview": "A short film promoting participation in theater classes.",
+      "role": "video recording and postproduction"
     },
     {
       "title": "Movement Workshop",
@@ -43,21 +45,27 @@
       "url": "https://youtu.be/6yqGqMSoTfI?si=rkuu_afJy5xOC0Ig",
       "preview": "/videos/kichi short.mp4",
       "buttonTheme": "dark",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "overview": "Recap from photo exposition opening.",
+      "role": "video recording and postproduction."
     },
     {
       "title": "Exposition \"Entre mareas\" - Alba García",
       "url": "https://youtu.be/Q6OQK1iXKGA?si=w3s9VZgOGG2vsv3E",
       "preview": "/videos/alba short.mp4",
       "buttonTheme": "dark",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "overview": "Invitation for the exposition",
+      "role": "video recording and postproduction."
     },
     {
       "title": "Flamenco concert",
       "url": "https://youtu.be/RyhNA_OqKrU?si=o2MsVjTPKvL0-pzu",
       "preview": "/videos/Sequence 06.mp4",
       "buttonTheme": "dark",
-      "orientation": "portrait"
+      "orientation": "portrait",
+      "overview": "Promotion of the event.",
+      "role": "video recording and postproduction."
     },
     {
       "title": "Sinergia Solidaria",
