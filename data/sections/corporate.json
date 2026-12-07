@@ -6,7 +6,10 @@
       "title": "Corporate video - La Guajira",
       "url": "https://www.youtube.com/watch?v=Fem-cIuNMwY&list=PLSIQsDBrBKOY",
       "preview": "/videos/corporativa short.mp4",
-      "buttonTheme": "light"
+      "buttonTheme": "light",
+      "orientation": "portrait",
+      "overview": "",
+      "role": "video postproduction"
     }
   ]
 }
