@@ -7,14 +7,18 @@
       "url": "https://www.youtube.com/watch?v=vjKDtF7JnU4",
       "preview": "/videos/gritos short.mp4",
       "buttonTheme": "dark",
-      "orientation": "auto"
+      "orientation": "auto",
+      "overview": "Social campaign about hate speech in the soccer world",
+      "role": "Filming, postproduction and color correction"
     },
     {
       "title": "Los prejuicios -RETO campaign",
       "url": "https://youtu.be/DkU5wRctZHo",
       "preview": "/videos/prejuicios short bw.mp4",
       "buttonTheme": "dark",
-      "orientation": "landscape"
+      "orientation": "landscape",
+      "overview": "Short movie about prejudices",
+      "role": "video postproduction"
     }
   ]
 }
